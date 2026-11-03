@@ -13015,6 +13015,420 @@
   }
 </style>
 
+
+<style id="financas-pro-v109-lembretes-celular">
+  .reminder-head-actions-v109{display:flex;align-items:center;gap:5px}
+  .reminder-head-actions-v109 button{white-space:nowrap}
+
+  .reminder-settings-v109{
+    margin:8px 0 10px;
+    padding:10px;
+    border:1px solid #bfdbfe;
+    border-radius:12px;
+    background:linear-gradient(180deg,#f8fbff,#eff6ff);
+  }
+  .reminder-settings-top-v109{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .reminder-settings-top-v109 b{
+    display:block;
+    color:#0f3f70;
+    font-size:11px;
+    font-weight:950;
+  }
+  .reminder-settings-top-v109 span{
+    display:block;
+    margin-top:2px;
+    color:#64748b;
+    font-size:8px;
+    font-weight:700;
+  }
+  .reminder-switch-v109{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:5px 8px;
+    border:1px solid #cbd5e1;
+    border-radius:999px;
+    background:#fff;
+    color:#334155;
+    font-size:8px;
+    font-weight:900;
+    cursor:pointer;
+  }
+  .reminder-switch-v109 input{accent-color:#2563eb}
+
+  .reminder-permission-v109{
+    margin-top:8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:7px 8px;
+    border:1px solid #dbe7f2;
+    border-radius:9px;
+    background:#fff;
+  }
+  .reminder-permission-v109 span{
+    display:block;
+    color:#64748b;
+    font-size:7px;
+    font-weight:850;
+    text-transform:uppercase;
+  }
+  .reminder-permission-v109 b{
+    display:block;
+    margin-top:2px;
+    color:#0f3f70;
+    font-size:9px;
+    font-weight:950;
+  }
+  .reminder-permission-actions-v109{display:flex;gap:5px}
+  .reminder-permission-actions-v109 button{
+    min-height:28px;
+    padding:4px 8px;
+    border:1px solid #bfdbfe;
+    border-radius:7px;
+    background:#eff6ff;
+    color:#1d4ed8;
+    font-size:7px;
+    font-weight:950;
+    cursor:pointer;
+  }
+  .reminder-permission-actions-v109 button:disabled{opacity:.45;cursor:not-allowed}
+
+  .reminder-days-v109{
+    margin-top:8px;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px;
+  }
+  .reminder-days-v109>span{
+    margin-right:3px;
+    color:#475569;
+    font-size:8px;
+    font-weight:900;
+  }
+  .reminder-days-v109 label{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:4px 7px;
+    border:1px solid #cbd5e1;
+    border-radius:999px;
+    background:#fff;
+    color:#64748b;
+    font-size:7px;
+    font-weight:900;
+    cursor:pointer;
+  }
+  .reminder-days-v109 label.active{
+    border-color:#93c5fd;
+    background:#dbeafe;
+    color:#1d4ed8;
+  }
+  .reminder-days-v109 label.overdue.active{
+    border-color:#fecaca;
+    background:#fee2e2;
+    color:#b91c1c;
+  }
+  .reminder-days-v109 input{accent-color:#2563eb}
+
+  .reminder-note-v109{
+    margin-top:8px;
+    padding:6px 8px;
+    border-left:3px solid #60a5fa;
+    background:#fff;
+    color:#64748b;
+    font-size:7px;
+    line-height:1.35;
+    font-weight:700;
+  }
+
+  .reminder-row-v109{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 0;
+  }
+  .reminder-row-v109.overdue{
+    background:linear-gradient(90deg,#fff1f2 0%,transparent 75%);
+  }
+  .reminder-row-v109.today{
+    background:linear-gradient(90deg,#fffbeb 0%,transparent 75%);
+  }
+  .reminder-icon-v109{
+    width:28px;
+    height:28px;
+    flex:0 0 28px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#dbeafe;
+    color:#2563eb;
+  }
+  .reminder-row-v109.overdue .reminder-icon-v109{
+    background:#fee2e2;
+    color:#dc2626;
+  }
+  .reminder-row-v109.today .reminder-icon-v109{
+    background:#fef3c7;
+    color:#d97706;
+  }
+  .reminder-row-main-v109{min-width:0;flex:1}
+
+  .reminder-whatsapp-v109{
+    flex:0 0 auto;
+    min-height:27px;
+    padding:4px 7px;
+    border:1px solid #bbf7d0;
+    border-radius:8px;
+    background:#f0fdf4;
+    color:#047857;
+    font-size:7px;
+    font-weight:950;
+    cursor:pointer;
+  }
+  .reminder-whatsapp-v109:hover{
+    border-color:#86efac;
+    background:#dcfce7;
+  }
+
+  @media(max-width:560px){
+    .reminder-settings-top-v109,
+    .reminder-permission-v109{
+      align-items:flex-start;
+      flex-direction:column;
+    }
+    .reminder-permission-actions-v109{width:100%}
+    .reminder-permission-actions-v109 button{flex:1}
+  }
+</style>
+
+
+<style id="financas-pro-v110-sms-servidor">
+  .sms-server-panel-v110{
+    margin-top:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    background:#fff;
+  }
+  .sms-server-icon-v110{
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:#dcfce7;
+    color:#047857;
+    font-size:8px;
+    font-weight:1000;
+  }
+  .sms-server-main-v110{min-width:0;flex:1}
+  .sms-server-main-v110 span{
+    display:block;
+    color:#64748b;
+    font-size:7px;
+    font-weight:900;
+    text-transform:uppercase;
+  }
+  .sms-server-main-v110 b{
+    display:block;
+    margin-top:2px;
+    color:#153e67;
+    font-size:9px;
+    font-weight:950;
+  }
+  .sms-server-main-v110 small{
+    display:block;
+    margin-top:2px;
+    color:#8192a2;
+    font-size:6.5px;
+    font-weight:700;
+  }
+  .sms-server-status-v110{
+    flex:0 0 auto;
+    padding:5px 8px;
+    border:1px solid;
+    border-radius:999px;
+    font-size:7px;
+    font-weight:950;
+  }
+  .sms-server-status-v110.ready{
+    border-color:#bbf7d0;
+    background:#f0fdf4;
+    color:#047857;
+  }
+  .sms-server-status-v110.pending{
+    border-color:#fed7aa;
+    background:#fff7ed;
+    color:#c2410c;
+  }
+  .sms-last-status-v110{
+    margin-top:6px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 10px;
+    padding:6px 8px;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    background:#f8fafc;
+  }
+  .sms-last-status-v110 span{
+    color:#64748b;
+    font-size:6.8px;
+    font-weight:750;
+  }
+  .sms-last-status-v110 span.error{color:#be123c}
+</style>
+
+
+<style id="financas-pro-cofrinho-v111">
+  .cofrinho-page-v111{display:flex;flex-direction:column;gap:13px;color:#173a67}
+  .cofrinho-hero-v111{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+    padding:18px 20px;border:1px solid #b9ead2;border-radius:18px;
+    background:linear-gradient(120deg,#ecfdf5 0%,#f7fffb 48%,#e8f7ff 100%);
+    box-shadow:0 10px 26px rgba(3,72,70,.10)
+  }
+  .cofrinho-hero-icon-v111{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#10b981,#059669);color:#fff;
+    box-shadow:0 9px 20px rgba(5,150,105,.22)
+  }
+  .cofrinho-hero-copy-v111>span{display:block;color:#059669;font-size:9px;font-weight:950;text-transform:uppercase}
+  .cofrinho-hero-copy-v111 h2{margin:2px 0 0!important;color:#0c3b54!important;font-size:24px!important;font-weight:950!important}
+  .cofrinho-hero-copy-v111 p{margin:3px 0 0;max-width:620px;color:#587287;font-size:10px;font-weight:650}
+  .cofrinho-main-balance-v111{min-width:220px;padding:12px 14px;border:1px solid #bbf7d0;border-radius:13px;background:#fff;text-align:right}
+  .cofrinho-main-balance-v111 small{display:block;color:#648074;font-size:8px;font-weight:900;text-transform:uppercase}
+  .cofrinho-main-balance-v111 strong{display:block;margin-top:4px;color:#078357;font-size:24px;font-weight:1000;letter-spacing:-.03em}
+  .cofrinho-main-balance-v111 span{display:block;margin-top:3px;color:#8aa096;font-size:7px;font-weight:750}
+
+  .cofrinho-summary-grid-v111{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cofrinho-summary-card-v111{min-height:92px;padding:13px 14px;border:1px solid #d8e6ef;border-radius:13px;background:#fff;box-shadow:0 5px 14px rgba(15,60,90,.06)}
+  .cofrinho-summary-card-v111 span{display:block;color:#678095;font-size:8px;font-weight:950;text-transform:uppercase}
+  .cofrinho-summary-card-v111 strong{display:block;margin-top:5px;color:#153d5e;font-size:18px;font-weight:1000}
+  .cofrinho-summary-card-v111 small{display:block;margin-top:4px;color:#8a9baa;font-size:7px;font-weight:700}
+  .cofrinho-summary-card-v111.deposit{border-left:5px solid #10b981}
+  .cofrinho-summary-card-v111.withdrawal{border-left:5px solid #3b82f6}
+  .cofrinho-summary-card-v111.month{border-left:5px solid #8b5cf6}
+
+  .cofrinho-form-card-v111,.cofrinho-history-card-v111{
+    overflow:hidden;border:1px solid #cfdfeb;border-radius:14px;background:#fff;
+    box-shadow:0 7px 18px rgba(10,55,90,.08)
+  }
+  .cofrinho-section-title-v111{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;border-bottom:1px solid #e3edf4;background:#f8fbfd
+  }
+  .cofrinho-section-title-v111 h3{margin:0!important;color:#133d5e!important;font-size:13px!important;font-weight:950!important}
+  .cofrinho-section-title-v111 p{margin:2px 0 0;color:#7890a3;font-size:7px;font-weight:700}
+  .cofrinho-cancel-edit-v111{
+    border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#475569;padding:6px 9px;
+    font-size:8px;font-weight:900;cursor:pointer
+  }
+
+  .cofrinho-form-grid-v111{
+    display:grid;grid-template-columns:1.15fr 1fr .8fr .85fr 1.5fr auto;gap:9px;align-items:end;
+    padding:12px 14px
+  }
+  .cofrinho-form-grid-v111 label>span{display:block;margin-bottom:4px;color:#597187;font-size:7px;font-weight:950;text-transform:uppercase}
+  .cofrinho-form-grid-v111 select,.cofrinho-form-grid-v111 input{
+    width:100%!important;min-height:38px!important;border:1px solid #c9dce9!important;border-radius:9px!important;
+    background:#fff!important;color:#24445f!important;padding:7px 9px!important;font-size:9px!important;font-weight:800!important
+  }
+  .cofrinho-operation-v111{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .cofrinho-operation-v111 button{
+    min-height:38px;border:1px solid #d1dee8;border-radius:9px;background:#f8fafc;color:#526a7d;
+    display:flex;align-items:center;justify-content:center;gap:5px;font-size:8px;font-weight:950;cursor:pointer
+  }
+  .cofrinho-operation-v111 button.active.deposit{border-color:#86efac;background:#dcfce7;color:#15803d}
+  .cofrinho-operation-v111 button.active.withdraw{border-color:#bfdbfe;background:#dbeafe;color:#1d4ed8}
+  .cofrinho-money-input-v111{position:relative}
+  .cofrinho-money-input-v111 b{position:absolute;left:9px;top:50%;transform:translateY(-50%);z-index:2;color:#15803d;font-size:8px}
+  .cofrinho-money-input-v111 input{padding-left:28px!important;text-align:right!important;font-size:11px!important}
+  .cofrinho-description-v111{min-width:0}
+  .cofrinho-submit-v111{
+    min-height:38px;padding:7px 12px;border:0;border-radius:9px;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+    font-size:8px;font-weight:950;cursor:pointer;box-shadow:0 5px 12px rgba(15,90,70,.14)
+  }
+  .cofrinho-submit-v111.deposit{background:#0f9f72}
+  .cofrinho-submit-v111.withdraw{background:#2563eb}
+  .cofrinho-rule-v111{
+    margin:0 14px 12px;padding:8px 10px;border:1px solid #bbf7d0;border-radius:9px;background:#f0fdf4;
+    display:flex;align-items:flex-start;gap:8px;color:#166534
+  }
+  .cofrinho-rule-v111 svg{flex:0 0 auto;margin-top:1px}
+  .cofrinho-rule-v111 b{display:block;font-size:8px;font-weight:950}
+  .cofrinho-rule-v111 span{display:block;margin-top:1px;color:#4d7660;font-size:7px;font-weight:700}
+
+  .cofrinho-history-count-v111{padding:4px 7px;border:1px solid #d8e6ef;border-radius:999px;background:#fff;color:#587287;font-size:7px;font-weight:900}
+  .cofrinho-history-list-v111{display:flex;flex-direction:column}
+  .cofrinho-history-row-v111{
+    display:grid;grid-template-columns:34px minmax(0,1fr) 80px 130px 76px;gap:9px;align-items:center;
+    padding:9px 13px;border-bottom:1px solid #edf2f6
+  }
+  .cofrinho-history-row-v111:last-child{border-bottom:0}
+  .cofrinho-history-row-v111:hover{background:#f8fbfd}
+  .cofrinho-history-icon-v111{width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+  .cofrinho-history-row-v111.deposit .cofrinho-history-icon-v111{background:#dcfce7;color:#15803d}
+  .cofrinho-history-row-v111.withdraw .cofrinho-history-icon-v111{background:#dbeafe;color:#1d4ed8}
+  .cofrinho-history-main-v111 b{display:block;color:#223f59;font-size:9px;font-weight:950}
+  .cofrinho-history-main-v111 span{display:block;margin-top:2px;color:#8093a2;font-size:7px;font-weight:700}
+  .cofrinho-history-type-v111{color:#60778b;font-size:7px;font-weight:900;text-transform:uppercase}
+  .cofrinho-history-row-v111>strong{text-align:right;font-size:10px;font-weight:1000;white-space:nowrap}
+  .cofrinho-history-row-v111>strong.deposit{color:#078357}
+  .cofrinho-history-row-v111>strong.withdraw{color:#2563eb}
+  .cofrinho-history-actions-v111{display:flex;justify-content:flex-end;gap:4px}
+  .cofrinho-history-actions-v111 button{
+    width:30px;height:30px;border:1px solid #cfe0ed;border-radius:8px;background:#eff7fd;color:#25638b;
+    display:grid;place-items:center;cursor:pointer
+  }
+  .cofrinho-history-actions-v111 button.delete{border-color:#fecdd3;background:#fff1f2;color:#e11d48}
+  .cofrinho-empty-v111{padding:34px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#7d92a3}
+  .cofrinho-empty-v111 svg{color:#10b981;margin-bottom:8px}
+  .cofrinho-empty-v111 b{color:#35536a;font-size:10px;font-weight:950}
+  .cofrinho-empty-v111 span{margin-top:3px;font-size:8px;font-weight:700}
+
+  @media(max-width:1100px){
+    .cofrinho-form-grid-v111{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cofrinho-submit-v111{min-height:40px}
+  }
+  @media(max-width:720px){
+    .cofrinho-hero-v111{grid-template-columns:auto 1fr}
+    .cofrinho-main-balance-v111{grid-column:1/-1;min-width:0;text-align:left}
+    .cofrinho-summary-grid-v111{grid-template-columns:1fr}
+    .cofrinho-history-row-v111{grid-template-columns:34px minmax(0,1fr) 100px 70px}
+    .cofrinho-history-type-v111{display:none}
+  }
+  @media(max-width:560px){
+    .cofrinho-form-grid-v111{grid-template-columns:1fr}
+    .cofrinho-operation-v111{grid-template-columns:1fr 1fr}
+    .cofrinho-history-row-v111{grid-template-columns:30px minmax(0,1fr) 82px}
+    .cofrinho-history-actions-v111{grid-column:2/-1}
+  }
+</style>
+
+
+<style id="financas-pro-cofrinho-programado-v112">
+.cofrinho-summary-grid-v112{grid-template-columns:repeat(4,minmax(0,1fr))!important}.cofrinho-summary-card-v111.scheduled-v112{border-left:5px solid #f59e0b}.cofrinho-summary-card-v111.scheduled-v112 strong{color:#b45309}
+.cofrinho-form-wrap-v112{padding:12px 14px}.cofrinho-form-wrap-v112 .cofrinho-form-grid-v111{padding:10px 0 0}.cofrinho-top-options-v112{display:flex;align-items:center;justify-content:space-between;gap:10px}.cofrinho-mode-v112{display:flex;gap:5px;padding:3px;border:1px solid #d7e3ed;border-radius:10px;background:#f8fafc}.cofrinho-mode-v112 button{min-height:32px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 9px;border:0;border-radius:7px;background:transparent;color:#64748b;font-size:8px;font-weight:950;cursor:pointer}.cofrinho-mode-v112 button.active{background:#fff;color:#0f766e;box-shadow:0 2px 7px rgba(15,23,42,.09)}.cofrinho-mode-v112 button.active.scheduled{background:#ecfdf5;color:#047857}.cofrinho-form-grid-v112.scheduled{grid-template-columns:1fr .8fr .85fr .85fr .75fr 1.25fr auto!important}
+.cofrinho-preview-v112{display:grid;grid-template-columns:1.2fr .75fr .9fr 1.2fr;gap:7px;margin-top:9px;padding:8px;border:1px solid #bbf7d0;border-radius:10px;background:#f0fdf4}.cofrinho-preview-v112>div{padding:6px 8px;border-radius:8px;background:#fff}.cofrinho-preview-v112 span{display:block;color:#6b8178;font-size:6.5px;font-weight:900;text-transform:uppercase}.cofrinho-preview-v112 b,.cofrinho-preview-v112 strong{display:block;margin-top:2px;color:#155e46;font-size:9px;font-weight:1000}.cofrinho-preview-v112 .total{background:#dcfce7}.cofrinho-preview-v112 .total strong{font-size:12px;color:#047857}
+.cofrinho-schedules-card-v112{overflow:hidden;border:1px solid #cfdfeb;border-radius:14px;background:#fff;box-shadow:0 7px 18px rgba(10,55,90,.08)}.cofrinho-schedules-list-v112{display:flex;flex-direction:column}.cofrinho-schedule-row-v112{display:grid;grid-template-columns:34px minmax(220px,1.4fr) minmax(150px,.9fr) 115px minmax(250px,auto);gap:10px;align-items:center;padding:10px 13px;border-bottom:1px solid #edf2f6}.cofrinho-schedule-row-v112:last-child{border-bottom:0}.cofrinho-schedule-row-v112.paused{background:#fffaf0}.cofrinho-schedule-status-v112{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ecfdf5;color:#059669}.cofrinho-schedule-row-v112.paused .cofrinho-schedule-status-v112{background:#fef3c7;color:#b45309}.cofrinho-schedule-main-v112 b{display:block;color:#23435d;font-size:9px;font-weight:950}.cofrinho-schedule-main-v112 span{display:block;margin-top:2px;color:#8093a2;font-size:7px;font-weight:700}.cofrinho-schedule-progress-v112 span{display:block;color:#526a7d;font-size:7px;font-weight:900}.cofrinho-schedule-progress-v112>div{height:5px;margin:4px 0;border-radius:999px;background:#e2e8f0;overflow:hidden}.cofrinho-schedule-progress-v112 i{display:block;height:100%;border-radius:999px;background:#10b981}.cofrinho-schedule-progress-v112 small{display:block;color:#8495a3;font-size:6.5px;font-weight:750}.cofrinho-schedule-total-v112{text-align:right}.cofrinho-schedule-total-v112 span{display:block;color:#7b8e9d;font-size:6.5px;font-weight:900;text-transform:uppercase}.cofrinho-schedule-total-v112 b{display:block;margin-top:2px;color:#17445f;font-size:10px;font-weight:1000}.cofrinho-schedule-actions-v112{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}.cofrinho-schedule-actions-v112 button{min-height:29px;padding:5px 7px;border:1px solid #c9dce9;border-radius:7px;background:#f5f9fc;color:#315e7c;font-size:6.8px;font-weight:950;cursor:pointer;white-space:nowrap}.cofrinho-schedule-actions-v112 button.pause{border-color:#fde68a;background:#fffbeb;color:#a16207}.cofrinho-schedule-actions-v112 button.resume{border-color:#bbf7d0;background:#f0fdf4;color:#047857}.cofrinho-schedule-actions-v112 button.cancel{border-color:#fecdd3;background:#fff1f2;color:#be123c}
+.cofrinho-history-row-v111.scheduled-v112{background:#fbfdff}.cofrinho-history-row-v111.paused-v112{background:#fffaf0}.cofrinho-history-row-v111.scheduled-v112 .cofrinho-history-icon-v111{background:#e0f2fe;color:#0369a1}.cofrinho-history-type-v111.scheduled-v112{color:#0369a1}.cofrinho-history-row-v111>strong.scheduled-v112{color:#64748b}
+@media(max-width:1250px){.cofrinho-form-grid-v112.scheduled{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cofrinho-schedule-row-v112{grid-template-columns:34px minmax(0,1fr) 150px 110px}.cofrinho-schedule-actions-v112{grid-column:2/-1}}@media(max-width:900px){.cofrinho-summary-grid-v112{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cofrinho-top-options-v112{align-items:stretch;flex-direction:column}.cofrinho-mode-v112{width:100%}.cofrinho-mode-v112 button{flex:1}.cofrinho-preview-v112{grid-template-columns:1fr 1fr}.cofrinho-schedule-row-v112{grid-template-columns:34px minmax(0,1fr) 120px}.cofrinho-schedule-total-v112{display:none}.cofrinho-schedule-actions-v112{grid-column:2/-1;justify-content:flex-start}}@media(max-width:600px){.cofrinho-summary-grid-v112{grid-template-columns:1fr!important}.cofrinho-form-grid-v112.scheduled{grid-template-columns:1fr!important}.cofrinho-preview-v112{grid-template-columns:1fr}.cofrinho-schedule-row-v112{grid-template-columns:30px minmax(0,1fr)}.cofrinho-schedule-progress-v112{grid-column:2}.cofrinho-schedule-actions-v112{grid-column:2}}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13093,7 +13507,9 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '108';
+    const APP_VERSION = '112';
+    const COFRINHO_BANK = '__COFRINHO__';
+    const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
       { id: 'moradia', name: 'Moradia (Aluguel, Luz, Água)', type: 'necessidade', color: '#3B82F6' },
       { id: 'alimentacao', name: 'Alimentação & Supermercado', type: 'necessidade', color: '#10B981' },
@@ -13580,6 +13996,24 @@
       };
 
       const [activeTab, setActiveTab] = useState('dashboard');
+
+      const [cofrinhoEditingId, setCofrinhoEditingId] = useState(null);
+      const [cofrinhoEditingScheduleId, setCofrinhoEditingScheduleId] = useState(null);
+      const [cofrinhoForm, setCofrinhoForm] = useState(() => {
+        const now = new Date();
+        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,'0')}`;
+        return {
+          operation: 'deposit',
+          mode: 'single',
+          bank: '',
+          amount: '',
+          date: now.toISOString().split('T')[0],
+          description: 'Guardar no Cofrinho',
+          startMonth: monthKey,
+          endMonth: monthKey,
+          scheduleDay: String(now.getDate())
+        };
+      });
       const [advancedPeriodMonths, setAdvancedPeriodMonths] = useState(12);
       const [advancedSelectedMonth, setAdvancedSelectedMonth] = useState(() => {
         const d = new Date();
@@ -13629,6 +14063,44 @@
         }
       });
       const [futureView, setFutureView] = useState('month');
+
+      const [reminderSettings, setReminderSettings] = useState(() => {
+        try {
+          const saved = localStorage.getItem('financial_reminder_settings');
+          return saved ? JSON.parse(saved) : {
+            enabled: false,
+            browser: true,
+            whatsapp: true,
+            days: [7, 3, 1, 0],
+            overdue: true
+          };
+        } catch (_) {
+          return {
+            enabled: false,
+            browser: true,
+            whatsapp: true,
+            days: [7, 3, 1, 0],
+            overdue: true
+          };
+        }
+      });
+      const [showReminderSettings, setShowReminderSettings] = useState(false);
+      const [notificationPermission, setNotificationPermission] = useState(() => {
+        try {
+          return typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+        } catch (_) {
+          return 'unsupported';
+        }
+      });
+      const [smsServiceStatus, setSmsServiceStatus] = useState(() => {
+        try {
+          return JSON.parse(localStorage.getItem('financial_sms_service_status') || 'null');
+        } catch (_) {
+          return null;
+        }
+      });
+      const [reminderTick, setReminderTick] = useState(0);
+
       const [futureEditingId, setFutureEditingId] = useState(null);
       const [futureForm, setFutureForm] = useState({
         description: '', amount: '', date: '', category: 'outros', comprador: 'Claudinei', priority: 'media', notes: ''
@@ -13854,7 +14326,26 @@
               if (data.monthlyGoals && typeof data.monthlyGoals === 'object') {
                 setMonthlyGoals(data.monthlyGoals);
                 localStorage.setItem('local_monthly_goals', JSON.stringify(data.monthlyGoals));
-              } else if (syncKey === user.uid && Object.keys(monthlyGoals || {}).length > 0) {
+              }
+
+              if (data.smsReminders && typeof data.smsReminders === 'object') {
+                const cloudReminderSettings = {
+                  enabled: !!data.smsReminders.enabled,
+                  browser: data.smsReminders.browser !== false,
+                  whatsapp: data.smsReminders.whatsapp !== false,
+                  days: Array.from(new Set((data.smsReminders.days || []).map(Number).filter(n => [0,1,3,7].includes(n)))).sort((a,b)=>b-a),
+                  overdue: data.smsReminders.overdue !== false
+                };
+                setReminderSettings(cloudReminderSettings);
+                localStorage.setItem('financial_reminder_settings', JSON.stringify(cloudReminderSettings));
+              }
+
+              if (data.smsStatus && typeof data.smsStatus === 'object') {
+                setSmsServiceStatus(data.smsStatus);
+                localStorage.setItem('financial_sms_service_status', JSON.stringify(data.smsStatus));
+              }
+
+              if (!(data.monthlyGoals && typeof data.monthlyGoals === 'object') && syncKey === user.uid && Object.keys(monthlyGoals || {}).length > 0) {
                 // Migra metas antigas que estavam somente neste aparelho para a nuvem.
                 saveSettingsToCloud(banks, categories, budgets, myCards, monthlyGoals);
               }
@@ -14460,6 +14951,7 @@
       const handleDeleteTransaction = async (id) => {
         const updated = transactions.filter(t => t.id !== id);
         setTransactions(updated);
+        localStorage.setItem('local_transactions', JSON.stringify(updated));
         showToast("Lançamento removido!");
 
         if (db && user && syncKey) {
@@ -14667,7 +15159,180 @@
         }
       };
 
+      const resetCofrinhoForm = (operation = 'deposit') => {
+        const now = new Date();
+        const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,'0')}`;
+        setCofrinhoEditingId(null);
+        setCofrinhoEditingScheduleId(null);
+        setCofrinhoForm({
+          operation, mode:'single', bank:banks[0] || '', amount:'', date:cofrinhoTodayIso(),
+          description: operation === 'deposit' ? 'Guardar no Cofrinho' : 'Resgate do Cofrinho',
+          startMonth:monthKey, endMonth:monthKey, scheduleDay:String(now.getDate())
+        });
+      };
+
+      const persistCofrinhoTransactionChanges = async (toSet = [], toDelete = []) => {
+        if (!db || !user || !syncKey) return;
+        try {
+          const batch = writeBatch(db);
+          toSet.forEach(item => {
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, item.id);
+            batch.set(ref, item, { merge:true });
+          });
+          toDelete.forEach(id => {
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, id);
+            batch.delete(ref);
+          });
+          await batch.commit();
+        } catch (err) {
+          console.error('Erro ao sincronizar Cofrinho:', err);
+          showToast('Alteração salva neste aparelho, mas houve erro na sincronização.', 'error');
+        }
+      };
+
+      const handleSaveCofrinho = async (e) => {
+        if (e) e.preventDefault();
+        const value = parseFloat(String(cofrinhoForm.amount || '').replace(',', '.')) || 0;
+        const bank = cofrinhoForm.bank || banks[0] || '';
+        if (!bank) { showToast('Cadastre ou escolha uma conta bancária.', 'error'); return; }
+        if (value <= 0) { showToast('Informe um valor maior que zero.', 'error'); return; }
+
+        if (cofrinhoForm.operation === 'deposit' && cofrinhoForm.mode === 'scheduled') {
+          const months = cofrinhoScheduleMonths(cofrinhoForm.startMonth, cofrinhoForm.endMonth);
+          if (!months.length) { showToast('Confira o mês inicial e o mês final.', 'error'); return; }
+          const currentMonth = cofrinhoCurrentMonthKey();
+          if (cofrinhoForm.startMonth < currentMonth) { showToast('O depósito programado deve começar no mês atual ou em um mês futuro.', 'error'); return; }
+
+          const day = Math.min(Math.max(parseInt(cofrinhoForm.scheduleDay,10) || 1,1),31);
+          const scheduleId = cofrinhoEditingScheduleId || `cofrinho_sched_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+          const today = cofrinhoTodayIso();
+          const nowIso = new Date().toISOString();
+          const oldFuture = cofrinhoEditingScheduleId
+            ? transactions.filter(t => t.cofrinhoScheduleId === cofrinhoEditingScheduleId && !isPaidTransaction(t))
+            : [];
+          const oldFutureIds = new Set(oldFuture.map(t => t.id));
+          const baseTransactions = transactions.filter(t => !oldFutureIds.has(t.id));
+          const label = String(cofrinhoForm.description || '').trim() || 'Depósito programado no Cofrinho';
+
+          const scheduleRows = months.map((monthKey,index) => {
+            const dueDate = cofrinhoSafeDate(monthKey,day);
+            const dueNow = dueDate <= today;
+            const id = `cofrinho_${Date.now()}_${index}_${Math.random().toString(36).slice(2,7)}`;
+            return {
+              id, description:`${label} (${index+1}/${months.length})`, amount:value,
+              type:'transfer', category:'transferencia', bank, destinationBank:COFRINHO_BANK,
+              isFixed:false, dueDate, paymentDate:dueNow ? dueDate : '', paid:dueNow,
+              paymentMethod:'conta_bancaria', installmentsInfo:null, ruleType:'neutro', budgetStatus:'orcado',
+              cofrinhoMovement:'deposit', cofrinhoBank:bank, cofrinhoScheduleId:scheduleId,
+              cofrinhoScheduleLabel:label, cofrinhoScheduleIndex:index+1, cofrinhoScheduleTotal:months.length,
+              cofrinhoScheduleDay:day, cofrinhoSchedulePaused:false, updatedAt:nowIso, createdAt:nowIso
+            };
+          });
+
+          const updated=[...scheduleRows,...baseTransactions];
+          setTransactions(updated);
+          localStorage.setItem('local_transactions',JSON.stringify(updated));
+          await persistCofrinhoTransactionChanges(scheduleRows,oldFuture.map(t=>t.id));
+          showToast(`${months.length} depósito(s) programado(s): R$ ${(months.length*value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}.`);
+          resetCofrinhoForm('deposit');
+          return;
+        }
+
+        const date=cofrinhoForm.date || cofrinhoTodayIso();
+        if (cofrinhoForm.operation === 'withdraw' && value > cofrinhoSummary.balance + 0.009) {
+          showToast(`O Cofrinho possui R$ ${cofrinhoSummary.balance.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}.`,'error');
+          return;
+        }
+
+        const existing=cofrinhoEditingId ? transactions.find(t=>t.id===cofrinhoEditingId) : null;
+        const id=existing?.id || `cofrinho_${Date.now()}_${Math.random().toString(36).slice(2,8)}`;
+        const isDeposit=cofrinhoForm.operation === 'deposit';
+        const payload={
+          ...(existing || {}), id,
+          description:String(cofrinhoForm.description || '').trim() || (isDeposit ? 'Guardar no Cofrinho' : 'Resgate do Cofrinho'),
+          amount:value, type:'transfer', category:'transferencia', bank:isDeposit ? bank : COFRINHO_BANK,
+          destinationBank:isDeposit ? COFRINHO_BANK : bank, isFixed:false, dueDate:date, paymentDate:date, paid:true,
+          paymentMethod:'conta_bancaria', installmentsInfo:null, ruleType:'neutro', budgetStatus:'orcado',
+          cofrinhoMovement:isDeposit ? 'deposit' : 'withdraw', cofrinhoBank:bank,
+          cofrinhoScheduleId:null, cofrinhoSchedulePaused:false,
+          updatedAt:new Date().toISOString(), createdAt:existing?.createdAt || new Date().toISOString()
+        };
+        const updatedTransactions=existing ? transactions.map(t=>t.id===id ? payload : t) : [payload,...transactions];
+        setTransactions(updatedTransactions);
+        localStorage.setItem('local_transactions',JSON.stringify(updatedTransactions));
+        await persistCofrinhoTransactionChanges([payload],[]);
+        showToast(isDeposit ? 'Dinheiro guardado no Cofrinho!' : 'Dinheiro resgatado para a conta!');
+        resetCofrinhoForm(isDeposit ? 'deposit' : 'withdraw');
+      };
+
+      const handleEditCofrinho = (transaction) => {
+        if (transaction?.cofrinhoScheduleId && !isPaidTransaction(transaction)) {
+          const group=cofrinhoScheduleGroups.find(g=>g.id===transaction.cofrinhoScheduleId);
+          if (group) { handleEditCofrinhoSchedule(group); return; }
+        }
+        const operation=transaction.cofrinhoMovement || (transaction.destinationBank===COFRINHO_BANK ? 'deposit' : 'withdraw');
+        const bank=operation==='deposit' ? transaction.bank : transaction.destinationBank;
+        setCofrinhoEditingScheduleId(null);
+        setCofrinhoEditingId(transaction.id);
+        setCofrinhoForm({
+          operation, mode:'single', bank:bank===COFRINHO_BANK ? (banks[0] || '') : (bank || banks[0] || ''),
+          amount:transaction.amount || '', date:transaction.dueDate || cofrinhoTodayIso(),
+          description:transaction.description || (operation==='deposit' ? 'Guardar no Cofrinho' : 'Resgate do Cofrinho'),
+          startMonth:cofrinhoCurrentMonthKey(), endMonth:cofrinhoCurrentMonthKey(), scheduleDay:String(new Date().getDate())
+        });
+        setActiveTab('cofrinho');
+        setTimeout(()=>document.getElementById('cofrinho-form')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+      };
+
+      const handleEditCofrinhoSchedule = (group) => {
+        if (!group) return;
+        const futureRows=group.pending.length ? group.pending : group.rows;
+        const first=futureRows[0] || group.rows[0];
+        const last=futureRows[futureRows.length-1] || group.rows[group.rows.length-1];
+        setCofrinhoEditingId(null);
+        setCofrinhoEditingScheduleId(group.id);
+        setCofrinhoForm({
+          operation:'deposit', mode:'scheduled', bank:group.bank || banks[0] || '', amount:group.amount || '', date:cofrinhoTodayIso(),
+          description:group.description || 'Depósito programado no Cofrinho',
+          startMonth:String(first?.dueDate || cofrinhoTodayIso()).slice(0,7), endMonth:String(last?.dueDate || cofrinhoTodayIso()).slice(0,7),
+          scheduleDay:String(parseInt(String(first?.dueDate || '').slice(8,10),10) || new Date().getDate())
+        });
+        setActiveTab('cofrinho');
+        setTimeout(()=>document.getElementById('cofrinho-form')?.scrollIntoView({behavior:'smooth',block:'start'}),50);
+      };
+
+      const handleToggleCofrinhoSchedule = async (group) => {
+        if (!group?.pending?.length) return;
+        const nextPaused=!group.paused;
+        const changed=group.pending.map(t=>({...t,cofrinhoSchedulePaused:nextPaused,updatedAt:new Date().toISOString()}));
+        const byId=new Map(changed.map(t=>[t.id,t]));
+        const updated=transactions.map(t=>byId.get(t.id) || t);
+        setTransactions(updated);
+        localStorage.setItem('local_transactions',JSON.stringify(updated));
+        await persistCofrinhoTransactionChanges(changed,[]);
+        showToast(nextPaused ? 'Programação pausada.' : 'Programação retomada.');
+      };
+
+      const handleCancelCofrinhoScheduleFuture = async (group) => {
+        if (!group?.pending?.length) { showToast('Não há depósitos futuros para cancelar.','error'); return; }
+        const ids=new Set(group.pending.map(t=>t.id));
+        const updated=transactions.filter(t=>!ids.has(t.id));
+        setTransactions(updated);
+        localStorage.setItem('local_transactions',JSON.stringify(updated));
+        await persistCofrinhoTransactionChanges([],group.pending.map(t=>t.id));
+        if (cofrinhoEditingScheduleId===group.id) resetCofrinhoForm('deposit');
+        showToast('Próximos depósitos cancelados. Os já realizados foram mantidos.');
+      };
+
       const handleEditClick = (transaction) => {
+        if (
+          transaction?.cofrinhoMovement ||
+          transaction?.bank === COFRINHO_BANK ||
+          transaction?.destinationBank === COFRINHO_BANK
+        ) {
+          handleEditCofrinho(transaction);
+          return;
+        }
         setEditingTransaction(transaction);
         setFormData({
           description: transaction.description,
@@ -14689,6 +15354,26 @@
       };
 
       const handleDuplicateClick = (transaction) => {
+        if (
+          transaction?.cofrinhoMovement ||
+          transaction?.bank === COFRINHO_BANK ||
+          transaction?.destinationBank === COFRINHO_BANK
+        ) {
+          const operation = transaction.cofrinhoMovement ||
+            (transaction.destinationBank === COFRINHO_BANK ? 'deposit' : 'withdraw');
+          const bank = operation === 'deposit' ? transaction.bank : transaction.destinationBank;
+          setCofrinhoEditingId(null);
+          setCofrinhoForm({
+            operation, mode:'single',
+            bank: bank === COFRINHO_BANK ? (banks[0] || '') : (bank || banks[0] || ''),
+            amount: transaction.amount || '', date: cofrinhoTodayIso(),
+            description: `${transaction.description || 'Movimentação do Cofrinho'} (Cópia)`,
+            startMonth:cofrinhoCurrentMonthKey(), endMonth:cofrinhoCurrentMonthKey(), scheduleDay:String(new Date().getDate())
+          });
+          setActiveTab('cofrinho');
+          return;
+        }
+
         setEditingTransaction(null); // É um novo registro
         setFormData({
           description: transaction.description + ' (Cópia)',
@@ -15888,6 +16573,7 @@
 
         transactions.forEach(t => {
           if (!isTransactionInPeriod(t)) return;
+          if (t?.cofrinhoSchedulePaused && !isPaidTransaction(t)) return;
 
           const amt = parseFloat(t.amount) || 0;
 
@@ -15909,6 +16595,170 @@
       const projectedBalanceLabel = (filterMonth === 'all' || filterMonth === 'custom')
         ? 'Previsto no período'
         : 'Previsto para o mês';
+
+      const cofrinhoTodayIso = () => {
+        const now = new Date();
+        const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+        return local.toISOString().split('T')[0];
+      };
+
+      const cofrinhoCurrentMonthKey = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,'0')}`;
+      };
+
+      const cofrinhoSafeDate = (monthKey, day) => {
+        const [year, month] = String(monthKey || '').split('-').map(Number);
+        if (!year || !month) return '';
+        const maxDay = new Date(year, month, 0).getDate();
+        const safeDay = Math.min(Math.max(parseInt(day,10) || 1, 1), maxDay);
+        return `${year}-${String(month).padStart(2,'0')}-${String(safeDay).padStart(2,'0')}`;
+      };
+
+      const cofrinhoScheduleMonths = (startMonth, endMonth) => {
+        const [sy, sm] = String(startMonth || '').split('-').map(Number);
+        const [ey, em] = String(endMonth || '').split('-').map(Number);
+        if (!sy || !sm || !ey || !em) return [];
+        const startIndex = sy * 12 + (sm - 1);
+        const endIndex = ey * 12 + (em - 1);
+        if (endIndex < startIndex) return [];
+        const result = [];
+        for (let idx = startIndex; idx <= endIndex && result.length < 120; idx++) {
+          const y = Math.floor(idx / 12);
+          const m = (idx % 12) + 1;
+          result.push(`${y}-${String(m).padStart(2,'0')}`);
+        }
+        return result;
+      };
+
+      const cofrinhoSchedulePreview = useMemo(() => {
+        if (cofrinhoForm.mode !== 'scheduled' || cofrinhoForm.operation !== 'deposit') {
+          return { months: [], count: 0, total: 0, firstDate: '', lastDate: '' };
+        }
+        const months = cofrinhoScheduleMonths(cofrinhoForm.startMonth, cofrinhoForm.endMonth);
+        const value = parseFloat(String(cofrinhoForm.amount || '').replace(',', '.')) || 0;
+        return {
+          months,
+          count: months.length,
+          total: months.length * value,
+          firstDate: months[0] ? cofrinhoSafeDate(months[0], cofrinhoForm.scheduleDay) : '',
+          lastDate: months.length ? cofrinhoSafeDate(months[months.length - 1], cofrinhoForm.scheduleDay) : ''
+        };
+      }, [cofrinhoForm.mode,cofrinhoForm.operation,cofrinhoForm.startMonth,cofrinhoForm.endMonth,cofrinhoForm.scheduleDay,cofrinhoForm.amount]);
+
+      const cofrinhoMovements = useMemo(() => {
+        return transactions
+          .filter(t =>
+            t?.cofrinhoMovement ||
+            t?.bank === COFRINHO_BANK ||
+            t?.destinationBank === COFRINHO_BANK
+          )
+          .map(t => {
+            const operation = t.cofrinhoMovement ||
+              (t.destinationBank === COFRINHO_BANK ? 'deposit' : 'withdraw');
+            return { ...t, cofrinhoMovement: operation };
+          })
+          .sort((a, b) =>
+            String(b.dueDate || b.createdAt || '').localeCompare(String(a.dueDate || a.createdAt || ''))
+          );
+      }, [transactions]);
+
+      const cofrinhoSummary = useMemo(() => {
+        let deposits = 0;
+        let withdrawals = 0;
+        let monthDeposits = 0;
+        let monthWithdrawals = 0;
+
+        const now = new Date();
+        const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+        cofrinhoMovements.forEach(t => {
+          if (!isPaidTransaction(t)) return;
+          const value = parseFloat(t.amount) || 0;
+          const dateKey = String(t.dueDate || t.paymentDate || '').slice(0, 7);
+
+          if (t.cofrinhoMovement === 'deposit') {
+            deposits += value;
+            if (dateKey === currentMonthKey) monthDeposits += value;
+          } else {
+            withdrawals += value;
+            if (dateKey === currentMonthKey) monthWithdrawals += value;
+          }
+        });
+
+        const scheduledPending = cofrinhoMovements
+          .filter(t => t.cofrinhoMovement === 'deposit' && t.cofrinhoScheduleId && !isPaidTransaction(t) && !t.cofrinhoSchedulePaused)
+          .reduce((sum,t) => sum + (parseFloat(t.amount) || 0), 0);
+
+        return {
+          balance: Math.max(0, deposits - withdrawals),
+          deposits,
+          withdrawals,
+          monthDeposits,
+          monthWithdrawals,
+          scheduledPending,
+          movementCount: cofrinhoMovements.length
+        };
+      }, [cofrinhoMovements]);
+
+      const cofrinhoScheduleGroups = useMemo(() => {
+        const grouped = {};
+        cofrinhoMovements.filter(t => t.cofrinhoScheduleId).forEach(t => {
+          const id = t.cofrinhoScheduleId;
+          if (!grouped[id]) grouped[id] = [];
+          grouped[id].push(t);
+        });
+
+        return Object.entries(grouped).map(([id, rows]) => {
+          const sorted = [...rows].sort((a,b) => String(a.dueDate).localeCompare(String(b.dueDate)));
+          const pending = sorted.filter(t => !isPaidTransaction(t));
+          const paid = sorted.filter(t => isPaidTransaction(t));
+          const next = pending.find(t => !t.cofrinhoSchedulePaused) || pending[0] || null;
+          const allPendingPaused = pending.length > 0 && pending.every(t => !!t.cofrinhoSchedulePaused);
+          return {
+            id, rows: sorted, paid, pending, next, paused: allPendingPaused,
+            bank: sorted[0]?.cofrinhoBank || sorted[0]?.bank || '',
+            amount: parseFloat(sorted[0]?.amount) || 0,
+            description: sorted[0]?.cofrinhoScheduleLabel || sorted[0]?.description || 'Depósito programado',
+            startDate: sorted[0]?.dueDate || '',
+            endDate: sorted[sorted.length - 1]?.dueDate || '',
+            totalCount: sorted.length,
+            pendingCount: pending.length,
+            paidCount: paid.length,
+            totalPlanned: sorted.reduce((s,t) => s + (parseFloat(t.amount)||0), 0)
+          };
+        }).sort((a,b) => String(a.next?.dueDate || a.endDate).localeCompare(String(b.next?.dueDate || b.endDate)));
+      }, [cofrinhoMovements]);
+
+      useEffect(() => {
+        if (!transactions.length) return;
+        const today = cofrinhoTodayIso();
+        const dueRows = transactions.filter(t =>
+          t?.cofrinhoScheduleId &&
+          t?.cofrinhoMovement === 'deposit' &&
+          !t?.cofrinhoSchedulePaused &&
+          !isPaidTransaction(t) &&
+          String(t.dueDate || '') <= today
+        );
+        if (!dueRows.length) return;
+
+        const dueIds = new Set(dueRows.map(t => t.id));
+        const updated = transactions.map(t => dueIds.has(t.id)
+          ? { ...t, paid: true, paymentDate: t.dueDate || today, updatedAt: new Date().toISOString() }
+          : t
+        );
+        setTransactions(updated);
+        localStorage.setItem('local_transactions', JSON.stringify(updated));
+
+        if (db && user && syncKey) {
+          const batch = writeBatch(db);
+          dueRows.forEach(t => {
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, t.id);
+            batch.set(ref, { paid:true, paymentDate:t.dueDate || today, updatedAt:new Date().toISOString() }, { merge:true });
+          });
+          batch.commit().catch(err => console.error('Erro ao confirmar depósitos programados:', err));
+        }
+      }, [transactions, user, syncKey]);
 
       const bancosSaldos = useMemo(() => {
         if (showOnlyForecastBanks) {
@@ -18034,6 +18884,293 @@
           .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
       }, [futureExpenses]);
 
+      const saveReminderSettings = (next) => {
+        const normalized = {
+          enabled: !!next.enabled,
+          browser: next.browser !== false,
+          whatsapp: next.whatsapp !== false,
+          days: Array.from(new Set((next.days || []).map(Number).filter(n => [0,1,3,7].includes(n)))).sort((a,b)=>b-a),
+          overdue: next.overdue !== false
+        };
+
+        setReminderSettings(normalized);
+        localStorage.setItem('financial_reminder_settings', JSON.stringify(normalized));
+
+        if (db && user && syncKey) {
+          const settingsRef = doc(
+            db,
+            'artifacts',
+            appId,
+            'public',
+            'data',
+            `wallet_${syncKey}_settings`,
+            'preferences'
+          );
+
+          setDoc(settingsRef, { smsReminders: normalized }, { merge: true })
+            .catch(err => console.error('Erro ao salvar lembretes SMS na nuvem:', err));
+        }
+      };
+
+      useEffect(() => {
+        if (!db || !user || !syncKey) return;
+
+        const settingsRef = doc(
+          db,
+          'artifacts',
+          appId,
+          'public',
+          'data',
+          `wallet_${syncKey}_settings`,
+          'preferences'
+        );
+
+        setDoc(settingsRef, { smsReminders: reminderSettings }, { merge: true })
+          .catch(err => console.error('Erro ao sincronizar lembretes SMS:', err));
+      }, [
+        user,
+        syncKey,
+        reminderSettings.enabled,
+        reminderSettings.browser,
+        reminderSettings.whatsapp,
+        reminderSettings.overdue,
+        JSON.stringify(reminderSettings.days)
+      ]);
+
+      const requestBrowserNotifications = async () => {
+        try {
+          if (typeof Notification === 'undefined') {
+            setNotificationPermission('unsupported');
+            showToast('Este navegador não oferece notificações do sistema.', 'error');
+            return;
+          }
+
+          const permission = await Notification.requestPermission();
+          setNotificationPermission(permission);
+
+          if (permission === 'granted') {
+            saveReminderSettings({ ...reminderSettings, enabled: true, browser: true });
+            showToast('Notificações ativadas neste aparelho.');
+          } else {
+            showToast('A permissão de notificação não foi concedida.', 'error');
+          }
+        } catch (err) {
+          console.error('Erro ao solicitar notificação:', err);
+          showToast('Não foi possível ativar as notificações neste navegador.', 'error');
+        }
+      };
+
+      const testBrowserNotification = () => {
+        try {
+          if (typeof Notification === 'undefined' || Notification.permission !== 'granted') {
+            showToast('Ative primeiro a permissão de notificações.', 'error');
+            return;
+          }
+
+          new Notification('Finanças Pro — teste de lembrete', {
+            body: 'Tudo certo. Este aparelho pode receber avisos enquanto o Finanças Pro estiver aberto/ativo.',
+            tag: 'financas-pro-test'
+          });
+        } catch (err) {
+          console.error('Erro ao testar notificação:', err);
+          showToast('O navegador não conseguiu exibir a notificação.', 'error');
+        }
+      };
+
+      const openWhatsAppReminder = (alert) => {
+        const valueText = Number(alert?.amount || 0).toLocaleString('pt-BR', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+        const whenText =
+          alert.days < 0
+            ? `está vencida há ${Math.abs(alert.days)} dia${Math.abs(alert.days) === 1 ? '' : 's'}`
+            : alert.days === 0
+              ? 'vence hoje'
+              : alert.days === 1
+                ? 'vence amanhã'
+                : `vence em ${alert.days} dias`;
+
+        const message = [
+          '🔔 Lembrete — Finanças Pro',
+          '',
+          `${alert.title}`,
+          `Valor: R$ ${valueText}`,
+          `Vencimento: ${formatToDDMMAAAA(alert.dueDate)}`,
+          `Situação: ${whenText}`
+        ].join('\n');
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      };
+
+      const reminderAlerts = useMemo(() => {
+        const today = new Date();
+        today.setHours(0,0,0,0);
+
+        const diffDays = (iso) => {
+          if (!iso) return 99999;
+          const d = new Date(`${String(iso).slice(0,10)}T00:00:00`);
+          if (Number.isNaN(d.getTime())) return 99999;
+          d.setHours(0,0,0,0);
+          return Math.round((d.getTime() - today.getTime()) / 86400000);
+        };
+
+        const rows = [];
+
+        // Contas normais pendentes.
+        transactions
+          .filter(t => t.type === 'expense' && !isPaidTransaction(t) && t.dueDate)
+          .forEach(t => {
+            const days = diffDays(t.dueDate);
+            rows.push({
+              id: `tx-${t.id}`,
+              sourceId: t.id,
+              type: 'conta',
+              title: t.description || 'Conta pendente',
+              amount: parseFloat(t.amount) || 0,
+              dueDate: t.dueDate,
+              days,
+              bank: t.bank || '',
+              shouldNotify:
+                reminderSettings.days.includes(days) ||
+                (reminderSettings.overdue && days < 0)
+            });
+          });
+
+        // Faturas de cartão ainda não totalmente pagas.
+        cardAnalysisData
+          .filter(r =>
+            r.invoiceDueDate &&
+            (parseFloat(r.invoiceAmount) || 0) > 0.009 &&
+            !r.isPaid
+          )
+          .forEach(r => {
+            const days = diffDays(r.invoiceDueDate);
+            rows.push({
+              id: `invoice-${normalizeCardName(r.cardName)}-${r.monthKey}`,
+              type: 'fatura',
+              title: `Fatura ${r.cardName}`,
+              amount: parseFloat(r.paymentRemaining) > 0
+                ? parseFloat(r.paymentRemaining)
+                : (parseFloat(r.invoiceAmount) || 0),
+              dueDate: r.invoiceDueDate,
+              days,
+              cardName: r.cardName,
+              monthKey: r.monthKey,
+              shouldNotify:
+                reminderSettings.days.includes(days) ||
+                (reminderSettings.overdue && days < 0)
+            });
+          });
+
+        // Gastos planejados na aba Futuras.
+        futureExpenses
+          .filter(item => item.date)
+          .forEach(item => {
+            const days = diffDays(item.date);
+            rows.push({
+              id: `future-${item.id}`,
+              sourceId: item.id,
+              type: 'futura',
+              title: `Despesa futura: ${item.description || 'Sem descrição'}`,
+              amount: parseFloat(item.amount) || 0,
+              dueDate: item.date,
+              days,
+              shouldNotify:
+                reminderSettings.days.includes(days) ||
+                (reminderSettings.overdue && days < 0)
+            });
+          });
+
+        return rows
+          .filter(row => row.days <= 30)
+          .sort((a,b) => {
+            const aOver = a.days < 0 ? -1 : 0;
+            const bOver = b.days < 0 ? -1 : 0;
+            if (aOver !== bOver) return aOver - bOver;
+            return a.days - b.days || String(a.dueDate).localeCompare(String(b.dueDate));
+          });
+      }, [
+        transactions,
+        cardAnalysisData,
+        futureExpenses,
+        reminderSettings.days,
+        reminderSettings.overdue,
+        reminderTick
+      ]);
+
+      useEffect(() => {
+        const timer = setInterval(() => setReminderTick(v => v + 1), 60000);
+        return () => clearInterval(timer);
+      }, []);
+
+      useEffect(() => {
+        if (!reminderSettings.enabled || !reminderSettings.browser) return;
+        if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+
+        let sent = {};
+        try {
+          sent = JSON.parse(localStorage.getItem('financial_reminder_sent') || '{}');
+        } catch (_) {
+          sent = {};
+        }
+
+        const now = new Date();
+        const todayKey = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+        const keepAfter = Date.now() - (45 * 86400000);
+
+        Object.keys(sent).forEach(key => {
+          if ((parseInt(sent[key], 10) || 0) < keepAfter) delete sent[key];
+        });
+
+        reminderAlerts
+          .filter(alert => alert.shouldNotify)
+          .slice(0, 12)
+          .forEach(alert => {
+            const sendKey = `${todayKey}__${alert.id}__${alert.days}`;
+            if (sent[sendKey]) return;
+
+            const whenText =
+              alert.days < 0
+                ? `Vencida há ${Math.abs(alert.days)} dia${Math.abs(alert.days) === 1 ? '' : 's'}`
+                : alert.days === 0
+                  ? 'Vence hoje'
+                  : alert.days === 1
+                    ? 'Vence amanhã'
+                    : `Vence em ${alert.days} dias`;
+
+            try {
+              new Notification(`Finanças Pro — ${whenText}`, {
+                body: `${alert.title} • R$ ${Number(alert.amount || 0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`,
+                tag: `financas-pro-${alert.id}`,
+                renotify: false
+              });
+              sent[sendKey] = Date.now();
+            } catch (err) {
+              console.error('Erro ao exibir lembrete:', err);
+            }
+          });
+
+        localStorage.setItem('financial_reminder_sent', JSON.stringify(sent));
+      }, [
+        reminderAlerts,
+        reminderSettings.enabled,
+        reminderSettings.browser,
+        notificationPermission,
+        reminderTick
+      ]);
+
+      const reminderStatusText = (alert) => {
+        if (alert.days < 0) {
+          const n = Math.abs(alert.days);
+          return `Vencida há ${n} dia${n === 1 ? '' : 's'}`;
+        }
+        if (alert.days === 0) return 'Vence hoje';
+        if (alert.days === 1) return 'Vence amanhã';
+        return `Vence em ${alert.days} dias`;
+      };
+
       const handleExportData = () => {
         try {
           // Backup completo: usa o estado atual e também uma cópia dos dados persistidos no navegador.
@@ -18346,7 +19483,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     <td>${formatToDDMMAAAA(t.dueDate)}</td>
                     <td>${t.description}</td>
                     <td>${t.type === 'transfer' ? 'Transferência' : (categories.find(c => c.id === t.category)?.name || 'Outros')}</td>
-                    <td>${t.type === 'transfer' ? `${t.bank} &rarr; ${t.destinationBank}` : t.bank}</td>
+                    <td>${t.type === 'transfer' ? `${displayFinancialPlace(t.bank)} &rarr; ${displayFinancialPlace(t.destinationBank)}` : displayFinancialPlace(t.bank)}</td>
                     <td>${t.paymentMethod}</td>
                     <td>${isPaidTransaction(t) ? `Confirmado${getEffectivePaymentDate(t) ? ` - Pago em ${formatToDDMMAAAA(getEffectivePaymentDate(t))}` : ''}` : 'Pendente'}</td>
                     <td>${t.type === 'expense' ? (t.budgetStatus === 'nao_orcado' ? 'Não orçado' : 'Orçado') : '—'}</td>
@@ -18745,6 +19882,14 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   <Calendar className="h-3.5 w-3.5" /> Lançamentos
                 </button>
                 <button
+                  onClick={() => setActiveTab('cofrinho')}
+                  className={`flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                    activeTab === 'cofrinho' ? 'bg-emerald-500 text-white font-bold shadow-md' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  <PiggyBank className="h-3.5 w-3.5" /> Cofrinho
+                </button>
+                <button
                   onClick={() => setActiveTab('cards')}
                   className={`flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                     activeTab === 'cards' ? 'bg-indigo-600 text-white font-bold shadow-md' : 'text-slate-500 hover:text-slate-800'
@@ -18828,16 +19973,19 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     } else if (activeTab === 'future') {
                       resetFutureForm();
                       setTimeout(() => document.getElementById('future-expense-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                    } else if (activeTab === 'cofrinho') {
+                      resetCofrinhoForm('deposit');
+                      setTimeout(() => document.getElementById('cofrinho-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
                     } else {
                       resetForm(); setIsModalOpen(true); 
                     }
                   }}
                   className={`flex-1 xl:flex-none items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl transition-all shadow-sm flex text-white ${
-                    (activeTab === 'cards' || activeTab === 'list') ? 'bg-indigo-600 hover:bg-indigo-700' : activeTab === 'future' ? 'bg-rose-500 hover:bg-rose-600' : 'bg-emerald-500 hover:bg-emerald-600'
+                    (activeTab === 'cards' || activeTab === 'list') ? 'bg-indigo-600 hover:bg-indigo-700' : activeTab === 'future' ? 'bg-rose-500 hover:bg-rose-600' : activeTab === 'cofrinho' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-emerald-500 hover:bg-emerald-600'
                   }`}
                 >
                   <Plus className="h-4 w-4 stroke-[3px]" /> 
-                  {(activeTab === 'cards' || activeTab === 'list') ? 'Novo Lançamento' : activeTab === 'future' ? 'Novo Gasto Futuro' : 'Novo Lançamento'}
+                  {(activeTab === 'cards' || activeTab === 'list') ? 'Novo Lançamento' : activeTab === 'future' ? 'Novo Gasto Futuro' : activeTab === 'cofrinho' ? 'Novo Depósito' : 'Novo Lançamento'}
                 </button>
               </div>
             </div>
@@ -19091,8 +20239,139 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </div>
 
                     <div className="neo-white-panel">
-                      <div className="neo-white-title"><span><AlertCircle className="w-4 h-4"/> Alertas e Notificações</span><button onClick={()=>setActiveTab('future')}>Ver futuras</button></div>
+                      <div className="neo-white-title">
+                        <span><AlertCircle className="w-4 h-4"/> Alertas e Notificações</span>
+                        <div className="reminder-head-actions-v109">
+                          <button onClick={()=>setShowReminderSettings(v=>!v)}>Lembretes</button>
+                          <button onClick={()=>setActiveTab('future')}>Ver futuras</button>
+                        </div>
+                      </div>
+
+                      {showReminderSettings && (
+                        <div className="reminder-settings-v109">
+                          <div className="reminder-settings-top-v109">
+                            <div>
+                              <b>Lembretes no celular</b>
+                              <span>Escolha quando deseja ser avisado das contas e faturas.</span>
+                            </div>
+
+                            <label className="reminder-switch-v109">
+                              <input
+                                type="checkbox"
+                                checked={!!reminderSettings.enabled}
+                                onChange={(e)=>saveReminderSettings({...reminderSettings,enabled:e.target.checked})}
+                              />
+                              <span>{reminderSettings.enabled ? 'Ativado' : 'Desativado'}</span>
+                            </label>
+                          </div>
+
+                          <div className="reminder-permission-v109">
+                            <div>
+                              <span>Notificação do aparelho</span>
+                              <b>
+                                {notificationPermission === 'granted'
+                                  ? 'Permitida'
+                                  : notificationPermission === 'denied'
+                                    ? 'Bloqueada'
+                                    : notificationPermission === 'unsupported'
+                                      ? 'Não disponível'
+                                      : 'Ainda não permitida'}
+                              </b>
+                            </div>
+                            <div className="reminder-permission-actions-v109">
+                              <button type="button" onClick={requestBrowserNotifications}>Ativar notificações</button>
+                              <button type="button" onClick={testBrowserNotification} disabled={notificationPermission!=='granted'}>Testar</button>
+                            </div>
+                          </div>
+
+                          <div className="reminder-days-v109">
+                            <span>Avisar com antecedência</span>
+                            {[7,3,1,0].map(day => (
+                              <label key={day} className={reminderSettings.days.includes(day) ? 'active' : ''}>
+                                <input
+                                  type="checkbox"
+                                  checked={reminderSettings.days.includes(day)}
+                                  onChange={(e)=>{
+                                    const nextDays = e.target.checked
+                                      ? [...reminderSettings.days,day]
+                                      : reminderSettings.days.filter(d=>d!==day);
+                                    saveReminderSettings({...reminderSettings,days:nextDays});
+                                  }}
+                                />
+                                {day===0?'No dia':day===1?'1 dia':`${day} dias`}
+                              </label>
+                            ))}
+                            <label className={reminderSettings.overdue ? 'active overdue' : 'overdue'}>
+                              <input
+                                type="checkbox"
+                                checked={!!reminderSettings.overdue}
+                                onChange={(e)=>saveReminderSettings({...reminderSettings,overdue:e.target.checked})}
+                              />
+                              Contas vencidas
+                            </label>
+                          </div>
+
+                          <div className="sms-server-panel-v110">
+                            <div className="sms-server-icon-v110">SMS</div>
+                            <div className="sms-server-main-v110">
+                              <span>SMS automático para o celular</span>
+                              <b>
+                                {smsServiceStatus?.ready
+                                  ? 'Servidor SMS ativo'
+                                  : 'Aguardando configuração do Firebase/Twilio'}
+                              </b>
+                              <small>
+                                Destino protegido no servidor • o número completo não fica gravado no index.html
+                              </small>
+                            </div>
+                            <div className={`sms-server-status-v110 ${smsServiceStatus?.ready ? 'ready' : 'pending'}`}>
+                              {smsServiceStatus?.ready ? 'Ativo' : 'Configurar'}
+                            </div>
+                          </div>
+
+                          {smsServiceStatus?.lastCheckAt && (
+                            <div className="sms-last-status-v110">
+                              <span>Última verificação do servidor: {new Date(smsServiceStatus.lastCheckAt).toLocaleString('pt-BR')}</span>
+                              {smsServiceStatus.lastSentAt && (
+                                <span>Último SMS enviado: {new Date(smsServiceStatus.lastSentAt).toLocaleString('pt-BR')}</span>
+                              )}
+                              {smsServiceStatus.lastError && (
+                                <span className="error">Erro: {smsServiceStatus.lastError}</span>
+                              )}
+                            </div>
+                          )}
+
+                          <div className="reminder-note-v109">
+                            <b>Notificação do aparelho:</b> funciona com o Finanças Pro aberto/ativo.
+                            <br/>
+                            <b>SMS automático:</b> depois que a pasta <b>firebase-sms</b> for publicada no Firebase,
+                            os avisos são enviados pelo servidor mesmo com o programa fechado.
+                          </div>
+                        </div>
+                      )}
+
                       <div className="divide-y divide-slate-100">
+                        {reminderAlerts.filter(a=>a.shouldNotify).slice(0,5).map((alert,i)=>(
+                          <div key={`payment-reminder-${alert.id}-${i}`} className={`reminder-row-v109 ${alert.days<0?'overdue':alert.days===0?'today':''}`}>
+                            <div className="reminder-icon-v109"><Clock className="w-4 h-4"/></div>
+                            <div className="reminder-row-main-v109">
+                              <div className="font-bold text-xs text-slate-800">{alert.title}</div>
+                              <div className="text-[9px] text-slate-500">
+                                {reminderStatusText(alert)} • {formatToDDMMAAAA(alert.dueDate)} • R$ {Number(alert.amount||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+                              </div>
+                            </div>
+                            {reminderSettings.whatsapp && (
+                              <button
+                                type="button"
+                                className="reminder-whatsapp-v109"
+                                onClick={()=>openWhatsAppReminder(alert)}
+                                title="Enviar este lembrete pelo WhatsApp"
+                              >
+                                WhatsApp
+                              </button>
+                            )}
+                          </div>
+                        ))}
                         {resumoData.pmList
                           .filter(f => {
                             const invoiceValue = Number(f.invoiceTarget || f.totalValue || 0);
@@ -19640,7 +20919,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                                   <td className="px-6 py-4 text-xs font-medium text-slate-600">
                                     {t.type === 'transfer' ? (
                                       <span className="flex items-center gap-1">
-                                        {t.bank} <ChevronRight className="w-3 h-3 text-slate-400" /> {t.destinationBank}
+                                        {displayFinancialPlace(t.bank)} <ChevronRight className="w-3 h-3 text-slate-400" /> {displayFinancialPlace(t.destinationBank)}
                                       </span>
                                     ) : (
                                       t.bank
@@ -24856,7 +26135,98 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
               })()}
 
               {/* ABA SINCRONIZAÇÃO COMPARTILHADA DO 50/30/20 */}
-              {activeTab === 'sync' && (
+              {/* ABA COFRINHO */}
+              {activeTab === 'cofrinho' && (() => {
+                const money = value => (parseFloat(value) || 0).toLocaleString('pt-BR', {minimumFractionDigits:2,maximumFractionDigits:2});
+                const currentMonthKey = cofrinhoCurrentMonthKey();
+                return (
+                  <div className="cofrinho-page-v111 cofrinho-page-v112">
+                    <section className="cofrinho-hero-v111">
+                      <div className="cofrinho-hero-icon-v111"><PiggyBank className="w-7 h-7"/></div>
+                      <div className="cofrinho-hero-copy-v111">
+                        <span>Reserva separada das despesas</span><h2>Meu Cofrinho</h2>
+                        <p>Guarde uma vez ou programe depósitos mensais. O dinheiro sai da conta na data programada e continua fora das despesas e metas.</p>
+                      </div>
+                      <div className="cofrinho-main-balance-v111"><small>Saldo no Cofrinho</small><strong>R$ {money(cofrinhoSummary.balance)}</strong><span>Programado futuro: R$ {money(cofrinhoSummary.scheduledPending)}</span></div>
+                    </section>
+
+                    <div className="cofrinho-summary-grid-v111 cofrinho-summary-grid-v112">
+                      <div className="cofrinho-summary-card-v111 deposit"><span>Total guardado</span><strong>R$ {money(cofrinhoSummary.deposits)}</strong><small>Depósitos que já saíram das contas.</small></div>
+                      <div className="cofrinho-summary-card-v111 withdrawal"><span>Total resgatado</span><strong>R$ {money(cofrinhoSummary.withdrawals)}</strong><small>Valores devolvidos para suas contas.</small></div>
+                      <div className="cofrinho-summary-card-v111 month"><span>Guardado neste mês</span><strong>R$ {money(cofrinhoSummary.monthDeposits)}</strong><small>Resgatado no mês: R$ {money(cofrinhoSummary.monthWithdrawals)}</small></div>
+                      <div className="cofrinho-summary-card-v111 scheduled-v112"><span>Próximos depósitos</span><strong>R$ {money(cofrinhoSummary.scheduledPending)}</strong><small>{cofrinhoScheduleGroups.reduce((s,g)=>s+g.pendingCount,0)} depósito(s) ainda programado(s).</small></div>
+                    </div>
+
+                    <section className="cofrinho-form-card-v111" id="cofrinho-form">
+                      <div className="cofrinho-section-title-v111">
+                        <div><h3>{cofrinhoEditingScheduleId ? 'Editar próximos depósitos' : cofrinhoEditingId ? 'Editar movimentação' : 'Movimentar o Cofrinho'}</h3><p>Escolha depósito único, depósito mensal programado ou resgate.</p></div>
+                        {(cofrinhoEditingId || cofrinhoEditingScheduleId) && <button type="button" onClick={()=>resetCofrinhoForm('deposit')} className="cofrinho-cancel-edit-v111">Cancelar edição</button>}
+                      </div>
+
+                      <form onSubmit={handleSaveCofrinho} className="cofrinho-form-wrap-v112">
+                        <div className="cofrinho-top-options-v112">
+                          <div className="cofrinho-operation-v111">
+                            <button type="button" onClick={()=>setCofrinhoForm(p=>({...p,operation:'deposit',description:p.operation==='withdraw'?'Guardar no Cofrinho':p.description}))} className={cofrinhoForm.operation==='deposit'?'active deposit':''}><TrendingDown className="w-4 h-4"/> Depositar</button>
+                            <button type="button" onClick={()=>{setCofrinhoEditingScheduleId(null);setCofrinhoForm(p=>({...p,operation:'withdraw',mode:'single',description:p.operation==='deposit'?'Resgate do Cofrinho':p.description}));}} className={cofrinhoForm.operation==='withdraw'?'active withdraw':''}><TrendingUp className="w-4 h-4"/> Resgatar</button>
+                          </div>
+                          {cofrinhoForm.operation==='deposit' && <div className="cofrinho-mode-v112">
+                            <button type="button" onClick={()=>{setCofrinhoEditingScheduleId(null);setCofrinhoForm(p=>({...p,mode:'single'}));}} className={cofrinhoForm.mode==='single'?'active':''}>Depósito único</button>
+                            <button type="button" onClick={()=>{setCofrinhoEditingId(null);setCofrinhoForm(p=>({...p,mode:'scheduled',startMonth:p.startMonth||currentMonthKey,endMonth:p.endMonth||currentMonthKey}));}} className={cofrinhoForm.mode==='scheduled'?'active scheduled':''}><Calendar className="w-3.5 h-3.5"/> Depósito programado</button>
+                          </div>}
+                        </div>
+
+                        <div className={`cofrinho-form-grid-v111 cofrinho-form-grid-v112 ${cofrinhoForm.mode==='scheduled'&&cofrinhoForm.operation==='deposit'?'scheduled':''}`}>
+                          <label><span>{cofrinhoForm.operation==='deposit'?'Conta de origem':'Conta de destino'}</span><select value={cofrinhoForm.bank||banks[0]||''} onChange={e=>setCofrinhoForm(p=>({...p,bank:e.target.value}))} required><option value="">Escolha a conta</option>{banks.map(bank=><option key={bank} value={bank}>{bank}</option>)}</select></label>
+                          <label><span>{cofrinhoForm.mode==='scheduled'?'Valor mensal':'Valor'}</span><div className="cofrinho-money-input-v111"><b>R$</b><input type="number" step="0.01" min="0.01" value={cofrinhoForm.amount} onChange={e=>setCofrinhoForm(p=>({...p,amount:e.target.value}))} placeholder="0,00" required/></div></label>
+                          {cofrinhoForm.operation==='deposit'&&cofrinhoForm.mode==='scheduled' ? <>
+                            <label><span>Mês inicial</span><input type="month" min={currentMonthKey} value={cofrinhoForm.startMonth} onChange={e=>setCofrinhoForm(p=>({...p,startMonth:e.target.value,endMonth:p.endMonth<e.target.value?e.target.value:p.endMonth}))} required/></label>
+                            <label><span>Mês final</span><input type="month" min={cofrinhoForm.startMonth||currentMonthKey} value={cofrinhoForm.endMonth} onChange={e=>setCofrinhoForm(p=>({...p,endMonth:e.target.value}))} required/></label>
+                            <label><span>Dia do desconto</span><select value={cofrinhoForm.scheduleDay} onChange={e=>setCofrinhoForm(p=>({...p,scheduleDay:e.target.value}))}>{Array.from({length:31}).map((_,i)=><option key={i+1} value={String(i+1)}>Dia {i+1}</option>)}</select></label>
+                          </> : <label><span>Data</span><input type="date" value={cofrinhoForm.date} onChange={e=>setCofrinhoForm(p=>({...p,date:e.target.value}))} required/></label>}
+                          <label className="cofrinho-description-v111"><span>Descrição</span><input type="text" value={cofrinhoForm.description} onChange={e=>setCofrinhoForm(p=>({...p,description:e.target.value}))} placeholder="Ex.: Reserva, viagem, emergência"/></label>
+                          <button type="submit" className={`cofrinho-submit-v111 ${cofrinhoForm.operation}`}><PiggyBank className="w-4 h-4"/>{cofrinhoEditingScheduleId?'Salvar próximos':cofrinhoEditingId?'Salvar alteração':cofrinhoForm.operation==='withdraw'?'Resgatar dinheiro':cofrinhoForm.mode==='scheduled'?'Programar depósitos':'Guardar dinheiro'}</button>
+                        </div>
+
+                        {cofrinhoForm.operation==='deposit'&&cofrinhoForm.mode==='scheduled' && <div className="cofrinho-preview-v112">
+                          <div><span>Período</span><b>{cofrinhoSchedulePreview.firstDate?formatToDDMMAAAA(cofrinhoSchedulePreview.firstDate):'—'} → {cofrinhoSchedulePreview.lastDate?formatToDDMMAAAA(cofrinhoSchedulePreview.lastDate):'—'}</b></div>
+                          <div><span>Quantidade</span><b>{cofrinhoSchedulePreview.count} mês(es)</b></div>
+                          <div><span>Valor mensal</span><b>R$ {money(cofrinhoForm.amount)}</b></div>
+                          <div className="total"><span>Total que será guardado</span><strong>R$ {money(cofrinhoSchedulePreview.total)}</strong></div>
+                        </div>}
+                      </form>
+
+                      <div className="cofrinho-rule-v111"><CheckCircle className="w-4 h-4"/><div><b>O depósito programado não é despesa.</b><span>Os meses futuros entram na previsão. O saldo atual da conta só diminui quando chega a data programada. Programações pausadas deixam de afetar a previsão.</span></div></div>
+                    </section>
+
+                    {cofrinhoScheduleGroups.length>0 && <section className="cofrinho-schedules-card-v112">
+                      <div className="cofrinho-section-title-v111"><div><h3>Depósitos programados</h3><p>Pausar, editar ou cancelar os próximos meses sem alterar depósitos que já foram realizados.</p></div><span className="cofrinho-history-count-v111">{cofrinhoScheduleGroups.length} programação(ões)</span></div>
+                      <div className="cofrinho-schedules-list-v112">{cofrinhoScheduleGroups.map(group=><div key={group.id} className={`cofrinho-schedule-row-v112 ${group.paused?'paused':''}`}>
+                        <div className="cofrinho-schedule-status-v112"><Calendar className="w-4 h-4"/></div>
+                        <div className="cofrinho-schedule-main-v112"><b>{group.description}</b><span>{group.bank} • R$ {money(group.amount)} por mês • {formatToDDMMAAAA(group.startDate)} a {formatToDDMMAAAA(group.endDate)}</span></div>
+                        <div className="cofrinho-schedule-progress-v112"><span>{group.paidCount}/{group.totalCount} realizados</span><div><i style={{width:`${Math.min(100,(group.paidCount/group.totalCount)*100)}%`}}></i></div><small>{group.next ? `${group.paused?'Pausado • ':'Próximo • '}${formatToDDMMAAAA(group.next.dueDate)}` : 'Programação concluída'}</small></div>
+                        <div className="cofrinho-schedule-total-v112"><span>Total previsto</span><b>R$ {money(group.totalPlanned)}</b></div>
+                        <div className="cofrinho-schedule-actions-v112">{group.pendingCount>0 && <><button type="button" onClick={()=>handleToggleCofrinhoSchedule(group)} className={group.paused?'resume':'pause'}>{group.paused?'Retomar':'Pausar'}</button><button type="button" onClick={()=>handleEditCofrinhoSchedule(group)}>Editar próximos</button><button type="button" className="cancel" onClick={()=>handleCancelCofrinhoScheduleFuture(group)}>Cancelar próximos</button></>}</div>
+                      </div>)}</div>
+                    </section>}
+
+                    <section className="cofrinho-history-card-v111">
+                      <div className="cofrinho-section-title-v111"><div><h3>Histórico e próximos depósitos</h3><p>Movimentações realizadas e depósitos mensais que ainda estão programados.</p></div><span className="cofrinho-history-count-v111">{cofrinhoMovements.length} registro(s)</span></div>
+                      {cofrinhoMovements.length===0 ? <div className="cofrinho-empty-v111"><PiggyBank className="w-8 h-8"/><b>O Cofrinho ainda está vazio.</b><span>Faça um depósito único ou crie uma programação mensal.</span></div> : <div className="cofrinho-history-list-v111">{cofrinhoMovements.map(item=>{
+                        const isDeposit=item.cofrinhoMovement==='deposit'; const isPaid=isPaidTransaction(item); const isScheduled=!!item.cofrinhoScheduleId&&!isPaid; const bankName=isDeposit?item.bank:item.destinationBank;
+                        return <div key={item.id} className={`cofrinho-history-row-v111 ${isDeposit?'deposit':'withdraw'} ${isScheduled?'scheduled-v112':''} ${item.cofrinhoSchedulePaused?'paused-v112':''}`}>
+                          <div className="cofrinho-history-icon-v111">{isScheduled?<Calendar className="w-4 h-4"/>:isDeposit?<TrendingDown className="w-4 h-4"/>:<TrendingUp className="w-4 h-4"/>}</div>
+                          <div className="cofrinho-history-main-v111"><b>{item.description || (isDeposit?'Depósito no Cofrinho':'Resgate do Cofrinho')}</b><span>{isDeposit?`${bankName} → Cofrinho`:`Cofrinho → ${bankName}`} • {formatToDDMMAAAA(item.dueDate)}</span></div>
+                          <div className={`cofrinho-history-type-v111 ${isScheduled?'scheduled-v112':''}`}>{isScheduled?(item.cofrinhoSchedulePaused?'Pausado':'Programado'):isDeposit?'Depósito':'Resgate'}</div>
+                          <strong className={isScheduled?'scheduled-v112':isDeposit?'deposit':'withdraw'}>{isScheduled?'':isDeposit?'+':'−'} R$ {money(item.amount)}</strong>
+                          <div className="cofrinho-history-actions-v111"><button type="button" onClick={()=>handleEditCofrinho(item)} title={isScheduled?'Editar programação':'Editar'}><Edit3 className="w-4 h-4"/></button>{!isScheduled && <button type="button" className="delete" onClick={()=>setDeleteConfirmation({isOpen:true,transactionId:item.id,isPaymanager:false,isCard:false})} title="Excluir"><Trash2 className="w-4 h-4"/></button>}</div>
+                        </div>;
+                      })}</div>}
+                    </section>
+                  </div>
+                );
+              })()}
+
+                            {activeTab === 'sync' && (
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
                   <div className="flex items-center gap-3">
                     <Smartphone className="w-6 h-6 text-emerald-500" />
