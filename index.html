@@ -13470,6 +13470,22 @@
   }
 </style>
 
+
+<style id="financas-pro-alertas-cofrinho-v114">
+  .reminder-cofrinho-rule-v114{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 7px;
+    border:1px solid #bbf7d0;
+    border-radius:999px;
+    background:#f0fdf4;
+    color:#047857;
+    font-size:7px;
+    font-weight:950;
+    white-space:nowrap;
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13548,7 +13564,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '113';
+    const APP_VERSION = '114';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -18921,7 +18937,19 @@
         const now = new Date();
         const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
         return futureExpenses
-          .filter(item => String(item?.date || '').slice(0, 7) === currentMonthKey)
+          .filter(item => {
+            const description = String(item?.description || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+            const category = String(item?.category || item?.categoryName || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+            const isCofrinho =
+              !!item?.cofrinhoMovement ||
+              !!item?.cofrinhoScheduleId ||
+              !!item?.cofrinhoBank ||
+              description === 'cofrinho' ||
+              description.startsWith('cofrinho ') ||
+              category.includes('cofrinho');
+
+            return String(item?.date || '').slice(0, 7) === currentMonthKey && !isCofrinho;
+          })
           .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
       }, [futureExpenses]);
 
@@ -19045,6 +19073,39 @@
         window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
       };
 
+      const isCofrinhoRecord = (item) => {
+        if (!item) return false;
+
+        const normalize = (value) => String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+
+        const description = normalize(item.description || item.title || item.nome);
+        const category = normalize(item.category || item.categoryName || item.categoria);
+        const bank = normalize(item.bank);
+        const destinationBank = normalize(item.destinationBank);
+        const source = normalize(item.source || item.origin || item.origem);
+
+        return Boolean(
+          item.cofrinhoMovement ||
+          item.cofrinhoScheduleId ||
+          item.cofrinhoBank ||
+          bank === normalize(COFRINHO_BANK) ||
+          destinationBank === normalize(COFRINHO_BANK) ||
+          bank === 'cofrinho' ||
+          destinationBank === 'cofrinho' ||
+          category.includes('cofrinho') ||
+          source.includes('cofrinho') ||
+          description === 'cofrinho' ||
+          description.startsWith('cofrinho ') ||
+          description.includes('deposito no cofrinho') ||
+          description.includes('guardar no cofrinho') ||
+          description.includes('resgate do cofrinho')
+        );
+      };
+
       const reminderAlerts = useMemo(() => {
         const today = new Date();
         today.setHours(0,0,0,0);
@@ -19072,7 +19133,12 @@
 
         // Contas normais pendentes.
         transactions
-          .filter(t => t.type === 'expense' && !isPaidTransaction(t) && t.dueDate)
+          .filter(t =>
+            t.type === 'expense' &&
+            !isCofrinhoRecord(t) &&
+            !isPaidTransaction(t) &&
+            t.dueDate
+          )
           .forEach(t => {
             const days = diffDays(t.dueDate);
             rows.push({
@@ -19114,7 +19180,7 @@
 
         // Gastos planejados na aba Futuras.
         futureExpenses
-          .filter(item => item.date)
+          .filter(item => item.date && !isCofrinhoRecord(item))
           .forEach(item => {
             const days = diffDays(item.date);
             rows.push({
@@ -19130,7 +19196,7 @@
           });
 
         return rows
-          .filter(row => isInsideAlertWindow(row.days))
+          .filter(row => !isCofrinhoRecord(row) && isInsideAlertWindow(row.days))
           .sort((a,b) => {
             const aOver = a.days < 0 ? -1 : 0;
             const bOver = b.days < 0 ? -1 : 0;
@@ -20289,6 +20355,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         <span><AlertCircle className="w-4 h-4"/> Alertas e Notificações</span>
                         <div className="reminder-head-actions-v109">
                           <span className="reminder-window-v113">± 30 dias</span>
+                          <span className="reminder-cofrinho-rule-v114">Cofrinho fora dos alertas</span>
                           <button onClick={()=>setShowReminderSettings(v=>!v)}>Lembretes</button>
                           <button onClick={()=>setActiveTab('future')}>Ver futuras</button>
                         </div>
@@ -20392,6 +20459,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             <b>Notificação do aparelho:</b> funciona com o Finanças Pro aberto/ativo.
                             <br/>
                             <b>Janela de alertas:</b> até 30 dias vencida e próximos 30 dias. Faturas históricas mais antigas ficam somente no histórico.
+                            <br/>
+                            <b>Cofrinho:</b> depósitos, aplicações e resgates não são contas e não aparecem como vencidos.
                             <br/>
                             <b>SMS automático:</b> depois que a pasta <b>firebase-sms</b> for publicada no Firebase,
                             os avisos são enviados pelo servidor mesmo com o programa fechado.
