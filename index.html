@@ -13429,6 +13429,47 @@
 @media(max-width:1250px){.cofrinho-form-grid-v112.scheduled{grid-template-columns:repeat(3,minmax(0,1fr))!important}.cofrinho-schedule-row-v112{grid-template-columns:34px minmax(0,1fr) 150px 110px}.cofrinho-schedule-actions-v112{grid-column:2/-1}}@media(max-width:900px){.cofrinho-summary-grid-v112{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cofrinho-top-options-v112{align-items:stretch;flex-direction:column}.cofrinho-mode-v112{width:100%}.cofrinho-mode-v112 button{flex:1}.cofrinho-preview-v112{grid-template-columns:1fr 1fr}.cofrinho-schedule-row-v112{grid-template-columns:34px minmax(0,1fr) 120px}.cofrinho-schedule-total-v112{display:none}.cofrinho-schedule-actions-v112{grid-column:2/-1;justify-content:flex-start}}@media(max-width:600px){.cofrinho-summary-grid-v112{grid-template-columns:1fr!important}.cofrinho-form-grid-v112.scheduled{grid-template-columns:1fr!important}.cofrinho-preview-v112{grid-template-columns:1fr}.cofrinho-schedule-row-v112{grid-template-columns:30px minmax(0,1fr)}.cofrinho-schedule-progress-v112{grid-column:2}.cofrinho-schedule-actions-v112{grid-column:2}}
 </style>
 
+
+<style id="financas-pro-alertas-limpos-v113">
+  .reminder-window-v113{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 7px;
+    border:1px solid #dbeafe;
+    border-radius:999px;
+    background:#eff6ff;
+    color:#2563eb;
+    font-size:7px;
+    font-weight:950;
+    white-space:nowrap;
+  }
+  .reminder-empty-v113{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding:11px 4px;
+    color:#047857;
+  }
+  .reminder-empty-v113 svg{
+    flex:0 0 auto;
+    margin-top:1px;
+  }
+  .reminder-empty-v113 b{
+    display:block;
+    color:#31566a;
+    font-size:9px;
+    font-weight:950;
+  }
+  .reminder-empty-v113 span{
+    display:block;
+    margin-top:2px;
+    color:#7a8f9f;
+    font-size:7px;
+    font-weight:700;
+    line-height:1.3;
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13507,7 +13548,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '112';
+    const APP_VERSION = '113';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -19017,6 +19058,17 @@
         };
 
         const rows = [];
+        const OVERDUE_ALERT_LIMIT_DAYS = 30;
+        const isInsideAlertWindow = (days) =>
+          Number.isFinite(days) &&
+          days >= -OVERDUE_ALERT_LIMIT_DAYS &&
+          days <= 30;
+
+        const shouldNotifyForDay = (days) =>
+          isInsideAlertWindow(days) && (
+            reminderSettings.days.includes(days) ||
+            (reminderSettings.overdue && days < 0)
+          );
 
         // Contas normais pendentes.
         transactions
@@ -19032,9 +19084,7 @@
               dueDate: t.dueDate,
               days,
               bank: t.bank || '',
-              shouldNotify:
-                reminderSettings.days.includes(days) ||
-                (reminderSettings.overdue && days < 0)
+              shouldNotify: shouldNotifyForDay(days)
             });
           });
 
@@ -19058,9 +19108,7 @@
               days,
               cardName: r.cardName,
               monthKey: r.monthKey,
-              shouldNotify:
-                reminderSettings.days.includes(days) ||
-                (reminderSettings.overdue && days < 0)
+              shouldNotify: shouldNotifyForDay(days)
             });
           });
 
@@ -19077,14 +19125,12 @@
               amount: parseFloat(item.amount) || 0,
               dueDate: item.date,
               days,
-              shouldNotify:
-                reminderSettings.days.includes(days) ||
-                (reminderSettings.overdue && days < 0)
+              shouldNotify: shouldNotifyForDay(days)
             });
           });
 
         return rows
-          .filter(row => row.days <= 30)
+          .filter(row => isInsideAlertWindow(row.days))
           .sort((a,b) => {
             const aOver = a.days < 0 ? -1 : 0;
             const bOver = b.days < 0 ? -1 : 0;
@@ -20242,6 +20288,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       <div className="neo-white-title">
                         <span><AlertCircle className="w-4 h-4"/> Alertas e Notificações</span>
                         <div className="reminder-head-actions-v109">
+                          <span className="reminder-window-v113">± 30 dias</span>
                           <button onClick={()=>setShowReminderSettings(v=>!v)}>Lembretes</button>
                           <button onClick={()=>setActiveTab('future')}>Ver futuras</button>
                         </div>
@@ -20344,6 +20391,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                           <div className="reminder-note-v109">
                             <b>Notificação do aparelho:</b> funciona com o Finanças Pro aberto/ativo.
                             <br/>
+                            <b>Janela de alertas:</b> até 30 dias vencida e próximos 30 dias. Faturas históricas mais antigas ficam somente no histórico.
+                            <br/>
                             <b>SMS automático:</b> depois que a pasta <b>firebase-sms</b> for publicada no Firebase,
                             os avisos são enviados pelo servidor mesmo com o programa fechado.
                           </div>
@@ -20372,16 +20421,15 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             )}
                           </div>
                         ))}
-                        {resumoData.pmList
-                          .filter(f => {
-                            const invoiceValue = Number(f.invoiceTarget || f.totalValue || 0);
-                            if (invoiceValue <= 0.009) return false;
-                            const difference = Math.abs((f.paidAmount || 0) - invoiceValue);
-                            return !f.isPaid || difference > 0.01;
-                          })
-                          .slice(0,3)
-                          .map((f,i)=><div key={`invoice-alert-${i}`} className="py-2.5 flex gap-2"><div className="w-7 h-7 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0"><AlertCircle className="w-4 h-4"/></div><div><div className="font-bold text-xs text-slate-800">Fatura {f.cardName}</div><div className="text-[9px] text-slate-500">{f.isPartial?`Pagamento parcial • falta R$ ${Number(f.paymentRemaining||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`:!f.isPaid?'Pagamento pendente':`Diferença de R$ ${Math.abs((f.paidAmount||0)-(f.invoiceTarget||f.totalValue||0)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`}</div></div></div>)}
-                        {futureAlertsThisMonth.map((item,i)=><div key={`future-alert-${item.id||i}`} className="py-2.5 flex gap-2"><div className="w-7 h-7 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0"><Clock className="w-4 h-4"/></div><div className="min-w-0"><div className="font-bold text-xs text-slate-800 truncate">Despesa futura: {item.description}</div><div className="text-[9px] text-slate-500">{item.comprador||'Claudinei'} • Data prevista: {formatToDDMMAAAA(item.date)} • Valor: R$ {Number(item.amount||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div></div>)}
+                        {reminderAlerts.filter(a=>a.shouldNotify).length === 0 && (
+                          <div className="reminder-empty-v113">
+                            <CheckCircle className="w-4 h-4"/>
+                            <div>
+                              <b>Nenhuma conta próxima do vencimento</b>
+                              <span>São exibidas contas e faturas de até 30 dias vencidas ou que vencem nos próximos 30 dias.</span>
+                            </div>
+                          </div>
+                        )}
                         <div className="py-2.5 flex gap-2"><div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><HardDrive className="w-4 h-4"/></div><div><div className="font-bold text-xs text-slate-800">Backup</div><div className="text-[9px] text-slate-500">{lastBackupAt?`Último backup: ${new Date(lastBackupAt).toLocaleDateString('pt-BR')}`:'Nenhum backup realizado'}</div></div></div>
                       </div>
                     </div>
