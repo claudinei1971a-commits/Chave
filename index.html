@@ -13486,6 +13486,67 @@
   }
 </style>
 
+
+<style id="financas-pro-tres-paineis-v115">
+  .monthgoals-v28 .monthgoals-bottom-grid-v28{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-card{
+    min-width:0!important;
+  }
+
+  .monthgoals-v28 .monthgoals-card-list-v115{
+    border-color:#cfe0ff!important;
+  }
+
+  .monthgoals-v28 .monthgoals-list-total.credit-v115{
+    background:#eef4ff!important;
+    border-color:#c8d8ff!important;
+  }
+
+  .monthgoals-v28 .monthgoals-list-total.credit-v115 strong{
+    color:#315ed8!important;
+  }
+
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head{
+    gap:8px!important;
+  }
+
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head-actions{
+    gap:6px!important;
+  }
+
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-total{
+    min-width:105px!important;
+    padding:7px 10px!important;
+  }
+
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head button{
+    padding:7px 9px!important;
+    white-space:nowrap!important;
+  }
+
+  @media(max-width:1280px){
+    .monthgoals-v28 .monthgoals-bottom-grid-v28{
+      grid-template-columns:1fr 1fr!important;
+    }
+    .monthgoals-v28 .monthgoals-card-list-v115{
+      grid-column:1/-1;
+    }
+  }
+
+  @media(max-width:800px){
+    .monthgoals-v28 .monthgoals-bottom-grid-v28{
+      grid-template-columns:1fr!important;
+    }
+    .monthgoals-v28 .monthgoals-card-list-v115{
+      grid-column:auto;
+    }
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13564,7 +13625,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '114';
+    const APP_VERSION = '115';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -23263,6 +23324,18 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   })
                   .sort((a,b) => String(a.date || '').localeCompare(String(b.date || '')));
                 const hasFutureMonth = futurosMes.length > 0;
+
+                const lancamentosCartaoCreditoMes =
+                  advancedBuyer === 'Todos' ||
+                  normalizarTextoFinanceiro(advancedBuyer) === normalizarTextoFinanceiro(PRIMARY_BUYER)
+                    ? transactions
+                        .filter(t =>
+                          t.type === 'expense' &&
+                          mesDaTransacao(t) === resumoSelecionado.key &&
+                          isPagamentoFaturaParaCategorias(t)
+                        )
+                        .sort((a,b) => referenciaTransacao(b).localeCompare(referenciaTransacao(a)))
+                    : [];
                 const totalGastosRealizadosMes = lancamentosMes.reduce(
                   (sum, item) => sum + (parseFloat(item.amount) || 0), 0
                 );
@@ -23275,6 +23348,17 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 );
                 const totalGastosFuturosMes = futurosMes.reduce(
                   (sum, item) => sum + (parseFloat(item.amount) || 0), 0
+                );
+
+                const totalCartaoCreditoMes = lancamentosCartaoCreditoMes.reduce(
+                  (sum, item) => sum + (parseFloat(item.amount) || 0), 0
+                );
+                const totalCartaoCreditoPagoMes = lancamentosCartaoCreditoMes
+                  .filter(item => isPaidTransaction(item))
+                  .reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+                const totalCartaoCreditoPendenteMes = Math.max(
+                  0,
+                  totalCartaoCreditoMes - totalCartaoCreditoPagoMes
                 );
 
                 const totalMedia3Meses = (() => {
@@ -24112,6 +24196,72 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                                 <b>{t.description || 'Despesa'}</b>
                                 <small>
                                   {textoDatasTransacao(t)} • {t.bank || 'Sem banco'} •
+                                  <span className={isPaidTransaction(t) ? 'payment-state-v102 paid' : 'payment-state-v102 pending'}>
+                                    {isPaidTransaction(t) ? ' Pago' : ' Pendente'}
+                                  </span>
+                                </small>
+                              </div>
+                              <strong>R$ {moeda(t.amount)}</strong>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="monthgoals-list-card monthgoals-card-list-v115">
+                        <div className="monthgoals-list-head">
+                          <div>
+                            <h3>Cartão de Crédito em {resumoSelecionado.nome}</h3>
+                            <p>
+                              {lancamentosCartaoCreditoMes.length} lançamento(s) •
+                              R$ {moeda(totalCartaoCreditoPagoMes)} pago •
+                              R$ {moeda(totalCartaoCreditoPendenteMes)} pendente
+                            </p>
+                          </div>
+                          <div className="monthgoals-list-head-actions">
+                            <div className="monthgoals-list-total credit-v115">
+                              <span>Total</span>
+                              <strong>R$ {moeda(totalCartaoCreditoMes)}</strong>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={()=>{
+                                setFilterMonth(resumoSelecionado.key);
+                                setFilterType('expense');
+                                setFilterBank('all');
+                                setFilterPaymentMethod('all');
+                                setSearchTerm('');
+                                setFilterCategory(categoriaCartaoCredito?.id || 'all');
+                                setActiveTab('transactions');
+                              }}
+                            >
+                              Abrir Cartão
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="monthgoals-list-body">
+                          {lancamentosCartaoCreditoMes.length === 0 ? (
+                            <div className="monthgoals-empty">Nenhum lançamento de cartão neste mês.</div>
+                          ) : lancamentosCartaoCreditoMes.map(t => (
+                            <button
+                              type="button"
+                              key={`credit-${t.id}`}
+                              className="monthgoals-list-item"
+                              onClick={()=>{
+                                setFilterMonth(resumoSelecionado.key);
+                                setFilterType('expense');
+                                setFilterBank('all');
+                                setFilterPaymentMethod('all');
+                                setSearchTerm('');
+                                setFilterCategory(categoriaCartaoCredito?.id || 'all');
+                                setActiveTab('transactions');
+                              }}
+                              title="Abrir os lançamentos de Cartão de Crédito"
+                            >
+                              <div>
+                                <b>{t.description || 'Cartão de Crédito'}</b>
+                                <small>
+                                  {textoDatasTransacao(t)} • {t.associatedCard || t.bank || 'Cartão'} •
                                   <span className={isPaidTransaction(t) ? 'payment-state-v102 paid' : 'payment-state-v102 pending'}>
                                     {isPaidTransaction(t) ? ' Pago' : ' Pendente'}
                                   </span>
