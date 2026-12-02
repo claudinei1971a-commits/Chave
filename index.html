@@ -13622,6 +13622,9 @@
   @media(min-width:1050px){.sync-access-grid-v123{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
   @media(max-width:767px){.sync-access-grid-v123{grid-template-columns:1fr!important}}
 </style>
+<style id="financas-pro-v124-saude-financeira">
+.health-section-v124{display:grid;gap:10px}.health-section-head-v124{display:flex;align-items:center;justify-content:space-between;color:#fff;padding:4px 2px}.health-section-head-v124 h3{font-weight:900;font-size:16px}.health-section-head-v124 p,.health-section-head-v124 small{font-size:11px;color:#dbeafe}.health-grid-v124{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.health-card-v124{display:flex;flex-direction:column;gap:8px;padding:14px!important}.health-card-v124 .neo-white-title{margin-bottom:4px;font-size:13px}.health-metric-v124{display:flex;flex-direction:column;gap:5px;text-align:left;width:100%;padding:10px;border:1px solid #dbe6f3;border-radius:9px;background:#f8fbff;color:#193a60}.health-metric-v124:hover,.health-line-v124:hover{background:#edf5ff;border-color:#91b7ec}.health-metric-v124>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:6px}.health-metric-v124 b{font-size:11px}.health-metric-v124 em{font-style:normal;font-size:10px;font-weight:800;color:#64748b}.health-metric-v124 strong{font-size:16px;font-weight:900}.health-metric-v124 strong small{font-size:10px;color:#64748b;font-weight:700}.health-metric-v124>span{font-size:10px;color:#64748b}.health-progress-v124{height:7px;overflow:hidden;border-radius:99px;background:#e2e8f0}.health-progress-v124 i{display:block;height:100%;background:#64748b;border-radius:99px}.health-metric-v124.green .health-progress-v124 i{background:#059669}.health-metric-v124.red .health-progress-v124 i{background:#e11d48}.health-metric-v124.amber .health-progress-v124 i{background:#d97706}.health-metric-v124.red>span,.health-line-v124.red b,.health-gap-v124.red{color:#be123c}.health-metric-v124.green>span,.health-line-v124.green b,.health-gap-v124.green{color:#047857}.health-line-v124.amber b{color:#b45309}.health-line-v124{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e1eaf3;border-radius:8px;padding:8px;text-align:left;color:#244460;background:#fff;font-size:11px}.health-line-v124 b{white-space:nowrap;color:#114b8b;font-size:12px}.health-line-v124.muted{background:#f8fafc}.health-gap-v124{padding:5px 7px;font-size:10px;font-weight:700}.health-capacity-v124{display:grid;gap:5px;padding:9px;background:#f1f6fc;border-radius:8px;font-size:11px;color:#335475}.health-capacity-v124 b{font-size:19px;color:#133f70}.health-note-v124{font-size:10px;color:#60758a;line-height:1.4}.health-link-v124{font-size:11px;text-align:left;font-weight:800;color:#1d4ed8;padding:5px}.health-detail-v124>p,.health-goals-form-v124>p,.health-detail-v124>small{font-size:11px;color:#64748b;margin:6px 0}.health-detail-list-v124{max-height:370px;overflow:auto;margin:8px 0}.health-detail-list-v124>div{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid #e2e8f0;font-size:12px}.health-detail-list-v124>div>div{flex:1;min-width:0}.health-detail-list-v124 small{display:block;color:#64748b;font-size:10px}.health-detail-list-v124 strong{white-space:nowrap}.health-detail-list-v124 button,.health-goals-form-v124 button[type=submit]{border:1px solid #bed5f0;background:#eff6ff;border-radius:8px;padding:8px;color:#174d88;font-weight:800;font-size:11px}.health-goals-form-v124>div:nth-of-type(2){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.health-goals-form-v124 label{font-size:11px;font-weight:800;color:#25476b}.health-goals-form-v124 input{display:block;width:100%;border:1px solid #c6d6e9;border-radius:8px;padding:8px;margin-top:4px}.health-goals-form-v124 button[type=submit]{background:#16744e;color:white;border-color:#16744e}.health-goals-form-v124 button:disabled{opacity:.5}@media(max-width:1000px){.health-grid-v124{grid-template-columns:repeat(2,minmax(0,1fr))}.health-grid-v124>div:last-child{grid-column:1/-1}}@media(max-width:640px){.health-grid-v124{grid-template-columns:1fr}.health-grid-v124>div:last-child{grid-column:auto}.health-goals-form-v124>div:nth-of-type(2){grid-template-columns:1fr 1fr}.health-detail-list-v124>div{flex-wrap:wrap}.health-section-head-v124{flex-wrap:wrap}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13727,7 +13730,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '123';
+    const APP_VERSION = '126';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -14170,6 +14173,9 @@
       });
       const [showPendingDetails, setShowPendingDetails] = useState(false);
       const [dashboardDetailModal, setDashboardDetailModal] = useState(null);
+      const [healthDetailV124, setHealthDetailV124] = useState(null);
+      const [healthGoalsDraftV124, setHealthGoalsDraftV124] = useState(null);
+      const [healthGoalsBusyV124, setHealthGoalsBusyV124] = useState(false);
 
       // 50/30/20 TRANSACTIONS
       const [transactions, setTransactions] = useState(() => {
@@ -15066,6 +15072,7 @@
         const dataToSave = mode ? futureEditsModal.pendingFormData : formData;
         if (!dataToSave.description || !dataToSave.amount || parseFloat(dataToSave.amount) <= 0) return;
 
+        if (!mode && dataToSave.type === 'future' && dataToSave.duplicateMode) { showToast('Para duplicar, selecione despesa, receita ou transferência.', 'error'); return; }
         if (!mode && dataToSave.type === 'future') {
           await handleSaveFutureFromAccountForm(dataToSave);
           return;
@@ -15196,8 +15203,14 @@
 
         } else {
             // Lógica de Criação de Novos Lançamentos
-            const isInstallment = dataToSave.paymentMethod === 'credito' && dataToSave.installments > 1;
-            const installmentsCount = isInstallment ? parseInt(dataToSave.installments) : 1;
+            const duplicating = !!dataToSave.duplicateMode;
+            const numbered = dataToSave.duplicateMode === 'numbered';
+            const firstNumber = Number(dataToSave.duplicateStart);
+            const numberTotal = Number(dataToSave.duplicateTotal);
+            const isInstallment = !duplicating && dataToSave.paymentMethod === 'credito' && dataToSave.installments > 1;
+            const installmentsCount = duplicating ? Number(dataToSave.duplicateCount) : (isInstallment ? parseInt(dataToSave.installments) : 1);
+            if (duplicating && (!Number.isInteger(installmentsCount) || installmentsCount < 1 || installmentsCount > 120 || (numbered && (!Number.isInteger(firstNumber) || !Number.isInteger(numberTotal) || firstNumber < 1 || numberTotal > 120 || firstNumber + installmentsCount - 1 > numberTotal)))) { showToast('Confira a quantidade e a numeração das parcelas.', 'error'); return; }
+            if (duplicating && !dataToSave.dueDate) { showToast('Informe a data inicial.', 'error'); return; }
             const groupId = 'grp_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
 
             const totalCents = Math.round(value * 100);
@@ -15212,7 +15225,7 @@
                   : totalCents;
                 const parcelAmount = parcelCents / 100;
                 const safeId = 'tx_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
-                const itemDesc = installmentsCount > 1 ? `${dataToSave.description} (${i + 1}/${installmentsCount})` : dataToSave.description;
+                const itemDesc = numbered ? `${dataToSave.description} (${firstNumber + i}/${numberTotal})` : (!duplicating && installmentsCount > 1 ? `${dataToSave.description} (${i + 1}/${installmentsCount})` : dataToSave.description);
 
                 const transactionPayload = {
                     id: safeId,
@@ -15224,11 +15237,11 @@
                     destinationBank: dataToSave.type === 'transfer' ? dataToSave.destinationBank : null,
                     isFixed: dataToSave.isFixed,
                     dueDate: calculatedDueDate,
-                    paid: i === 0 ? dataToSave.paid : false,
+                    paid: duplicating ? false : (i === 0 ? dataToSave.paid : false),
                     paymentMethod: dataToSave.paymentMethod,
                     associatedCard: dataToSave.associatedCard || null,
                     budgetStatus: dataToSave.budgetStatus || 'orcado',
-                    installmentsInfo: installmentsCount > 1 ? { current: i + 1, total: installmentsCount, parentId: groupId } : null,
+                    installmentsInfo: numbered ? { current: firstNumber + i, total: numberTotal, parentId: groupId } : (!duplicating && installmentsCount > 1 ? { current: i + 1, total: installmentsCount, parentId: groupId } : null),
                     ruleType: dataToSave.type === 'income' ? 'receita' : (dataToSave.type === 'transfer' ? 'neutro' : dataToSave.ruleType),
                     createdAt: new Date().toISOString()
                 };
@@ -15263,19 +15276,31 @@
         }
       };
 
-      const handleDeleteTransaction = async (id) => {
+      const getDeleteSeries = (id) => {
+        const original = transactions.find(t => t.id === id);
+        const group = original?.installmentsInfo?.parentId;
+        return group ? transactions.filter(t => t.installmentsInfo?.parentId === group) : (original ? [original] : []);
+      };
+      const handleDeleteTransaction = async (id, all = false) => {
         if (transactions.find(t=>t.id===id)?.type === 'refinanced') { showToast('Use Pendências para desfazer o Pix vinculado.', 'error'); return; }
-        const updated = transactions.filter(t => t.id !== id);
+        const targets = all ? getDeleteSeries(id) : transactions.filter(t => t.id === id);
+        if (targets.some(t => t.type === 'refinanced' || t.refinancedPmId || t.partialSourceId || transactions.some(p => p.partialSourceId === t.id))) { showToast('Há pagamentos vinculados. Regularize-os antes de excluir.', 'error'); return; }
+        const ids = new Set(targets.map(t => t.id));
+        const updated = transactions.filter(t => !ids.has(t.id));
         setTransactions(updated);
         localStorage.setItem('local_transactions', JSON.stringify(updated));
-        showToast("Lançamento removido!");
+        showToast(`${ids.size} lançamento(s) removido(s)!`);
 
         if (db && user && syncKey) {
           try {
-            const docRef = doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, id);
-            await deleteDoc(docRef);
+            const list = [...ids];
+            for (let i=0;i<list.length;i+=400) {
+              const batch = writeBatch(db);
+              list.slice(i,i+400).forEach(key => batch.delete(doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, key)));
+              await batch.commit();
+            }
           } catch (err) {
-            console.error(err);
+            console.error(err); showToast("Erro ao sincronizar exclusão.", "error");
           }
         }
       };
@@ -15424,7 +15449,7 @@
             transaction,
             paymentDate: todayIso,
             paymentDateDisplay: formatDateShortBR(todayIso),
-            bank: transaction.payerBank || transaction.bank || banks[0],
+            bank: transaction.payerBank || transaction.bank || 'Banco não informado',
             amount: transaction.amount
           });
         }
@@ -15452,7 +15477,7 @@
               paid: true,
               paymentDate,
               payerBank: bank,
-              ...((isIncomeReceipt || debtEligible(transaction)) ? { bank } : {}),
+              ...((isIncomeReceipt || debtEligible(transaction) || bank === 'Banco não informado') ? { bank } : {}),
               amount: finalAmount
             }
           : t
@@ -15468,7 +15493,7 @@
               paid: true,
               paymentDate,
               payerBank: bank,
-              ...((isIncomeReceipt || debtEligible(transaction)) ? { bank } : {}),
+              ...((isIncomeReceipt || debtEligible(transaction) || bank === 'Banco não informado') ? { bank } : {}),
               amount: finalAmount
             }, { merge: true });
           } catch (err) {
@@ -15694,7 +15719,8 @@
 
         setEditingTransaction(null); // É um novo registro
         setFormData({
-          description: transaction.description + ' (Cópia)',
+          description: String(transaction.description || '').replace(/\s*\(?\d+\/\d+\)?\s*$/, '').trim(),
+          duplicateMode: 'numbered', duplicateCount: 1, duplicateStart: 1, duplicateTotal: 12,
           amount: transaction.amount,
           type: transaction.type,
           category: transaction.category,
@@ -19625,6 +19651,99 @@
       const planSavedMonths = payPlanCloud.scope===syncKey?payPlanCloud.months:{};
       const planCurrent = payPlanDrafts[planScopeKey] || planSavedMonths[debtMonth] || planEmpty();
       const planChange = updater => setPayPlanDrafts(prev=>({...prev,[planScopeKey]:updater(prev[planScopeKey]||planSavedMonths[debtMonth]||planEmpty())}));
+      // V124: month-specific dashboard, separate commitments, bank cash and financing plans.
+      const buildHealthV124 = (month) => {
+        const cents = n => Number.isFinite(Number(n)) ? Math.round(Number(n)*100) : 0;
+        const sum = rows => rows.reduce((a,r)=>a+r.cents,0);
+        const ref = t => String(t.dueDate||t.paymentDate||t.date||t.data||'');
+        const inMonth = t => ref(t).slice(0,7)===month;
+        const rowTx = t => ({key:`tx:${t.id}`,title:t.description||'Lançamento',date:ref(t),cents:cents(t.amount),status:isPaidTransaction(t)?'Confirmado':'Pendente',tx:t});
+        const rowInvoice = r => ({key:planInvoiceKey(r),title:`Fatura ${r.cardName}`,date:r.invoiceDueDate,cents:cents(r.invoiceAmount),status:r.isPaid?'Paga':r.isPartial?'Parcial':'Pendente',invoice:r});
+        const income = transactions.filter(t=>t.type==='income'&&inMonth(t)).map(rowTx);
+        const received = income.filter(r=>isPaidTransaction(r.tx));
+        const bills = transactions.filter(t=>t.type==='expense'&&inMonth(t)&&!debtIsInvoice(t)&&!isCofrinhoRecord(t)).map(rowTx);
+        const monthInvoices = cardAnalysisData.filter(r=>r.monthKey===month&&Number(r.invoiceAmount)>0.009);
+        const invoices = monthInvoices.map(rowInvoice);
+        const expenses = [...bills,...invoices];
+        const reserve = cofrinhoMovements.filter(t=>inMonth(t)&&isPaidTransaction(t)).map(t=>({...rowTx(t),cents:cents(t.amount)*(t.cofrinhoMovement==='withdraw'?-1:1),status:t.cofrinhoMovement==='withdraw'?'Resgate':'Depósito'}));
+        const reservePending = cofrinhoMovements.filter(t=>inMonth(t)&&!isPaidTransaction(t)&&!t.cofrinhoSchedulePaused&&t.cofrinhoMovement==='deposit').map(rowTx);
+        const reserveNet = sum(reserve);
+        const groups = {necessidade:[],desejo:[],poupanca:[],unclassified:[]};
+        const addGroup = (r, cat, rule) => { const type=rule||categories.find(c=>c.id===cat)?.type; (groups[type]||groups.unclassified).push(r); };
+        bills.forEach(r=>addGroup(r,r.tx.category,r.tx.ruleType));
+        // Use the same per-card invoice reference as conference. Differences stay unclassified.
+        monthInvoices.forEach(inv=>{
+          let detailed=0;
+          pmExpenses.filter(p=>normalizeCardName(p.pagamento)===normalizeCardName(inv.cardName)).forEach(p=>{
+            const info=getInstallmentInfo(p,month,myCards); if(!info)return;
+            const value=cents(info.value); detailed+=value;
+            addGroup({key:`pm:${p.id}:${month}`,title:`${p.produto||p.local||'Compra'} • ${inv.cardName}`,date:inv.invoiceDueDate,cents:value,status:`Parcela ${info.current}/${info.total}`,invoice:inv},p.category);
+          });
+          const difference=cents(inv.invoiceAmount)-detailed;
+          if(difference) groups.unclassified.push({...rowInvoice(inv),key:`difference:${planInvoiceKey(inv)}`,title:`${inv.cardName} — ajustes / diferença de detalhamento`,cents:difference,status:'Sem categoria atribuída'});
+        });
+        groups.poupanca.push(...reserve);
+        // Planning uses the same live sources and optional earlier bills as Pendências.
+        const stored = payPlanCloud.scope===syncKey?payPlanCloud.months:{};
+        const scope = `${syncKey}::${month}`;
+        const plan = payPlanDrafts[scope]||stored[month]||planEmpty();
+        const previous = new Map();
+        Object.entries(stored).filter(([m])=>m<month).sort(([a],[b])=>a.localeCompare(b)).forEach(([m,p])=>Object.entries(p.choices||{}).forEach(([id,c])=>previous.set(id,c)));
+        const pendingBills=transactions.filter(debtEligible);
+        const pendingInvoices=cardAnalysisData.filter(r=>Number(r.paymentRemaining)>0.009&&!r.isPaid);
+        const planBill=t=>({...rowTx(t),key:planTxKey(t),due:t.dueDate});
+        const planInvoice=r=>({...rowInvoice(r),due:r.invoiceDueDate,cents:cents(r.paymentRemaining)});
+        const carried=[...pendingBills.map(planBill),...pendingInvoices.map(planInvoice)].filter(r=>{const c=previous.get(r.key);return c&&planIsCredit(c.method)&&String(c.due||'').slice(0,7)===month;});
+        const carriedIds=new Set(carried.map(r=>r.key));
+        const carriedWithFees=carried.map(r=>{const c=previous.get(r.key);return {...r,cents:r.cents+(planMoneyCents(c.fee)||0),date:c.due,status:`${planLabel(c.method)} • ${c.account||'A definir'} (com taxas)`};});
+        const planned=[...pendingBills.filter(t=>String(t.dueDate||'').slice(0,7)===month).map(planBill),...pendingInvoices.filter(r=>r.monthKey===month).map(planInvoice),...(plan.includeOlder?pendingBills.filter(t=>String(t.dueDate||'').slice(0,7)<month&&!carriedIds.has(planTxKey(t))).map(planBill):[])].filter(r=>r.cents>0).map(r=>({...r,choice:planResolveChoice(month,r,plan.choices?.[r.key])}));
+        const cash=planned.filter(r=>r.choice.method==='cash');
+        const pix=planned.filter(r=>r.choice.method==='pix');
+        const bankcredit=planned.filter(r=>r.choice.method==='bankcredit');
+        const next=[...pix,...bankcredit].map(r=>({...r,cents:r.cents+(planMoneyCents(r.choice.fee)||0),date:r.choice.due,status:`${planLabel(r.choice.method)} • ${r.choice.account||'A definir'} (com taxas)`}));
+        const unassigned=planned.filter(r=>!r.choice.method||(!planIsCredit(r.choice.method)&&r.choice.method!=='cash'));
+        // Bank cash is a ledger balance, not the month-only net flow; do not count the Cofrinho.
+        const today=cofrinhoTodayIso();
+        const cutoff=month<today.slice(0,7)?cofrinhoSafeDate(month,31):today;
+        const bankMap=new Map(banks.map(b=>[b,0]));
+        const bankAdd=(b,v)=>{if(b&&b!==COFRINHO_BANK&&normalizeCardName(b)!=='cofrinho')bankMap.set(b,(bankMap.get(b)||0)+v);};
+        transactions.forEach(t=>{
+          const d=String(t.paymentDate||t.dueDate||t.date||''); if(!isPaidTransaction(t)||!d||d>cutoff)return;
+          const v=cents(t.amount); if(t.type==='income')bankAdd(t.bank,v);else if(t.type==='expense')bankAdd(t.bank,-v);else if(t.type==='transfer'){bankAdd(t.bank,-v);bankAdd(t.destinationBank,v);}
+        });
+        const bankRows=Array.from(bankMap,([title,cents])=>({key:`bank:${title}`,title,cents,date:cutoff,status:'Saldo calculado pelo extrato'}));
+        const bankBalance=sum(bankRows);
+        const manual=plan.budget!==''&&plan.budget!=null&&Number.isFinite(planMoneyCents(plan.budget));
+        const available=manual?planMoneyCents(plan.budget):Math.max(0,bankBalance);
+        const total=sum(planned);
+        const future=futureExpenses.filter(t=>String(t.date||'').slice(0,7)===month&&!isCofrinhoRecord(t)).map(t=>({key:`future:${t.id}`,title:t.description||'Despesa futura',date:t.date,cents:cents(t.amount),status:'Previsão separada'}));
+        const target = (key) => {const v=monthlyGoals[`${month}__${key}`]; return v!==undefined&&v!==null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?cents(v):null;};
+        const categoryBudget=categories.filter(c=>c.type!=='receita').reduce((a,c)=>a+Math.max(0,cents(monthlyGoals[`${month}__${c.id}`])),0);
+        const limit=target('__TOTAL_MENSAL__')??(categoryBudget>0?categoryBudget:null);
+        const targets={income:target('__DASH_RECEITAS_124__'),expense:limit,reserve:target('__DASH_COFRINHO_124__'),balance:target('__DASH_SALDO_124__')};
+        return {month,sum,income,received,bills,invoices,expenses,reserve,reservePending,reserveNet,groups,planned,cash,pix,bankcredit,next,unassigned,carried:carriedWithFees,bankRows,bankBalance,available,manual,total,future,targets,incomeTotal:sum(income),expenseTotal:sum(expenses),net:sum(income)-sum(expenses)-reserveNet-sum(reservePending),planLoaded:payPlanCloud.scope===syncKey&&payPlanCloud.ready,unsaved:!!payPlanDrafts[scope]};
+      };
+      const saveHealthGoalsV124 = async (e) => {
+        e.preventDefault(); if(healthGoalsBusyV124||!healthGoalsDraftV124)return;
+        const draft=healthGoalsDraftV124, month=draft.month;
+        if(draft.scope!==syncKey){showToast('A conta de sincronização mudou. Abra as metas novamente.','error');return;}
+        const keys={income:'__DASH_RECEITAS_124__',expense:'__TOTAL_MENSAL__',reserve:'__DASH_COFRINHO_124__',balance:'__DASH_SALDO_124__'};
+        const patch={};
+        for(const [field,key] of Object.entries(keys)){
+          const raw=String(draft[field]??'').trim();
+          if(raw!==''&&(!Number.isFinite(planMoneyCents(raw)))){showToast('Confira os valores das metas.','error');return;}
+          patch[`${month}__${key}`]=raw===''?null:planMoneyCents(raw)/100;
+        }
+        setHealthGoalsBusyV124(true);
+        try{
+          if(db&&user&&syncKey&&connectionStatus==='online'){
+            await setDoc(doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_settings`,'preferences'),{monthlyGoals:patch},{merge:true});
+          }else{showToast('Conecte ao Firebase para salvar as metas com segurança.','error');return;}
+          setMonthlyGoals(prev=>({...prev,...patch}));
+          setHealthGoalsDraftV124(null);showToast('Metas mensais salvas.');
+        }catch(err){console.error(err);showToast('Não foi possível salvar as metas.','error');}
+        finally{setHealthGoalsBusyV124(false);}
+      };
       const planSave = async (items) => {
         if(payPlanLock.current)return;
         if(!debtCloudReady()||payPlanCloud.scope!==syncKey||!payPlanCloud.ready){showToast('Conecte e aguarde a sincronização do planejamento.','error');return;}
@@ -19668,7 +19787,7 @@
         if (!debtCloudReady()) { showToast('Conecte e sincronize antes de registrar esta operação.', 'error'); return; }
         if (f.mode !== 'plan' && (!f.date || f.date>today || !Number.isFinite(paid) || paid<=0 || paid>principal)) { showToast('Confira o valor e a data efetiva de pagamento.', 'error'); return; }
         if (f.mode==='pix' && (!myCards.some(c=>c.name===f.card) || !Number.isFinite(fee) || fee<0 || !Number.isInteger(parts) || parts<1 || parts>48 || paid!==principal || !f.firstDue || f.firstDue<f.date || (paid+fee)<parts)) { showToast('Confira cartão, taxa, parcelas e primeiro vencimento. O Pix deve quitar o valor pendente.', 'error'); return; }
-        if (f.mode==='partial' && (!banks.includes(f.bank) || paid>=principal)) { showToast('Informe um banco e um valor parcial menor que a conta.', 'error'); return; }
+        if (f.mode==='partial' && ((!banks.includes(f.bank) && f.bank !== 'Banco não informado') || paid>=principal)) { showToast('Informe um banco e um valor parcial menor que a conta.', 'error'); return; }
         if (f.mode==='plan' && (!f.planned || f.planned<today || f.planned<t.dueDate)) { showToast('Escolha uma previsão futura, sem alterar o vencimento original.', 'error'); return; }
         if (f.mode==='pix' && !window.confirm('Confirma que o Pix já foi realizado e que ele ainda NÃO está registrado nas compras do cartão?')) return;
         debtLock.current=true; setDebtBusy(true);
@@ -20823,17 +20942,73 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 xl:grid-cols-3 gap-3">
-                    <div className="neo-white-panel">
-                      <div className="neo-white-title"><span><Target className="w-4 h-4"/> Metas Financeiras</span><button onClick={()=>setActiveTab('goals')}>Ver todas</button></div>
-                      {[['Receitas',resumoData.dashTotalIn,Math.max(resumoData.dashTotalIn,1)],['Despesas controladas',Math.max(0,resumoData.totalContasFaturas-resumoData.restantePendente),Math.max(resumoData.totalContasFaturas,1)],['Saldo previsto',Math.max(0,resumoData.saldoEstimado),Math.max(resumoData.dashTotalIn,1)]].map((g,i)=>{const pct=Math.max(0,Math.min(100,(g[1]/g[2])*100)); return <div key={i} className="mb-4 last:mb-0"><div className="flex justify-between text-[10px] mb-1"><b>{g[0]}</b><span>{pct.toFixed(0)}%</span></div><div className="h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-emerald-500 rounded-full" style={{width:`${pct}%`}}/></div><div className="text-[9px] text-slate-400 mt-1">R$ {Number(g[1]).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>})}
-                    </div>
+                  {(() => {
+                    const month=/^\d{4}-\d{2}$/.test(filterMonth)?filterMonth:cofrinhoCurrentMonthKey();
+                    const h=buildHealthV124(month), money=c=>debtMoney(c/100), period=month.slice(5,7)+'/'+month.slice(0,4);
+                    const pct=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+                    const open=(key,title,rows,total,note='')=>{setHealthDetailV124({month,scope:syncKey,key,title,rows,total,note});requestAnimationFrame(()=>document.getElementById('health-detail-v124')?.scrollIntoView({behavior:'smooth',block:'nearest'}));};
+                    const goDebt=(key='all')=>{setDebtMonth(month);setDebtForm(null);setPayPlanExpanded(true);setPayPlanView({scope:`${syncKey}::${month}`,key});setActiveTab('debts');};
+                    const goRules=()=>{setFilterMonth(month);setActiveTab('planning');};
+                    const openGoals=()=>{setHealthGoalsDraftV124({month,scope:syncKey,...Object.fromEntries(Object.entries(h.targets).map(([k,v])=>[k,v==null?'':String(v/100)]))});requestAnimationFrame(()=>document.getElementById('health-goals-v124')?.scrollIntoView({behavior:'smooth',block:'nearest'}));};
+                    const metric=(label,actual,target,kind,click,extra='')=>{
+                      const has=target!=null, ratio=has&&target>0?actual/target*100:null;
+                      const limit=kind==='limit', good=has&&(limit?actual<=target:actual>=target);
+                      const tone=!has?'neutral':limit?(good?'green':'red'):(good?'green':actual<0?'red':'amber');
+                      const delta=has?(limit?target-actual:actual-target):0;
+                      const status=!has?'Meta não definida':limit?(delta>=0?`Disponível: ${money(delta)}`:`Excedeu ${money(-delta)}`):(delta>=0?'Meta atingida':`Faltam ${money(-delta)}`);
+                      return <button type="button" className={`health-metric-v124 ${tone}`} onClick={click} title="Clique para ver os registros"><div><b>{label}</b><em>{ratio==null?(has?'Meta zero':'Sem meta'):pct(ratio)}</em></div><strong>{money(actual)} <small>{has?` / ${money(target)}`:''}</small></strong><div className="health-progress-v124"><i style={{width:`${ratio==null?(has&&actual>0?100:0):Math.max(0,Math.min(100,ratio))}%`}}/></div><span>{status}{extra?` • ${extra}`:''}</span></button>;
+                    };
+                    const line=(label,value,onClick,tone='')=><button type="button" className={`health-line-v124 ${tone}`} onClick={onClick}><span>{label}</span><b>{money(value)} ›</b></button>;
+                    const budgetBase=h.incomeTotal>0?h.incomeTotal:0;
+                    const capacity=h.total>0?100*h.available/h.total:null;
+                    const cashGap=h.available-h.sum(h.cash);
+                    const projectedRows=[...h.income,...h.expenses.map(r=>({...r,cents:-r.cents})),...h.reserve.map(r=>({...r,cents:-r.cents})),...h.reservePending.map(r=>({...r,cents:-r.cents}))];
+                    const detail=healthDetailV124?.month===month&&healthDetailV124.scope===syncKey?healthDetailV124:null;
+                    return <section className="health-section-v124">
+                      <div className="health-section-head-v124"><div><h3>Controle financeiro mensal</h3><p>Competência {period} • metas, orçamento e capacidade de pagamento</p></div>{filterMonth==='all'||filterMonth==='custom'?<small>Quadros mensais: mês atual</small>:null}</div>
+                      <div className="health-grid-v124">
+                        <div className="neo-white-panel health-card-v124">
+                          <div className="neo-white-title"><span><Target className="w-4 h-4"/> Metas financeiras</span><button onClick={openGoals}>Definir metas</button></div>
+                          {metric('Receitas recebidas',h.sum(h.received),h.targets.income,'goal',()=>open('income','Receitas recebidas',h.received,h.sum(h.received)),`Previstas: ${money(h.incomeTotal-h.sum(h.received))}`)}
+                          {metric('Limite de despesas',h.expenseTotal,h.targets.expense,'limit',()=>open('expense','Contas e faturas do mês',h.expenses,h.expenseTotal,'Valores por vencimento, pagos e pendentes. Faturas entram uma única vez.'))}
+                          {metric('Cofrinho — líquido do mês',h.reserveNet,h.targets.reserve,'goal',()=>open('reserve','Depósitos e resgates confirmados',h.reserve,h.reserveNet),`Programado: ${money(h.sum(h.reservePending))}`)}
+                          {metric('Saldo previsto — lançamentos',h.net,h.targets.balance,'goal',()=>open('net','Formação do saldo previsto',projectedRows,h.net,'Receitas menos contas, faturas e transferências líquidas ao Cofrinho. Não é saldo bancário acumulado. Despesas futuras avulsas são exibidas separadamente.'))}
+                          <button className="health-link-v124" onClick={()=>{setGoalYear(Number(month.slice(0,4)));setGoalPeriod(month);setAdvancedBuyer('Todos');setActiveTab('goals');}}>Abrir todas as metas ›</button>
+                        </div>
+                        <div className="neo-white-panel health-card-v124">
+                          <div className="neo-white-title"><span><PieIcon className="w-4 h-4"/> Controle de orçamento</span><button onClick={goRules}>Configurar</button></div>
+                          {line('Receita prevista + recebida',h.incomeTotal,()=>open('allincome','Receitas do mês',h.income,h.incomeTotal))}
+                          {budgetBase===0&&<p className="health-note-v124">Sem receitas cadastradas neste mês: não há base para calcular percentuais do orçamento.</p>}
+                          {[["necessidade","Gastos essenciais"],["desejo","Gastos em desejos"],["poupanca","Cofrinho e investimentos"]].map(([k,label])=>{
+                            const p=Number(budgets[k]);const target=budgetBase>0&&Number.isFinite(p)&&p>=0?Math.round(budgetBase*p/100):null;
+                            return <React.Fragment key={k}>{metric(`${label} (${Number.isFinite(p)?p:0}%)`,h.sum(h.groups[k]),target,k==='poupanca'?'goal':'limit',()=>open(k,label,h.groups[k],h.sum(h.groups[k]),k==='poupanca'?'Inclui aplicações categorizadas e depósitos líquidos do Cofrinho, sem contar os depósitos como despesas.':''))}</React.Fragment>;
+                          })}
+                          {line('Ajustes / sem categoria',h.sum(h.groups.unclassified),()=>open('unclassified','Ajustes e valores sem categoria',h.groups.unclassified,h.sum(h.groups.unclassified),'Diferenças da fatura oficial e gastos não classificados. Não são atribuídos arbitrariamente a uma categoria.'),'muted')}
+                          <p className="health-note-v124">Distribuição definida: {Object.keys({necessidade:1,desejo:1,poupanca:1}).reduce((a,k)=>a+(Number(budgets[k])||0),0)}%. Valores do orçamento incluem compromissos do mês e reserva líquida.</p>
+                        </div>
+                        <div className="neo-white-panel health-card-v124">
+                          <div className="neo-white-title"><span><Wallet className="w-4 h-4"/> Saúde financeira</span><button onClick={()=>goDebt()}>Planejar</button></div>
+                          {line(h.manual?'Dinheiro disponível (planejamento)':'Disponível nos bancos (extrato)',h.available,h.manual?()=>goDebt():()=>open('banks','Saldos calculados por banco',h.bankRows,h.bankBalance,'Movimentos confirmados até a data de referência, sem o Cofrinho. Não é consulta ao banco.'))}
+                          {line('Contas a organizar',h.total,()=>open('pending','Contas e faturas a organizar',h.planned,h.total,'Mesma seleção de Pendências, incluindo anteriores se habilitado.'))}
+                          <button type="button" onClick={()=>goDebt()} className="health-capacity-v124" style={{textAlign:'left'}}><span>Capacidade de pagamento</span><b>{capacity==null?'Sem contas pendentes':pct(capacity)}</b><div className="health-progress-v124"><i style={{width:`${capacity==null?0:Math.min(100,Math.max(0,capacity))}%`,background:capacity!=null&&capacity>=100?'#059669':'#d97706'}}/></div></button>
+                          {line(h.available>=h.total?'Sobra após quitar todas':'Dinheiro que falta para todas',Math.abs(h.available-h.total),()=>goDebt(),h.available<h.total?'red':'green')}
+                          {line('Marcado para pagar neste mês',h.sum(h.cash),()=>goDebt('cash'))}
+                          <div className={`health-gap-v124 ${cashGap<0?'red':'green'}`}>{cashGap<0?'Falta para as contas marcadas':'Sobra após as contas marcadas'}: <b>{money(Math.abs(cashGap))}</b></div>
+                          {line('Pix no Crédito previsto',h.sum(h.pix),()=>goDebt('pix'))}
+                          {line('Crédito em conta corrente',h.sum(h.bankcredit),()=>goDebt('bankcredit'))}
+                          {line(`Quitar em ${planMonthAfter(month).slice(5,7)}/${planMonthAfter(month).slice(0,4)} (com taxas)`,h.sum(h.next),()=>goDebt('next'),'amber')}
+                          {line('Sem forma de pagamento',h.sum(h.unassigned),()=>goDebt('unassigned'),'red')}
+                          {h.carried.length>0&&line('Previsões anteriores para este mês',h.sum(h.carried),()=>open('carried','Previsões de meses anteriores',h.carried,h.sum(h.carried),'Créditos planejados anteriormente, incluindo taxas, sem somar novamente às contas atuais.'),'muted')}
+                          {line('Despesas futuras cadastradas',h.sum(h.future),()=>open('future','Despesas futuras do mês',h.future,h.sum(h.future),'Previsões separadas, não adicionadas às contas pendentes para evitar duplicação.'),'muted')}
+                          <p className="health-note-v124">{!h.planLoaded?'Planejamento ainda não sincronizado. ':h.unsaved?'Inclui alterações não salvas. ':''}Créditos são previsões, não pagamentos. Despesas futuras aparecem separadamente.</p>
+                        </div>
+                      </div>
+                      {detail&&<div id="health-detail-v124" className="neo-white-panel health-detail-v124"><div className="neo-white-title"><span>{detail.title} • {period}</span><button onClick={()=>setHealthDetailV124(null)}>Fechar</button></div><p>{detail.note}</p><b>Total ao abrir: {money(detail.total)}</b><div className="health-detail-list-v124">{detail.rows.length===0?<p>Nenhum registro neste grupo.</p>:detail.rows.map((r,i)=><div key={`${r.key}-${i}`}><div><b>{r.title}</b><small>{r.date?formatToDDMMAAAA(r.date):''} • {r.status}</small></div><strong>{money(r.cents)}</strong>{r.invoice?<button onClick={()=>openInvoiceBreakdown(r.invoice.cardName,r.invoice.monthKey)}>Ver fatura</button>:r.tx?<button onClick={()=>handleEditClick(r.tx)}>Ver lançamento</button>:null}</div>)}</div><small>Para atualizar esta lista após alterações, clique novamente no indicador.</small></div>}
+                      {healthGoalsDraftV124?.month===month&&healthGoalsDraftV124.scope===syncKey&&<form id="health-goals-v124" className="neo-white-panel health-goals-form-v124" onSubmit={saveHealthGoalsV124}><div className="neo-white-title"><span>Definir metas • {period}</span><button type="button" disabled={healthGoalsBusyV124} onClick={()=>setHealthGoalsDraftV124(null)}>Cancelar</button></div><p>Deixe em branco para não definir. O limite de despesas usa o orçamento mensal existente (ou a soma das metas de categorias, se não houver limite geral). As outras metas são próprias deste painel.</p><div>{[['income','Meta de receitas'],['expense','Limite de despesas'],['reserve','Meta do Cofrinho'],['balance','Meta de saldo']].map(([key,label])=><label key={key}>{label} (R$)<input type="number" min="0" step="0.01" value={healthGoalsDraftV124[key]} onChange={e=>setHealthGoalsDraftV124(prev=>({...prev,[key]:e.target.value}))}/></label>)}</div><button type="submit" disabled={healthGoalsBusyV124}>{healthGoalsBusyV124?'Salvando…':'Salvar metas do mês'}</button></form>}
+                    </section>;
+                  })()}
 
-                    <div className="neo-white-panel">
-                      <div className="neo-white-title"><span><PieIcon className="w-4 h-4"/> Controle de Orçamento</span><button onClick={()=>setActiveTab('planning')}>Regras</button></div>
-                      {[['Gastos Essenciais',stats.spentNecessidades,budgets.necessidade,'bg-blue-500'],['Gastos em Desejos',stats.spentDesejos,budgets.desejo,'bg-amber-400'],['Poupança / Investimentos',stats.spentPoupanca,budgets.poupanca,'bg-violet-500']].map((g,i)=>{const alvo=(stats.totalIncome||0)*(g[2]/100); const pct=alvo>0?Math.min(100,(g[1]/alvo)*100):0; return <div key={i} className="mb-4 last:mb-0"><div className="flex justify-between text-[10px] mb-1"><b>{g[0]}</b><span>{pct.toFixed(0)}%</span></div><div className="h-2 bg-slate-100 rounded-full overflow-hidden"><div className={`h-full rounded-full ${g[3]}`} style={{width:`${pct}%`}}/></div><div className="text-[9px] text-slate-400 mt-1">R$ {g[1].toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} / R$ {alvo.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</div></div>})}
-                    </div>
-
+                  <div className="grid grid-cols-1 gap-3">
                     <div className="neo-white-panel">
                       <div className="neo-white-title">
                         <span><AlertCircle className="w-4 h-4"/> Alertas e Notificações</span>
@@ -26524,7 +26699,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                                 setBudgets(prev => ({
                                   ...prev,
                                   necessidade:v,
-                                  desejo:Math.max(0,100-v-prev.poupanca)
+                                  poupanca:Math.min(Number(prev.poupanca)||0,100-v),
+                                  desejo:Math.max(0,100-v-(Number(prev.poupanca)||0))
                                 }));
                               }}
                               className="need"
@@ -26546,8 +26722,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                                 const v = parseInt(e.target.value);
                                 setBudgets(prev => ({
                                   ...prev,
-                                  desejo:v,
-                                  poupanca:Math.max(0,100-prev.necessidade-v)
+                                  desejo:Math.min(v,100-(Number(prev.necessidade)||0)),
+                                  poupanca:Math.max(0,100-(Number(prev.necessidade)||0)-v)
                                 }));
                               }}
                               className="want"
@@ -26569,8 +26745,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                                 const v = parseInt(e.target.value);
                                 setBudgets(prev => ({
                                   ...prev,
-                                  poupanca:v,
-                                  desejo:Math.max(0,100-prev.necessidade-v)
+                                  poupanca:Math.min(v,100-(Number(prev.necessidade)||0)),
+                                  desejo:Math.max(0,100-(Number(prev.necessidade)||0)-v)
                                 }));
                               }}
                               className="save"
@@ -26971,7 +27147,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                           <label>Vencimento da 1ª fatura<input required type="date" min={debtForm.date} value={debtForm.firstDue} onChange={e=>setDebtForm(p=>({...p,firstDue:e.target.value}))}/></label>
                           <div className="debt-preview-v117"><small>Total no cartão (inclui taxas)</small><strong>{debtMoney(totalCents/100)}</strong><p>{n>1?`${n-1}x ${debtMoney(base/100)} + última ${debtMoney(last/100)}`:debtMoney(totalCents/100)} • Saída imediata do banco: R$ 0,00.</p></div>
                           {cardAnalysisData.some(r=>normalizeCardName(r.cardName)===normalizeCardName(debtForm.card)&&Array.from({length:n},(_,i)=>addMonthsClampedIso(debtForm.firstDue,i).slice(0,7)).includes(r.monthKey)&&myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(debtForm.card))?.faturasValoresInformados?.[r.monthKey]!=null) && <p className="debt-warning-v117">Esta fatura já tem valor informado. Confira se o Pix está incluído nesse valor; o valor oficial não será alterado automaticamente.</p>}
-                        </>:<><label>Banco pagador<select required value={debtForm.bank} onChange={e=>setDebtForm(p=>({...p,bank:e.target.value}))}><option value="">Escolha</option>{banks.map(b=><option key={b} value={b}>{b}</option>)}</select></label><label>Valor pago (R$)<input required type="number" min="0.01" max={Math.max(0,Number(formTx.amount)-0.01)} step="0.01" value={debtForm.amount} onChange={e=>setDebtForm(p=>({...p,amount:e.target.value}))}/></label><div className="debt-preview-v117"><small>Restante pendente</small><strong>{debtMoney(Math.max(0,Number(formTx.amount)-Number(debtForm.amount||0)))}</strong></div></>}
+                        </>:<><label>Banco pagador<select required value={debtForm.bank} onChange={e=>setDebtForm(p=>({...p,bank:e.target.value}))}><option value="">Escolha</option><option value="Banco não informado">Banco não informado</option>{banks.map(b=><option key={b} value={b}>{b}</option>)}</select></label><label>Valor pago (R$)<input required type="number" min="0.01" max={Math.max(0,Number(formTx.amount)-0.01)} step="0.01" value={debtForm.amount} onChange={e=>setDebtForm(p=>({...p,amount:e.target.value}))}/></label><div className="debt-preview-v117"><small>Restante pendente</small><strong>{debtMoney(Math.max(0,Number(formTx.amount)-Number(debtForm.amount||0)))}</strong></div></>}
                       </>}
                       <button className="debt-primary-v117" type="submit" disabled={debtBusy}>{debtBusy?'Salvando…':'Confirmar registro'}</button>
                       {!debtCloudReady()&&<p className="debt-warning-v117">É necessário estar sincronizado para salvar esta operação.</p>}
@@ -27189,8 +27365,9 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       handleDeleteTransaction(deleteConfirmation.transactionId);
                     }
                     setDeleteConfirmation({ isOpen: false, transactionId: null, isPaymanager: false, isCard: false });
-                  }} className="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-xl text-sm font-bold transition shadow-md shadow-rose-500/20">Confirmar</button>
+                  }} className="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-xl text-sm font-bold transition shadow-md shadow-rose-500/20">{!deleteConfirmation.isPaymanager && !deleteConfirmation.isCard && getDeleteSeries(deleteConfirmation.transactionId).length > 1 ? 'Só esta parcela' : 'Confirmar'}</button>
                 </div>
+                {!deleteConfirmation.isPaymanager && !deleteConfirmation.isCard && getDeleteSeries(deleteConfirmation.transactionId).length > 1 && <div className="mt-3 space-y-2"><p className="text-xs text-slate-600">Deseja apagar somente esta parcela ou todas as {getDeleteSeries(deleteConfirmation.transactionId).length} parcelas da mesma série, inclusive as pagas?</p><button className="w-full bg-rose-700 hover:bg-rose-800 text-white py-3 rounded-xl text-sm font-bold" onClick={() => { if (!window.confirm('Excluir TODAS as parcelas desta série, inclusive as pagas?')) return; handleDeleteTransaction(deleteConfirmation.transactionId, true); setDeleteConfirmation({isOpen:false,transactionId:null,isPaymanager:false,isCard:false}); }}>Excluir todas as parcelas ({getDeleteSeries(deleteConfirmation.transactionId).length})</button></div>}
               </div>
             </div>
           )}
@@ -27200,11 +27377,19 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
             <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
                 <div className="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-                  <h3 className="font-extrabold text-slate-900 text-lg">{editingTransaction ? 'Editar Conta' : 'Nova Conta / Lançamento'}</h3>
+                  <h3 className="font-extrabold text-slate-900 text-lg">{editingTransaction ? 'Editar Conta' : formData.duplicateMode ? 'Duplicar conta / lançamento' : 'Nova Conta / Lançamento'}</h3>
                   <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-800 bg-white border border-slate-200 p-1.5 rounded-lg shadow-sm"><X className="h-5 w-5" /></button>
                 </div>
                 <form onSubmit={handleSaveTransaction} className="p-6 overflow-y-auto space-y-5 text-sm">
                   
+                  {formData.duplicateMode && <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 space-y-3">
+                    <b className="text-indigo-900">Configurar duplicação mensal</b>
+                    <p className="text-xs text-slate-600">A conta original não será alterada. Escolha quantas novas contas criar, a partir de qual vencimento e como numerá-las.</p>
+                    <label className="block text-xs font-bold">Como duplicar<select className="w-full border rounded-lg p-2 mt-1 bg-white" value={formData.duplicateMode} onChange={e=>setFormData(p=>({...p,duplicateMode:e.target.value}))}><option value="numbered">Parcelas numeradas (1/12, 2/12...)</option><option value="plain">Repetir sem numeração</option></select></label>
+                    <div className="grid grid-cols-2 gap-3"><label className="text-xs font-bold">Quantidade de novas contas<input className="w-full border rounded-lg p-2 mt-1" type="number" min="1" max="120" required value={formData.duplicateCount} onChange={e=>setFormData(p=>({...p,duplicateCount:e.target.value}))}/></label><label className="text-xs font-bold">Primeiro vencimento<input className="w-full border rounded-lg p-2 mt-1" type="date" required value={formData.dueDate} onChange={e=>setFormData(p=>({...p,dueDate:e.target.value}))}/></label></div>
+                    {formData.duplicateMode === 'numbered' && <div className="grid grid-cols-2 gap-3"><label className="text-xs font-bold">Começar na parcela<input className="w-full border rounded-lg p-2 mt-1" type="number" min="1" max="120" required value={formData.duplicateStart} onChange={e=>setFormData(p=>({...p,duplicateStart:e.target.value}))}/></label><label className="text-xs font-bold">Total de parcelas da série<input className="w-full border rounded-lg p-2 mt-1" type="number" min="1" max="120" required value={formData.duplicateTotal} onChange={e=>setFormData(p=>({...p,duplicateTotal:e.target.value}))}/></label><button type="button" className="col-span-2 text-indigo-700 font-bold text-xs border border-indigo-200 bg-white rounded-lg p-2" onClick={()=>setFormData(p=>({...p,duplicateCount:Math.max(1,Number(p.duplicateTotal)-Number(p.duplicateStart)+1)}))}>Preencher até a última parcela</button></div>}
+                    <div className="bg-white rounded-lg p-3 text-xs space-y-1 max-h-40 overflow-y-auto"><b>Prévia • valor por conta: R$ {Number(formData.amount||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</b>{Array.from({length:Math.min(120,Math.max(0,Math.floor(Number(formData.duplicateCount)||0)))},(_,i)=><div key={i} className="flex justify-between gap-2 border-b py-1"><span>{formData.description}{formData.duplicateMode==='numbered'?` (${Number(formData.duplicateStart)+i}/${formData.duplicateTotal})`:''}</span><span>{addMonthsClampedIso(formData.dueDate,i)}</span></div>)}<b>Total das novas contas: R$ {(Number(formData.amount||0)*Number(formData.duplicateCount||0)).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></div>
+                  </div>}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
                     <button type="button" onClick={() => handleTypeChange('expense')} className={`py-2 rounded-lg font-bold text-xs transition-all shadow-sm ${formData.type === 'expense' ? 'bg-rose-500 text-white' : 'bg-transparent text-slate-600 hover:bg-slate-200 shadow-none'}`}>Despesa</button>
                     <button type="button" onClick={() => handleTypeChange('income')} className={`py-2 rounded-lg font-bold text-xs transition-all shadow-sm ${formData.type === 'income' ? 'bg-emerald-500 text-white' : 'bg-transparent text-slate-600 hover:bg-slate-200 shadow-none'}`}>Receita</button>
@@ -27225,7 +27410,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   </div>
 
                   <div>
-                    <label className="block font-bold text-slate-700 mb-1.5">Valor Total (R$)</label>
+                    <label className="block font-bold text-slate-700 mb-1.5">{formData.duplicateMode ? 'Valor de cada conta (R$)' : 'Valor Total (R$)'}</label>
                     <input type="number" step="0.01" min="0.01" required placeholder="0.00" value={formData.amount} onChange={(e) => setFormData(p => ({ ...p, amount: e.target.value }))} className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-emerald-600 font-black text-lg focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition" />
                   </div>
 
@@ -27331,7 +27516,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         </div>
                       )}
 
-                      {formData.paymentMethod === 'credito' && !editingTransaction && (
+                      {formData.paymentMethod === 'credito' && !editingTransaction && !formData.duplicateMode && (
                         <div className="grid grid-cols-2 gap-4">
                           <div>
                             <label className="block font-bold text-slate-700 mb-1.5">Parcelas</label>
@@ -27347,7 +27532,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </>
                   )}
 
-                  {formData.type !== 'future' && (
+                  {formData.type !== 'future' && !formData.duplicateMode && (
                     <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl border border-slate-200 shadow-sm mt-4">
                       <div>
                         <span className="font-bold text-slate-800">Marcar como Pago/Recebido?</span>
@@ -27362,7 +27547,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   <div className="flex gap-3 pt-6 border-t border-slate-200 mt-2">
                     <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 py-3 rounded-xl font-bold transition">Cancelar</button>
                     <button type="submit" className={`flex-1 ${formData.type === 'future' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-500 hover:bg-emerald-600'} text-white font-bold py-3 rounded-xl shadow-md transition`}>
-                      {formData.type === 'future' ? 'Salvar como Gasto Futuro' : 'Confirmar Dados'}
+                      {formData.duplicateMode ? 'Criar novas contas' : formData.type === 'future' ? 'Salvar como Gasto Futuro' : 'Confirmar Dados'}
                     </button>
                   </div>
 
@@ -28640,6 +28825,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       <option value="">
                         {paymentModal.transaction?.type === 'income' ? 'Selecione o banco do recebimento' : 'Selecione o banco pagador'}
                       </option>
+                      <option value="Banco não informado">Banco não informado</option>
                       {banks.map(b => <option key={b} value={b}>{b}</option>)}
                     </select>
                   </div>
