@@ -13612,6 +13612,16 @@
 <style id="financas-pro-v122-data-credito">
 .pay-plan-table-v120 .plan-auto-date-v122{color:#047857;font-weight:800}.pay-plan-table-v120 input[type="date"]:disabled{opacity:1;color:#24496a;background:#f0f6ff}
 </style>
+
+<style id="financas-pro-acesso-qr-v123">
+  .sync-access-grid-v123 > div{min-width:0}
+  .sync-access-card-v123{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+  .sync-access-card-v123 .sync-access-qr-v123{width:180px!important;height:180px!important;max-width:100%;object-fit:contain;align-self:center;border-radius:8px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.10)}
+  .sync-access-card-v123 .sync-access-link-v123{display:block;border-radius:9px;padding:10px 14px;background:#1764c9;color:#fff!important;font-size:12px;font-weight:800;text-decoration:none;text-align:center}
+  .sync-access-card-v123 .sync-access-download-v123{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:9px 12px;color:#174c87!important;font-size:11px;font-weight:800;text-decoration:none}
+  @media(min-width:1050px){.sync-access-grid-v123{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+  @media(max-width:767px){.sync-access-grid-v123{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13717,7 +13727,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '122';
+    const APP_VERSION = '123';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -27076,9 +27086,21 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sync-access-grid-v123">
+                    <div className="sync-access-card-v123 bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3 shadow-sm">
+                      <div>
+                        <span className="text-xs font-bold text-slate-600 block uppercase">Abrir o Finanças Pro</span>
+                        <p className="text-xs text-slate-500 mt-1">Aponte a câmera do celular para o QR Code e abra o link.</p>
+                      </div>
+                      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsAQAAAAA4UaPNAAADF0lEQVR4nO2dUXLkIAxEW1v7j28w9z/W3ABO0PshEHIyVZtMHMdkmg+XzfAKXCUrohHEiC+U9ucrNCBcuHDhwoULFy5cuPADcIuyAYBf0cx/ytfc7CKDFy78GbzQS39sw/jNSNoG1kfNLjJ44cKfwqf3buYWbjf6Devw/LnZob0LF34W/vdhrRWiGZsRQNvYK+vRvQsXfj7+2OY9kkehFQJA2zgs/9DehQs/H582HyZthe7SrVQCKDS/lpqbHdG7cOE/h7eux8QPIeDYBhRGqL9vdo3BCxf+idL9fPbeBNi6VbMZmkVs/y68Wfrdhb8mjq49FrKCFfAAfjyGLBkCDnOpS7+78NfEhw3XcT/sfH4LqfJd/dLvLlz4WIpqlgP4eHTP3yP87+hduPAz8KRVlmqFaJuH8gQMYNtQiLah6zk0F+2P6V248PPxbvOuw7udo1RzodINPkoz+FcwJ7NLv7vwV8c9qYAk78a79QSzDcCc2AKwGyMb5zqDFy784yU0GJ+WumH3WW1JU9oKoNdMSnNY4evhe90m9MnCbOq5Pj4E2bzwNfERzwNsm/Xsso3N2DZ4soFPYL+ld+HCz8ezbkNPobQ8pS3smWZtM4CRbHlM78KFn4+PNaZ0MwP7cdODmfq2jWIb4evivhnKzHoGQhvSzUi8yfsE+3z2uN6FCz8Rn7kEU5OpyI/eBpgbAzWHFb4yPnWbGbqUB7tDZr5NBaDYRvjyeOz4jvAmPgT3+X0beKHd8kdxicELF/6pMvX5sRoFpPMNcsyz/3MgPy98TXwXz/eaOvPnkRekAlE8L3xhfL8HJKTI/FPdOX+vVzwvfHU8H1DW/XwYf6Gf7IQU9g9J5xKDFy78GbxMJ//2+KZmO9GmMB3xdI3BCxf+FB4HlMV+qFzc+M36tin5eeG/Cbcb3bZZwXvPop95lcBcnL3e4IUL/195cI4ZI5cybxXxegDp0KefHrxw4c+U0CrnTc4lQzr3o6b0A2mVwlfF9+aNvuq6+wQ4vX1ft5I+L3xh3B7k1ny86H+oCRcuXLhw4cKFCxf+k/g/jHeyRUimHmoAAAAASUVORK5CYII=" width="180" height="180" className="sync-access-qr-v123" alt="QR Code para abrir o Finanças Pro no navegador" />
+                      <a href="https://claudinei1971a-commits.github.io/Chave/" target="_blank" rel="noopener noreferrer" className="sync-access-link-v123">Abrir programa</a>
+                      <a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAewAAAHsAQAAAAA4UaPNAAADF0lEQVR4nO2dUXLkIAxEW1v7j28w9z/W3ABO0PshEHIyVZtMHMdkmg+XzfAKXCUrohHEiC+U9ucrNCBcuHDhwoULFy5cuPADcIuyAYBf0cx/ytfc7CKDFy78GbzQS39sw/jNSNoG1kfNLjJ44cKfwqf3buYWbjf6Devw/LnZob0LF34W/vdhrRWiGZsRQNvYK+vRvQsXfj7+2OY9kkehFQJA2zgs/9DehQs/H582HyZthe7SrVQCKDS/lpqbHdG7cOE/h7eux8QPIeDYBhRGqL9vdo3BCxf+idL9fPbeBNi6VbMZmkVs/y68Wfrdhb8mjq49FrKCFfAAfjyGLBkCDnOpS7+78NfEhw3XcT/sfH4LqfJd/dLvLlz4WIpqlgP4eHTP3yP87+hduPAz8KRVlmqFaJuH8gQMYNtQiLah6zk0F+2P6V248PPxbvOuw7udo1RzodINPkoz+FcwJ7NLv7vwV8c9qYAk78a79QSzDcCc2AKwGyMb5zqDFy784yU0GJ+WumH3WW1JU9oKoNdMSnNY4evhe90m9MnCbOq5Pj4E2bzwNfERzwNsm/Xsso3N2DZ4soFPYL+ld+HCz8ezbkNPobQ8pS3smWZtM4CRbHlM78KFn4+PNaZ0MwP7cdODmfq2jWIb4evivhnKzHoGQhvSzUi8yfsE+3z2uN6FCz8Rn7kEU5OpyI/eBpgbAzWHFb4yPnWbGbqUB7tDZr5NBaDYRvjyeOz4jvAmPgT3+X0beKHd8kdxicELF/6pMvX5sRoFpPMNcsyz/3MgPy98TXwXz/eaOvPnkRekAlE8L3xhfL8HJKTI/FPdOX+vVzwvfHU8H1DW/XwYf6Gf7IQU9g9J5xKDFy78GbxMJ//2+KZmO9GmMB3xdI3BCxf+FB4HlMV+qFzc+M36tin5eeG/Cbcb3bZZwXvPop95lcBcnL3e4IUL/195cI4ZI5cybxXxegDp0KefHrxw4c+U0CrnTc4lQzr3o6b0A2mVwlfF9+aNvuq6+wQ4vX1ft5I+L3xh3B7k1ny86H+oCRcuXLhw4cKFCxf+k/g/jHeyRUimHmoAAAAASUVORK5CYII=" download="QRCode_Acesso_Financas_Pro.png" className="sync-access-download-v123"><Download className="w-4 h-4" /> Salvar QR Code</a>
+                      <p className="text-xs text-slate-500">Este código contém apenas o endereço do site. Na primeira utilização em outro aparelho, conecte sua conta com a chave de acesso ao lado.</p>
+                    </div>
+
                     <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-4 shadow-sm">
                       <span className="text-xs font-bold text-slate-600 block uppercase">A Sua Chave de Acesso Única</span>
+                      <p className="text-xs text-slate-500">QR Code de sincronização da conta. Não compartilhe este código publicamente.</p>
                       <div className="bg-white border border-slate-300 p-3 rounded-lg font-mono text-emerald-600 font-bold text-sm flex justify-between items-center">
                         <span className="break-all">{syncKey}</span>
                         <button onClick={handleCopySyncKey} className="text-slate-400 hover:text-emerald-600 transition"><Copy className="w-5 h-5" /></button>
