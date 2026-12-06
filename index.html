@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finanças Pro — Versão 151</title>
+  <title>Finanças Pro — Versão 152</title>
   <meta name="description" content="Aplicativo de controle financeiro pessoal com funcionamento offline e sincronização opcional pelo Firebase.">
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13763,7 +13763,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '151';
+    const APP_VERSION = '152';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -15077,6 +15077,62 @@
         if (!mode && dataToSave.type === 'future' && dataToSave.duplicateMode) { showToast('Para duplicar, selecione despesa, receita ou transferência.', 'error'); return; }
         if (!mode && dataToSave.type === 'future') {
           await handleSaveFutureFromAccountForm(dataToSave);
+          return;
+        }
+
+        // V152: compras no crédito pertencem à fatura, não a uma conta bancária avulsa.
+        const categoryName = normalizeCardName(categories.find(c=>c.id===dataToSave.category)?.name || dataToSave.category);
+        const isInvoiceCategory = categoryName.includes('cartao') && categoryName.includes('credito');
+        if (!mode && dataToSave.type==='expense' && dataToSave.paymentMethod==='credito' && !isInvoiceCategory) {
+          if (debtLock.current) return;
+          const card=myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(dataToSave.associatedCard));
+          if(!card){showToast('Selecione o cartão utilizado na compra.','error');return;}
+          if(dataToSave.isFixed||dataToSave.duplicateMode||editingTransaction?.installmentsInfo){showToast('Para compras recorrentes ou séries já existentes, use a aba Compras ou revise as parcelas separadamente.','error');return;}
+          if(editingTransaction&&(isPaidTransaction(editingTransaction)||debtIsInvoice(editingTransaction))){showToast('Não converta uma conta já paga ou vinculada a uma fatura.','error');return;}
+          const amount=Math.round(Number(dataToSave.amount)*100), parts=Number(editingTransaction?1:dataToSave.installments||1);
+          if(!Number.isFinite(amount)||!Number.isInteger(parts)||parts<1||parts>120||amount<parts||!/^\d{4}-\d{2}-\d{2}$/.test(dataToSave.dueDate)){showToast('Confira valor, data da compra e parcelas.','error');return;}
+          if(!debtCloudReady()){showToast('Conecte e sincronize para registrar a compra na fatura com segurança.','error');return;}
+          const id=editingTransaction?`pm_card_tx_${editingTransaction.id}`:`pm_card_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
+          const purchase={id,local:dataToSave.description,produto:dataToSave.description,comprador:'Claudinei',pagamento:card.name,category:dataToSave.category,data:dataToSave.dueDate,valorTotal:amount/100,parcelas:String(parts),valorParcela:Math.floor(amount/parts)/100,tipoLancamento:'cartao',tipoCartao:'',meses:{},budgetStatus:dataToSave.budgetStatus||'orcado',sourceWalletId:editingTransaction?.id||null};
+          purchase.vencimento=calculateFirstPaymentDate(purchase,myCards);
+          const changes=[];
+          for(let i=0;i<parts;i++){
+            const month=addMonthsClampedIso(purchase.vencimento,i).slice(0,7);
+            const row=cardAnalysisData.find(r=>r.monthKey===month&&normalizeCardName(r.cardName)===normalizeCardName(card.name));
+            if(row?.isPaid||card.faturasPagas?.[month]){showToast('A fatura de '+month+' já está quitada. Confira a data da compra.','error');return;}
+            const before=card.faturasValoresInformados?.[month]??null;
+            const delta=getInstallmentInfo(purchase,month,myCards)?.value||0;
+            if(before!==null&&before!=='' || row?.invoiceSource==='registered'){
+              const baseline=before!==null&&before!==''?Number(before):Number(row.invoiceAmount);
+              if(!Number.isFinite(baseline)){showToast('Confira o valor informado da fatura.','error');return;}
+              changes.push({month,before,after:(Math.round(baseline*100)+Math.round(delta*100))/100});
+            }
+          }
+          if(changes.length&&!window.confirm('Esta compra será adicionada ao valor informado da(s) fatura(s). Confirme somente se ainda NÃO estiver incluída no total. Se já estiver incluída, cancele e registre apenas o detalhamento na aba Compras.'))return;
+          debtLock.current=true;
+          try{
+            const pmRef=doc(db,'artifacts',appId,'public','data',`pm_${syncKey}_expenses`,id);
+            const settingsRef=doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_settings`,'preferences');
+            const originalRef=editingTransaction?doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_transactions`,editingTransaction.id):null;
+            const updatedCards=await runTransaction(db,async tr=>{
+              const existing=await tr.get(pmRef), settings=await tr.get(settingsRef), old=originalRef?await tr.get(originalRef):null;
+              if(existing.exists())throw new Error('Compra já registrada. Confira Compras antes de repetir.');
+              if(originalRef&&(!old.exists()||isPaidTransaction(old.data())||Number(old.data().amount)!==Number(editingTransaction.amount)||old.data().dueDate!==editingTransaction.dueDate))throw new Error('Lançamento original mudou. Atualize antes de converter.');
+              const cards=settings.data()?.myCards;
+              const remote=cards?.find(c=>normalizeCardName(c.name)===normalizeCardName(card.name));
+              if(!remote||String(remote.fechamento)!==String(card.fechamento)||String(remote.vencimento)!==String(card.vencimento)||changes.some(c=>JSON.stringify(remote.faturasValoresInformados?.[c.month]??null)!==JSON.stringify(c.before)))throw new Error('Dados do cartão mudaram. Sincronize e tente novamente.');
+              const next=cards.map(c=>c===remote?{...c,faturasValoresInformados:{...c.faturasValoresInformados,...Object.fromEntries(changes.map(x=>[x.month,x.after]))}}:c);
+              tr.set(pmRef,purchase);
+              if(originalRef)tr.delete(originalRef);
+              if(changes.length)tr.set(settingsRef,{myCards:next},{merge:true});
+              return changes.length?next:null;
+            });
+            setPmExpenses(prev=>[purchase,...prev.filter(x=>x.id!==id)]);
+            if(editingTransaction)setTransactions(prev=>prev.filter(x=>x.id!==editingTransaction.id));
+            if(updatedCards)setMyCards(updatedCards);
+            setIsModalOpen(false);resetForm();
+            showToast('Compra vinculada ao cartão '+card.name+' • primeira fatura: '+formatToDDMMAAAA(purchase.vencimento));
+          }catch(err){showToast('Compra não gravada: '+String(err?.message||err),'error');}finally{debtLock.current=false;}
           return;
         }
 
@@ -27763,7 +27819,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
 
                   <div className={`grid ${formData.type === 'future' ? 'grid-cols-1' : 'grid-cols-2'} gap-4`}>
                     <div>
-                      <label className="block font-bold text-slate-700 mb-1.5">{formData.type === 'future' ? 'Data Prevista' : 'Data Vencimento'}</label>
+                      <label className="block font-bold text-slate-700 mb-1.5">{formData.type === 'future' ? 'Data Prevista' : formData.type==='expense'&&formData.paymentMethod==='credito'&&!normalizeCardName(categories.find(c=>c.id===formData.category)?.name||formData.category).includes('cartao de credito') ? 'Data da compra' : 'Data Vencimento'}</label>
                       <input type="date" required value={formData.dueDate} onChange={(e) => setFormData(p => ({ ...p, dueDate: e.target.value }))} className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-slate-800 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition font-mono" />
                     </div>
                     {formData.type !== 'future' && (
@@ -27821,7 +27877,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         const selectedCategory = categories.find(c => c.id === formData.category);
                         const normalizeCategory = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
                         const isCardCategory = normalizeCategory(selectedCategory?.name || formData.category).includes('cartao de credito');
-                        if (!isCardCategory) return null;
+                        if (!isCardCategory && formData.paymentMethod !== 'credito') return null;
                         return (
                           <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
                             <label className="block font-bold text-indigo-900 mb-1.5">Cartão associado</label>
@@ -27834,7 +27890,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                               <option value="">Selecione o cartão...</option>
                               {myCards.map(card => <option key={card.name} value={card.name}>{card.name}</option>)}
                             </select>
-                            <p className="text-[11px] text-indigo-600 mt-1.5">Lista atualizada automaticamente com os cartões de “Meus Cartões”.</p>
+                            <p className="text-[11px] text-indigo-600 mt-1.5">{isCardCategory ? 'Cartão da fatura a pagar.' : 'A compra será registrada em Compras e cobrada na fatura do cartão, conforme fechamento e vencimento.'}</p>
                           </div>
                         );
                       })()}
