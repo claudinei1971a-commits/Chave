@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finanças Pro — Versão 152</title>
+  <title>Finanças Pro — Versão 153</title>
   <meta name="description" content="Aplicativo de controle financeiro pessoal com funcionamento offline e sincronização opcional pelo Firebase.">
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13763,7 +13763,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '152';
+    const APP_VERSION = '153';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -15522,6 +15522,50 @@
         }
       };
 
+      const cashInvoiceLock = useRef(false);
+      const [cashInvoiceError,setCashInvoiceError] = useState('');
+      const [cashInvoiceBusy,setCashInvoiceBusy] = useState(false);
+      const openCashInvoice = r => {
+        if(!r || r.isPaid || debtCents(r.paymentRemaining)<=0) return;
+        const date=cofrinhoTodayIso();
+        setCashInvoiceError('');
+        setPaymentModal({isOpen:true,transaction:{type:'expense',associatedCard:r.cardName,description:`Fatura ${r.cardName}`,amount:r.paymentRemaining},cashInvoice:{card:r.cardName,month:r.monthKey},paymentDate:date,paymentDateDisplay:formatDateShortBR(date),bank:'',amount:r.paymentRemaining});
+      };
+      const confirmCashInvoice = async (modal,date,amount,bank) => {
+        if(cashInvoiceLock.current)return;
+        const fail=msg=>{setCashInvoiceError(msg);showToast(msg,'error');};
+        setCashInvoiceError('');
+        const r=cardAnalysisData.find(x=>x.monthKey===modal.cashInvoice.month&&normalizeCardName(x.cardName)===normalizeCardName(modal.cashInvoice.card));
+        if(!r||r.isPaid||debtCents(amount)!==debtCents(r.paymentRemaining))return fail('Informe o saldo integral da fatura. Confira se ela já foi paga.');
+        if(date>cofrinhoTodayIso()||!banks.includes(bank))return fail('Informe a data efetiva e selecione o banco pagador.');
+        if(!debtCloudReady())return fail('Conecte e sincronize antes de confirmar a fatura.');
+        const pending=r.registeredRows.filter(t=>!isPaidTransaction(t));
+        const recordedPaid=r.registeredRows.filter(isPaidTransaction).reduce((a,t)=>a+debtCents(t.amount),0);
+        if(recordedPaid!==debtCents(r.paidAmount))return fail('Há pagamentos manuais sem lançamento vinculado. Confira a fatura antes de continuar.');
+        if(pending.length && pending.reduce((a,t)=>a+debtCents(t.amount),0)!==debtCents(amount))return fail('Os lançamentos pendentes divergem do saldo da fatura. Confira os valores em Faturas.');
+        const id='tx_cash_invoice_'+encodeURIComponent(normalizeCardName(r.cardName))+'_'+r.monthKey;
+        const sources=pending.length?pending:[{id,description:`Fatura ${r.cardName}`,type:'expense',category:categories.find(x=>normalizeCardName(x.name).includes('cartao')&&normalizeCardName(x.name).includes('credito'))?.id||'cartao de credito',associatedCard:r.cardName,dueDate:r.invoiceDueDate,amount,paid:false,isFixed:false,budgetStatus:'orcado'}];
+        const ref=id=>doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_transactions`,id);
+        cashInvoiceLock.current=true;setCashInvoiceBusy(true);
+        try{
+          const updates=await runTransaction(db,async tr=>{
+            const known=r.registeredRows;
+            const snaps=await Promise.all(known.map(t=>tr.get(ref(t.id))));
+            const synthetic=pending.length?null:await tr.get(ref(id));
+            if(synthetic?.exists()||snaps.some((snap,i)=>!snap.exists()||isPaidTransaction(snap.data())!==isPaidTransaction(known[i])||debtCents(snap.data().amount)!==debtCents(known[i].amount)))throw new Error('Registros alterados. Atualize a fatura antes de confirmar.');
+            const settings=await tr.get(doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_settings`,'preferences'));
+            const remote=settings.data()?.myCards?.find(c=>normalizeCardName(c.name)===normalizeCardName(r.cardName));
+            const local=myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(r.cardName));
+            if(!remote||!local)throw new Error('Cartão não localizado na sincronização.');
+            for(const field of ['faturasValoresInformados','faturasPagas','faturasPagasValores','faturasAjustes'])if(JSON.stringify(remote[field]?.[r.monthKey]??null)!==JSON.stringify(local[field]?.[r.monthKey]??null))throw new Error('A fatura mudou. Atualize e confira.');
+            const next=sources.map(t=>({...((known.some(k=>k.id===t.id))?snaps[known.findIndex(k=>k.id===t.id)].data():t),id:t.id,associatedCard:r.cardName,paid:true,paymentDate:date,bank,payerBank:bank,paymentMethod:'bank'}));
+            next.forEach(t=>tr.set(ref(t.id),t));return next;
+          });
+          setTransactions(prev=>{const next=[...prev.filter(t=>!updates.some(x=>x.id===t.id)),...updates];localStorage.setItem('local_transactions',JSON.stringify(next));return next;});
+          setPaymentModal({isOpen:false,transaction:null,paymentDate:'',paymentDateDisplay:'',bank:'',amount:''});
+          showToast('Fatura paga e lançamento confirmado!');
+        }catch(err){fail('Pagamento não gravado: '+(err.message||err));}finally{cashInvoiceLock.current=false;setCashInvoiceBusy(false);}
+      };
       const confirmPaymentModal = async (e) => {
         e.preventDefault();
         const { transaction, paymentDateDisplay, bank, amount } = paymentModal;
@@ -15536,6 +15580,7 @@
         }
         const finalAmount = Number(amount);
         if (!Number.isFinite(finalAmount) || finalAmount <= 0) { showToast('Informe um valor positivo.', 'error'); return; }
+        if(paymentModal.cashInvoice){await confirmCashInvoice(paymentModal,paymentDate,finalAmount,bank);return;}
         if (debtEligible(transaction) && finalAmount < Number(transaction.amount)-0.009) { debtOpenForm(transaction,'partial'); setDebtForm(p=>({...p,amount:String(finalAmount),date:paymentDate,bank})); return; }
         // V148: a fatura com Pix planejado deve usar a quitação vinculada, não o pagamento bancário.
         if (transaction?.type==='expense' && debtIsInvoice(transaction)) {
@@ -27505,7 +27550,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                           <td>{credit?<select aria-label={`Banco ou cartão: ${item.title}`} disabled={payPlanSaving} value={c.account||''} onChange={e=>planSet(item,{account:e.target.value})}><option value="">A definir</option>{(c.method==='pix'?myCards.map(x=>x.name):banks).map(name=><option key={name} value={name}>{name}</option>)}</select>:'—'}</td>
                           <td>{credit?<input aria-label={`Taxa: ${item.title}`} type="number" min="0" step="0.01" disabled={payPlanSaving} value={c.fee??'0'} onChange={e=>planSet(item,{fee:e.target.value})}/>: '—'}</td>
                           <td>{credit?<><input aria-label={`Data de quitação: ${item.title}`} type="date" min={`${nextPlanMonth}-01`} max={cofrinhoSafeDate(nextPlanMonth,31)} disabled={payPlanSaving||!!autoDue} value={c.due||planDefaultDue(debtMonth,item.due)} onChange={e=>planSet(item,{due:e.target.value})}/>{autoDue?<small className="plan-auto-date-v122">Vencimento do cartão • automático</small>:<small>{c.method==='pix'?'Escolha um cartão com vencimento cadastrado':'Informe o vencimento do crédito bancário'}</small>}<small>{planFmt(item.cents+fee)} com taxas</small></>:'—'}</td>
-                          <td>{item.tx&&c.method==='pix'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>planOpenPix(item.tx,{...c,due:c.due||planDefaultDue(debtMonth,item.due)})}>Confirmar Pix pago</button>:item.tx&&c.method==='cash'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>handleTogglePaid(item.tx)}>Registrar pagamento</button>:item.invoice&&c.method==='pix'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>debtOpenInvoicePix(item.invoice,c)}>Confirmar Pix pago</button>:item.invoice?<button type="button" onClick={()=>{setConferenceSelectedMonth(item.invoice.monthKey);setActiveTab('cardConference');}}>Abrir Faturas</button>:<small>{c.method==='bankcredit'?'Somente previsão':'—'}</small>}</td>
+                          <td>{item.tx&&c.method==='pix'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>planOpenPix(item.tx,{...c,due:c.due||planDefaultDue(debtMonth,item.due)})}>Confirmar Pix pago</button>:item.tx&&c.method==='cash'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>handleTogglePaid(item.tx)}>Confirmar pagamento</button>:item.invoice&&c.method==='pix'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>debtOpenInvoicePix(item.invoice,c)}>Confirmar Pix pago</button>:item.invoice&&c.method==='cash'?<button type="button" disabled={payPlanSaving||debtBusy} onClick={()=>openCashInvoice(item.invoice)}>Confirmar pagamento</button>:item.invoice?<button type="button" onClick={()=>{setConferenceSelectedMonth(item.invoice.monthKey);setActiveTab('cardConference');}}>Abrir Faturas</button>:<small>{c.method==='bankcredit'?'Somente previsão':'—'}</small>}</td>
                         </tr>;})}
                       </tbody></table></div>
                       <div className="pay-plan-footer-v120"><div><b>{payPlanDrafts[planScopeKey]?'Alterações não salvas':planSavedMonths[debtMonth]?'Planejamento salvo':'Planejamento ainda não salvo'}</b><small>Etapa 1: salve a forma de pagamento, cartão e taxa. A conta continua pendente. Etapa 2: somente após fazer o Pix, clique em Confirmar Pix pago, informe a data real e confirme a quitação. O total com taxas será lançado na fatura selecionada; crédito em conta corrente continua sendo previsão. Alterações válidas são salvas automaticamente neste aparelho. Taxas informadas são estimativas. O Pix no Crédito usa o vencimento cadastrado do cartão no próximo mês; o crédito em conta corrente mantém data manual. Salve novamente para atualizar datas de planejamentos antigos.</small>{localPlanRecords[debtMonth]?.pending&&<small>Salvo neste dispositivo • aguardando sincronização com a nuvem. {payPlanCloud.error || (planFlushError.scope===syncKey?planFlushError.message:'')}</small>}</div><button type="button" className="pay-plan-save-v120" disabled={payPlanSaving} onClick={()=>planSave(planItems)}>{payPlanSaving?'Salvando…':'Salvar planejamento'}</button></div>
@@ -29182,12 +29227,13 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   </h3>
                 </div>
                 
-                {paymentModal.transaction?.type==='expense' && !isPaidTransaction(paymentModal.transaction) && debtIsInvoice(paymentModal.transaction) && (
+                {!paymentModal.cashInvoice && paymentModal.transaction?.type==='expense' && !isPaidTransaction(paymentModal.transaction) && debtIsInvoice(paymentModal.transaction) && (
                   <div className="debt-payment-options-v117"><button type="button" onClick={()=>{const t=paymentModal.transaction;const r=cardAnalysisData.find(x=>x.registeredRows.some(y=>y.id===t.id));if(!r){showToast('Fatura não identificada. Confira o cartão associado na edição do lançamento.','error');return;}const date=parseDateShortBR(paymentModal.paymentDateDisplay);if(!date||date>cofrinhoTodayIso()){showToast('Confira a data efetiva do pagamento.','error');return;}const planned=planResolveChoice(r.monthKey,{due:r.invoiceDueDate},(payPlanDrafts[`${syncKey}::${r.monthKey}`]||planSavedMonths[r.monthKey])?.choices?.[planInvoiceKey(r)]);const available=myCards.filter(x=>normalizeCardName(x.name)!==normalizeCardName(r.cardName));const account=available.find(x=>normalizeCardName(x.name)===normalizeCardName(planned?.account))?.name||available.find(x=>normalizeCardName(x.name)===normalizeCardName(paymentModal.bank))?.name||available[0]?.name;if(!account){showToast('Cadastre outro cartão para receber o Pix.','error');return;}const choice={account,fee:planned?.method==='pix'?planned.fee:'0',due:planned?.method==='pix'&&planned.due>=date?planned.due:planCardDue(date.slice(0,7),{method:'pix',account})||planDefaultDue(date.slice(0,7),date)};if(!debtOpenInvoicePix(r,choice,date))return;setDebtMonth(r.monthKey);setActiveTab('debts');setPaymentModal({isOpen:false,transaction:null,paymentDate:'',paymentDateDisplay:'',bank:'',amount:''});}}>Pago com Pix no Crédito — transferir para outro cartão</button></div>
                 )}
-                {debtEligible(paymentModal.transaction) && (
+                {!paymentModal.cashInvoice && debtEligible(paymentModal.transaction) && (
                   <div className="debt-payment-options-v117"><button type="button" onClick={()=>debtOpenForm(paymentModal.transaction,'pix')}>Não pago no banco — refinanciar no cartão</button><button type="button" onClick={()=>debtOpenForm(paymentModal.transaction,'partial')}>Pagamento parcial</button><button type="button" onClick={()=>debtOpenForm(paymentModal.transaction,'plan')}>Planejar para depois</button></div>
                 )}
+                {paymentModal.cashInvoice&&cashInvoiceError&&<div className="text-red-700 text-xs font-bold mb-3">{cashInvoiceError}</div>}
                 <form onSubmit={confirmPaymentModal} className="space-y-4">
                   <div>
                     <label className="block font-bold text-slate-700 mb-1.5 text-sm">
@@ -29245,7 +29291,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   
                   <div className="flex gap-3 mt-6">
                     <button type="button" onClick={() => setPaymentModal({ isOpen: false, transaction: null, paymentDate: '', paymentDateDisplay: '', bank: '', amount: '' })} className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-bold transition">Cancelar</button>
-                    <button type="submit" className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-bold transition shadow-md">Confirmar</button>
+                    <button type="submit" disabled={cashInvoiceBusy} className="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white py-2.5 rounded-xl text-sm font-bold transition shadow-md">{cashInvoiceBusy?'Gravando...':'Confirmar e dar baixa'}</button>
                   </div>
                 </form>
               </div>
