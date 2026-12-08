@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finanças Pro — Versão 173</title>
+  <title>Finanças Pro — Versão 182</title>
   <meta name="description" content="Aplicativo de controle financeiro pessoal com funcionamento offline e sincronização opcional pelo Firebase.">
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13645,6 +13645,9 @@
 .bank-tools-v161{display:grid;gap:12px;margin:12px 0}.bank-kpis-v161{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.bank-kpis-v161>div{border:1px solid #d5e5f6;background:#f7fbff;border-radius:12px;padding:12px;min-width:0}.bank-kpis-v161 small{display:block;font-size:11px;color:#45617e;font-weight:700}.bank-kpis-v161 strong{display:block;font-size:20px;font-weight:900;margin-top:6px;overflow-wrap:anywhere}.bank-filter-v161{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.bank-filter-v161 input,.bank-filter-v161 select{padding:8px 10px;border:1px solid #c9dcf6;border-radius:8px;font-size:12px}.bank-filter-v161 input{flex:1;min-width:160px}.bank-quick-v161{display:flex;gap:8px;margin-top:10px}.bank-quick-v161 button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;background:#eef6ff;border:1px solid #d2e4fa;color:#1256a8;border-radius:8px;padding:8px;font-size:11px;font-weight:800}.transactions-only-v161>div{border-radius:16px!important;box-shadow:0 8px 22px rgba(4,48,108,.10)!important}.transactions-only-v161 table thead{background:#eaf4ff!important}.transactions-only-v161 tbody td{padding-top:10px!important;padding-bottom:10px!important}@media(max-width:640px){.bank-kpis-v161{grid-template-columns:repeat(2,minmax(0,1fr))}.bank-kpis-v161 strong{font-size:16px}.bank-filter-v161>*{flex:1;min-width:130px}}
 </style>
 <style id="unified-debt-v170">.unified-debt-v170{min-width:1260px}.unified-debt-v170 td{padding:7px 5px}.unified-actions-v170{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.unified-actions-v170 button{padding:4px 6px!important;font-size:10px!important}.unified-debt-v170 td:last-child{min-width:180px}.unified-debt-v170 td:last-child>button{background:#e9f8ef;color:#166534;border-color:#b7e3c6}</style>
+<style id="central-compact-v181">
+.central-grid-v181 .central-card-v181{min-width:0;background:#fff;border:1px solid #dbe3ed;border-top:4px solid var(--bank-accent);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;box-shadow:none!important}.central-card-v181 .central-head-v181{background:linear-gradient(110deg,var(--bank-dark),var(--bank-accent));border-radius:6px;padding:7px 9px}.central-head-v181 h4,.central-head-v181 p{color:white!important;text-shadow:0 1px 2px #0007}.central-head-v181 h4{font-size:15px!important}.central-card-v181 .central-values-v181>div{padding:5px 6px!important;box-shadow:none!important;border-radius:6px;border-left:2px solid var(--bank-accent)}.central-values-v181 small{font-size:10px!important;line-height:1.2}.central-values-v181 b{font-size:13px!important;line-height:1.3}.central-card-v181 button{min-height:0!important;box-shadow:none!important}.central-card-v181 details{box-shadow:none!important;padding:5px 7px!important}.central-card-v181 summary{font-size:11px!important}.central-card-v181 p{margin:0!important}.central-card-v181 .flex.flex-wrap>button{font-size:10px!important;padding:5px 7px!important}@media(min-width:1350px){.central-grid-v181{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
   
@@ -13767,7 +13770,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '173';
+    const APP_VERSION = '182';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -14303,6 +14306,8 @@
       };
 
       const [activeTab, setActiveTab] = useState('dashboard');
+      const [centralStatus178,setCentralStatus178]=useState('all');
+      const [centralSearch178,setCentralSearch178]=useState('');
       const [debtMonth, setDebtMonth] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; });
       const [debtMode, setDebtMode] = useState('all');
       const [bankFilter170,setBankFilter170]=useState('');
@@ -14474,6 +14479,7 @@
       
       const [showAllBanks, setShowAllBanks] = useState(false);
       const [bankSearch161,setBankSearch161]=useState('');
+      const [bankConfigSearch182,setBankConfigSearch182]=useState('');
       const [bankSort161,setBankSort161]=useState('name');
       const [bankBalanceFilter161,setBankBalanceFilter161]=useState('all');
       const [showOnlyForecastBanks, setShowOnlyForecastBanks] = useState(false);
@@ -15113,14 +15119,26 @@
       const futureEditLock172 = useRef(false);
       const [futureEditBusy172,setFutureEditBusy172] = useState(false);
       const [futureEditError172,setFutureEditError172] = useState('');
-      const handleSaveTransaction = async (e, mode = null) => {
+      const [accountSaveError176,setAccountSaveError176]=useState('');
+      const [accountSaveBusy176,setAccountSaveBusy176]=useState(false);
+      const accountSaveLock176=useRef(false);
+      useEffect(()=>{if(isModalOpen)setAccountSaveError176('');},[isModalOpen]);
+      const accountSaveNotice176=(message,type='success')=>{if(type==='error')setAccountSaveError176(message);showToast(message,type);};
+      const handleSaveTransaction=async(e,mode=null)=>{
+        if(e)e.preventDefault();
+        if(accountSaveLock176.current)return;
+        accountSaveLock176.current=true;setAccountSaveBusy176(true);setAccountSaveError176('');
+        try{await saveTransactionCore176(null,mode);}catch(err){accountSaveNotice176('Não foi possível salvar: '+String(err?.message||err),'error');if(mode)setFutureEditError172(String(err?.message||err));}
+        finally{accountSaveLock176.current=false;setAccountSaveBusy176(false);}
+      };
+      const saveTransactionCore176 = async (e, mode = null) => {
         if (e) e.preventDefault();
         
         const dataToSave = mode ? futureEditsModal.pendingFormData : formData;
-        if (!dataToSave || !dataToSave.description || !Number.isFinite(Number(dataToSave.amount)) || Number(dataToSave.amount)<=0 || !/^\d{4}-\d{2}-\d{2}$/.test(dataToSave.dueDate||'')) { const msg='Confira descrição, valor e vencimento.'; if(mode)setFutureEditError172(msg); showToast(msg,'error'); return; }
+        if (!dataToSave || !dataToSave.description || !Number.isFinite(Number(dataToSave.amount)) || Number(dataToSave.amount)<=0 || !/^\d{4}-\d{2}-\d{2}$/.test(dataToSave.dueDate||'')) { const msg='Confira descrição, valor e vencimento.'; if(mode)setFutureEditError172(msg); setAccountSaveError176(msg); accountSaveNotice176(msg,'error'); return; }
         if(futureEditLock172.current)return;
 
-        if (!mode && dataToSave.type === 'future' && dataToSave.duplicateMode) { showToast('Para duplicar, selecione despesa, receita ou transferência.', 'error'); return; }
+        if (!mode && dataToSave.type === 'future' && dataToSave.duplicateMode) { accountSaveNotice176('Para duplicar, selecione despesa, receita ou transferência.', 'error'); return; }
         if (!mode && dataToSave.type === 'future') {
           await handleSaveFutureFromAccountForm(dataToSave);
           return;
@@ -15132,12 +15150,12 @@
         if (!mode && dataToSave.type==='expense' && dataToSave.paymentMethod==='credito' && !isInvoiceCategory) {
           if (debtLock.current) return;
           const card=myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(dataToSave.associatedCard));
-          if(!card){showToast('Selecione o cartão utilizado na compra.','error');return;}
-          if(dataToSave.isFixed||dataToSave.duplicateMode||editingTransaction?.installmentsInfo){showToast('Para compras recorrentes ou séries já existentes, use a aba Compras ou revise as parcelas separadamente.','error');return;}
-          if(editingTransaction&&(isPaidTransaction(editingTransaction)||debtIsInvoice(editingTransaction))){showToast('Não converta uma conta já paga ou vinculada a uma fatura.','error');return;}
+          if(!card){accountSaveNotice176('Selecione o cartão utilizado na compra.','error');return;}
+          if(dataToSave.isFixed||dataToSave.duplicateMode||editingTransaction?.installmentsInfo){accountSaveNotice176('Para compras recorrentes ou séries já existentes, use a aba Compras ou revise as parcelas separadamente.','error');return;}
+          if(editingTransaction&&(isPaidTransaction(editingTransaction)||debtIsInvoice(editingTransaction))){accountSaveNotice176('Não converta uma conta já paga ou vinculada a uma fatura.','error');return;}
           const amount=Math.round(Number(dataToSave.amount)*100), parts=Number(editingTransaction?1:dataToSave.installments||1);
-          if(!Number.isFinite(amount)||!Number.isInteger(parts)||parts<1||parts>120||amount<parts||!/^\d{4}-\d{2}-\d{2}$/.test(dataToSave.dueDate)){showToast('Confira valor, data da compra e parcelas.','error');return;}
-          if(!debtCloudReady()){showToast('Conecte e sincronize para registrar a compra na fatura com segurança.','error');return;}
+          if(!Number.isFinite(amount)||!Number.isInteger(parts)||parts<1||parts>120||amount<parts||!/^\d{4}-\d{2}-\d{2}$/.test(dataToSave.dueDate)){accountSaveNotice176('Confira valor, data da compra e parcelas.','error');return;}
+          if(!debtCloudReady()){accountSaveNotice176('Conecte e sincronize para registrar a compra na fatura com segurança.','error');return;}
           const id=editingTransaction?`pm_card_tx_${editingTransaction.id}`:`pm_card_${Date.now()}_${Math.random().toString(36).slice(2,10)}`;
           const purchase={id,local:dataToSave.description,produto:dataToSave.description,comprador:'Claudinei',pagamento:card.name,category:dataToSave.category,data:dataToSave.dueDate,valorTotal:amount/100,parcelas:String(parts),valorParcela:Math.floor(amount/parts)/100,tipoLancamento:'cartao',tipoCartao:'',meses:{},budgetStatus:dataToSave.budgetStatus||'orcado',sourceWalletId:editingTransaction?.id||null};
           purchase.vencimento=calculateFirstPaymentDate(purchase,myCards);
@@ -15145,12 +15163,12 @@
           for(let i=0;i<parts;i++){
             const month=addMonthsClampedIso(purchase.vencimento,i).slice(0,7);
             const row=cardAnalysisData.find(r=>r.monthKey===month&&normalizeCardName(r.cardName)===normalizeCardName(card.name));
-            if(row?.isPaid||card.faturasPagas?.[month]){showToast('A fatura de '+month+' já está quitada. Confira a data da compra.','error');return;}
+            if(row?.isPaid||card.faturasPagas?.[month]){accountSaveNotice176('A fatura de '+month+' já está quitada. Confira a data da compra.','error');return;}
             const before=card.faturasValoresInformados?.[month]??null;
             const delta=getInstallmentInfo(purchase,month,myCards)?.value||0;
             if(before!==null&&before!=='' || row?.invoiceSource==='registered'){
               const baseline=before!==null&&before!==''?Number(before):Number(row.invoiceAmount);
-              if(!Number.isFinite(baseline)){showToast('Confira o valor informado da fatura.','error');return;}
+              if(!Number.isFinite(baseline)){accountSaveNotice176('Confira o valor informado da fatura.','error');return;}
               changes.push({month,before,after:(Math.round(baseline*100)+Math.round(delta*100))/100});
             }
           }
@@ -15177,8 +15195,8 @@
             if(editingTransaction)setTransactions(prev=>prev.filter(x=>x.id!==editingTransaction.id));
             if(updatedCards)setMyCards(updatedCards);
             setIsModalOpen(false);resetForm();
-            showToast('Compra vinculada ao cartão '+card.name+' • primeira fatura: '+formatToDDMMAAAA(purchase.vencimento));
-          }catch(err){showToast('Compra não gravada: '+String(err?.message||err),'error');}finally{debtLock.current=false;}
+            accountSaveNotice176('Compra vinculada ao cartão '+card.name+' • primeira fatura: '+formatToDDMMAAAA(purchase.vencimento));
+          }catch(err){accountSaveNotice176('Compra não gravada: '+String(err?.message||err),'error');}finally{debtLock.current=false;}
           return;
         }
 
@@ -15315,8 +15333,8 @@
             const numberTotal = Number(dataToSave.duplicateTotal);
             const isInstallment = !duplicating && dataToSave.paymentMethod === 'credito' && dataToSave.installments > 1;
             const installmentsCount = duplicating ? Number(dataToSave.duplicateCount) : (isInstallment ? parseInt(dataToSave.installments) : 1);
-            if (duplicating && (!Number.isInteger(installmentsCount) || installmentsCount < 1 || installmentsCount > 120 || (numbered && (!Number.isInteger(firstNumber) || !Number.isInteger(numberTotal) || firstNumber < 1 || numberTotal > 120 || firstNumber + installmentsCount - 1 > numberTotal)))) { showToast('Confira a quantidade e a numeração das parcelas.', 'error'); return; }
-            if (duplicating && !dataToSave.dueDate) { showToast('Informe a data inicial.', 'error'); return; }
+            if (duplicating && (!Number.isInteger(installmentsCount) || installmentsCount < 1 || installmentsCount > 120 || (numbered && (!Number.isInteger(firstNumber) || !Number.isInteger(numberTotal) || firstNumber < 1 || numberTotal > 120 || firstNumber + installmentsCount - 1 > numberTotal)))) { accountSaveNotice176('Confira a quantidade e a numeração das parcelas.', 'error'); return; }
+            if (duplicating && !dataToSave.dueDate) { accountSaveNotice176('Informe a data inicial.', 'error'); return; }
             const groupId = 'grp_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
 
             const totalCents = Math.round(value * 100);
@@ -15378,35 +15396,34 @@
             }
             setTransactions(prev=>prev.map(t=>updates.find(x=>x.id===t.id)||t));
             setIsModalOpen(false);setFutureEditsModal({isOpen:false,pendingFormData:null,futureTxs:[],selectedIds:[]});resetForm();
-            showToast(`${updates.length} lançamento(s) atualizado(s) com sucesso!`);
-          }catch(err){setFutureEditError172(String(err?.message||err));showToast('Não foi possível atualizar os lançamentos.','error');}
+            accountSaveNotice176(`${updates.length} lançamento(s) atualizado(s) com sucesso!`);
+          }catch(err){setFutureEditError172(String(err?.message||err));accountSaveNotice176('Não foi possível atualizar os lançamentos.','error');}
           finally{futureEditLock172.current=false;setFutureEditBusy172(false);}
           return;
         }
 
-        setTransactions(updatedTransactions);
-        setIsModalOpen(false);
-        setFutureEditsModal({ isOpen: false, pendingFormData: null, futureTxs: [], selectedIds: [] });
-        resetForm();
-        showToast("Lançamento salvo com sucesso!");
-
-        if (db && user && syncKey && batches.length > 0) {
-          try {
-            let batch = writeBatch(db);
-            for (let i = 0; i < batches.length; i++) {
-              const b = batches[i];
-              const docRef = doc(db, 'artifacts', appId, 'public', 'data', `wallet_${syncKey}_transactions`, b.id);
-              batch.set(docRef, b.data);
-              if ((i + 1) % 400 === 0) {
-                await batch.commit();
-                batch = writeBatch(db);
-              }
-            }
-            if (batches.length % 400 !== 0) await batch.commit();
-          } catch (err) {
-            console.error("Erro na nuvem:", err);
+        futureEditLock172.current=true;
+        setFutureEditBusy172(true);
+        try {
+          if (syncKey && db) {
+            if (!user || connectionStatus !== 'online' || !navigator.onLine) throw new Error('Sincronização indisponível. Reconecte antes de salvar nesta conta.');
+            if (!batches.length) throw new Error('Nenhum registro preparado para salvar.');
+            const batch = writeBatch(db);
+            batches.forEach(b=>batch.set(doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_transactions`,b.id),b.data));
+            await batch.commit();
           }
-        }
+          const changed = isEdit ? updatedTransactions.filter(t=>t.id===editingTransaction.id) : updatedTransactions.filter(t=>!transactions.some(old=>old.id===t.id));
+          const ids = new Set(changed.map(t=>t.id));
+          const current = JSON.parse(localStorage.getItem('local_transactions') || '[]');
+          const merged = [...current.filter(t=>!ids.has(t.id)),...changed];
+          try { localStorage.setItem('local_transactions',JSON.stringify(merged)); } catch(err) { if(!syncKey || !db) throw err; console.warn('Cópia local indisponível',err); }
+          setTransactions(prev=>[...prev.filter(t=>!ids.has(t.id)),...changed]);
+          setIsModalOpen(false);
+          setFutureEditsModal({isOpen:false,pendingFormData:null,futureTxs:[],selectedIds:[]});
+          resetForm();
+          accountSaveNotice176('Lançamento salvo com sucesso!');
+        } catch(err) { accountSaveNotice176('Não foi possível salvar: '+String(err?.message||err),'error'); }
+        finally {futureEditLock172.current=false;setFutureEditBusy172(false);}
       };
 
       // V135: inclui repetições antigas sem identificador de série, com confirmação explícita.
@@ -21176,31 +21193,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 >
                   <PiggyBank className="h-3.5 w-3.5" /> Cofrinho
                 </button>
-                <button
-                  onClick={() => setActiveTab('cards')}
-                  className={`flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                    activeTab === 'cards' ? 'bg-indigo-600 text-white font-bold shadow-md' : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  <CreditCard className="h-3.5 w-3.5" /> Cartões
-                </button>
-                <button
-                  onClick={() => setActiveTab('cardConference')}
-                  className={`flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                    activeTab === 'cardConference' ? 'bg-amber-500 text-white font-bold shadow-md' : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  <Calculator className="h-3.5 w-3.5" /> Faturas
-                </button>
+                <button onClick={()=>setActiveTab('cardConference')} className={`px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-2 ${['cards','cardConference','list'].includes(activeTab)?'bg-indigo-600 text-white':'text-slate-500'}`}><CreditCard className="w-4 h-4"/> Cartões e Faturas</button>
                 <div className="w-px h-6 bg-slate-300 mx-1"></div>
-                <button
-                  onClick={() => setActiveTab('list')}
-                  className={`flex-1 sm:flex-initial px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
-                    activeTab === 'list' ? 'bg-indigo-600 text-white font-bold shadow-md' : 'text-slate-500 hover:text-slate-800'
-                  }`}
-                >
-                  <ShoppingBag className="h-3.5 w-3.5" /> Compras
-                </button>
                 <div className="w-px h-6 bg-slate-300 mx-1"></div>
                 <button
                   onClick={() => setActiveTab('future')}
@@ -21986,7 +21980,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         return b.toLowerCase().includes(bankSearch161.toLowerCase().trim())&&(bankBalanceFilter161==='all'||(bankBalanceFilter161==='positive'&&v>0.009)||(bankBalanceFilter161==='negative'&&v< -0.009)||(bankBalanceFilter161==='zero'&&Math.abs(v)<0.01));
                       }).slice().sort((a,b)=>bankSort161==='name'?a.localeCompare(b,'pt-BR'):(Number(balances.bankBalances[a]||0)-Number(balances.bankBalances[b]||0))*(bankSort161==='asc'?1:-1));
                       const creditCardNames = new Set((myCards||[]).map(c=>c.name));
-                      const currentAccounts = visible.filter(name=>!creditCardNames.has(name));
+                      const currentAccounts = visible;
                       const creditAccounts = visible.filter(name=>creditCardNames.has(name));
                       const sectionTotal = (arr, projected=false) => arr.reduce((sum,name)=>sum + Number(projected ? (projectedBalances.bankBalances?.[name] || 0) : (balances.bankBalances[name] || 0)),0);
                       const renderBankCard = (bankName) => {
@@ -22098,7 +22092,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       return (
                         <div>
                           {renderSection('Contas correntes e digitais','Bancos, carteiras e contas usadas no dia a dia.',currentAccounts)}
-                          {renderSection('Cartões de crédito','Contas classificadas como cartão de crédito e vinculadas às faturas.',creditAccounts)}
+                          <button type="button" onClick={()=>setActiveTab('cardConference')} className="bg-blue-50 text-blue-800 border rounded-xl p-3 font-bold text-sm">Abrir central de Cartões e Faturas</button>
                         </div>
                       );
                     })()}
@@ -22397,6 +22391,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
               )}
 
               {/* ABA FATURA DE CARTÕES 50/30/20 & PROJEÇÕES UNIFICADAS */}
+              {['cards','cardConference','list'].includes(activeTab)&&<div className="bg-white rounded-xl p-3 flex flex-wrap gap-2 items-center shadow-sm"><b className="text-blue-900 mr-3">Cartões e Faturas</b>{[['cardConference','Central de faturas'],['cards','Gestão de cartões e projeções'],['list','Histórico de compras']].map(([key,label])=><button key={key} type="button" onClick={()=>setActiveTab(key)} className={`rounded-lg px-3 py-2 text-xs font-bold border ${activeTab===key?'bg-blue-700 text-white':'bg-blue-50 text-blue-800'}`}>{label}</button>)}</div>}
               {activeTab === 'cards' && (
                 <div className="cards-premium-page space-y-4 animate-fade-in font-sans text-slate-800">
                   
@@ -23679,7 +23674,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
               {activeTab === 'cardConference' && (() => {
                 const baseRows = cardAnalysisData
                   .filter(r => r.monthKey === conferenceSelectedMonth)
-                  .filter(r => !pmSearchTerm || normalizeText(r.cardName).includes(normalizeText(pmSearchTerm)))
+                  .filter(r => !centralSearch178 || normalizeCardName(r.cardName).includes(normalizeCardName(centralSearch178)))
+                  .filter(r=>centralStatus178==='all'||(centralStatus178==='pending'&&r.paymentRemaining>0.009)||(centralStatus178==='paid'&&r.isPaid)||(centralStatus178==='difference'&&Math.abs(r.difference)>0.009))
                   .sort((a, b) => conferenceDueSort === 'asc'
                     ? String(a.invoiceDueDate || '').localeCompare(String(b.invoiceDueDate || ''))
                     : String(b.invoiceDueDate || '').localeCompare(String(a.invoiceDueDate || '')));
@@ -23703,7 +23699,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             <CreditCard className="w-6 h-6 text-amber-300" />
                           </div>
                           <div>
-                            <h2 className="text-2xl md:text-3xl font-black tracking-tight">Conferência de Faturas</h2>
+                            <h2 className="text-2xl md:text-3xl font-black tracking-tight">Cartões e Faturas</h2>
                             <p className="text-sm text-blue-100/80 mt-1">Verifique valores, pagamentos e diferenças de cada cartão.</p>
                           </div>
                         </div>
@@ -23740,6 +23736,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </div>
 
                     <div className="p-5 md:p-6 space-y-5">
+
+
                       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <div className="rounded-2xl p-4 border border-sky-400/30 bg-gradient-to-br from-[#0b4dc8] to-[#0b2f76] shadow-lg">
                           <div className="text-xs font-bold text-blue-100">Total das Faturas</div>
@@ -23770,7 +23768,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl bg-blue-500/30 flex items-center justify-center"><CreditCard className="w-5 h-5 text-blue-200" /></div>
                             <div>
-                              <div className="font-black text-lg">Suas Faturas</div>
+                              <div className="font-black text-lg">Cartões e Faturas</div>
                               <div className="text-xs text-blue-200/70">{selectedMonthLabel}</div>
                             </div>
                           </div>
@@ -23778,9 +23776,9 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             <button type="button" onClick={()=>setBulkInvoiceOpen(v=>!v)} className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black flex items-center gap-2"><Edit3 className="w-4 h-4"/> {bulkInvoiceOpen?'Fechar edição em lote':'Editar todas as faturas'}</button>
                             <div className="relative min-w-[220px]">
                               <Search className="absolute left-3 top-2.5 w-4 h-4 text-blue-200/70" />
-                              <input value={pmSearchTerm} onChange={(e)=>setPmSearchTerm(e.target.value)} placeholder="Buscar cartão..." className="w-full bg-[#0b3476] border border-blue-300/20 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-sky-400" />
+                              <input value={centralSearch178} onChange={(e)=>setCentralSearch178(e.target.value)} placeholder="Buscar cartão..." className="w-full bg-[#0b3476] border border-blue-300/20 rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-blue-200/60 focus:outline-none focus:border-sky-400" />
                             </div>
-                            <button onClick={() => setConferenceDueSort(v => v === 'asc' ? 'desc' : 'asc')} className="px-4 py-2.5 rounded-xl border border-blue-300/20 bg-[#0b3476] hover:bg-[#0d3f8d] text-sm font-black text-white transition">
+                            <button type="button" onClick={()=>{resetCardForm();setIsCardModalOpen(true);}} className="bg-emerald-600 text-white rounded-xl px-3 py-2 text-xs font-bold">+ Novo cartão</button><select aria-label="Situação da fatura" className="bg-white text-slate-800 border rounded-xl p-2 text-sm" value={centralStatus178} onChange={e=>setCentralStatus178(e.target.value)}><option value="all">Todos</option><option value="pending">Pendentes</option><option value="paid">Pagas</option><option value="difference">Com diferença</option></select><button onClick={() => setConferenceDueSort(v => v === 'asc' ? 'desc' : 'asc')} className="px-4 py-2.5 rounded-xl border border-blue-300/20 bg-[#0b3476] hover:bg-[#0d3f8d] text-sm font-black text-white transition">
                               Ordenar por vencimento {conferenceDueSort === 'asc' ? '↑' : '↓'}
                             </button>
                           </div>
@@ -23798,100 +23796,17 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             <div className="max-h-[55vh] overflow-auto border rounded-xl"><table className="w-full text-sm text-left"><thead className="sticky top-0 bg-blue-50"><tr><th className="p-3">Cartão</th><th className="p-3">Vencimento</th><th className="p-3">Valor atual</th><th className="p-3">Editar valor (R$)</th></tr></thead><tbody>{rows.map(r=>{const key=bulkInvoiceKey(r);const dirty=Object.prototype.hasOwnProperty.call(bulkInvoiceDrafts,key);return <tr key={key} className={dirty?'bg-amber-50 border-t':'border-t'}><td className="p-2 font-bold">{r.cardName}</td><td className="p-2">{formatToDDMMAAAA(r.invoiceDueDate)}</td><td className="p-2">{Number(r.invoiceAmount||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</td><td className="p-2"><input aria-label={`Valor de ${r.cardName} ${r.monthKey}`} disabled={bulkInvoiceSaving} inputMode="decimal" value={dirty?bulkInvoiceDrafts[key]:Number(r.invoiceAmount||0).toFixed(2).replace('.',',')} onChange={e=>{const value=e.target.value;setBulkInvoiceDrafts(prev=>({...prev,[key]:value}));}} className="w-32 border border-blue-200 rounded-lg px-2 py-2 text-right font-bold text-blue-900"/></td></tr>})}{!rows.length&&<tr><td colSpan="4" className="p-4 text-center">Nenhuma fatura disponível.</td></tr>}</tbody></table></div>
                           </div>;
                         })()}
-                        <div className="overflow-x-auto bg-white">
-                          <table className="w-full min-w-[980px] text-left">
-                            <thead>
-                              <tr className="bg-gradient-to-r from-[#124d95] to-[#0d3b79] text-blue-50 text-[11px] uppercase tracking-wide">
-                                <th className="px-5 py-3 font-black">Cartão</th>
-                                <th className="px-4 py-3 font-black">Vencimento</th>
-                                <th className="px-4 py-3 font-black">Valor da Fatura</th>
-                                <th className="px-4 py-3 font-black">Registrado em Lançamentos</th>
-                                <th className="px-4 py-3 font-black">Valor Pago</th>
-                                <th className="px-4 py-3 font-black">Falta pagar</th>
-                                <th className="px-4 py-3 font-black">Status</th>
-                                <th className="px-4 py-3 font-black">Ações</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-200">
-                              {baseRows.length === 0 ? (
-                                <tr><td colSpan="8" className="px-6 py-12 text-center text-slate-400 font-bold">Nenhuma fatura encontrada neste período.</td></tr>
-                              ) : baseRows.map((r, idx) => {
-                                const diff = parseFloat(r.difference)||0;
-                                const absDiff = Math.abs(diff);
-                                const ok = absDiff <= 0.009;
-                                const paymentRemaining = parseFloat(r.paymentRemaining) || 0;
-                                const statusLabel = r.isPaid
-                                  ? 'Pago'
-                                  : r.isPartial
-                                    ? 'Parcial'
-                                    : (parseFloat(r.invoiceAmount)||0) <= 0.009
-                                      ? 'Sem fatura'
-                                      : 'Pendente';
-                                const statusClass = r.isPaid
-                                  ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
-                                  : r.isPartial
-                                    ? 'bg-orange-100 text-orange-700 border-orange-200'
-                                    : statusLabel === 'Sem fatura'
-                                      ? 'bg-blue-50 text-blue-700 border-blue-100'
-                                      : 'bg-amber-100 text-amber-700 border-amber-200';
-                                return (
-                                  <tr key={`modern-card-check-${r.cardName}-${r.monthKey}`} className="hover:bg-blue-50/60 transition-colors">
-                                    <td className="px-5 py-4">
-                                      <div className="flex items-center gap-3">
-                                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white font-black shadow-sm ${['bg-orange-500','bg-red-500','bg-yellow-500','bg-slate-800','bg-cyan-500','bg-violet-600','bg-rose-500'][idx % 7]}`}>{String(r.cardName||'?').slice(0,1).toUpperCase()}</div>
-                                        <div className="font-black text-slate-900">{r.cardName}</div>
-                                      </div>
-                                    </td>
-                                    <td className="px-4 py-4">
-                                      <div className="font-black text-slate-800">{formatToDDMMAAAA(r.invoiceDueDate)}</div>
-                                      <div className="text-[10px] text-blue-500 mt-0.5">Vencimento</div>
-                                    </td>
-                                    <td className="px-4 py-4 font-black text-[#101d67]">
-                                      <button type="button" title="Informar ou corrigir o valor oficial" onClick={()=>handleSetInvoiceAmount(r)} className="underline decoration-dotted underline-offset-4">R$ {r.invoiceAmount.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</button>
-                                      <small className="block text-[10px] text-slate-500 mt-1">{r.invoiceSource==='official'?'Valor oficial informado':r.invoiceSource==='registered'?'Referência dos lançamentos':'Calculado pelas compras'}</small>
-                                      <small className="block text-[10px] text-slate-500">Detalhado: R$ {r.calculatedInvoiceAmount.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</small>
-                                      {forecastInvoiceV138(r)>0&&<small className="block text-[10px] text-amber-700">Pix previsto (a confirmar): {debtMoney(forecastInvoiceV138(r))} • não incluído no valor oficial</small>}
-                                      {r.invoiceSource==='official'&&Math.abs(r.invoiceAmount-r.registeredAmount)>0.009&&r.registeredAmount>0&&<small className="block text-[10px] text-rose-700">Valor dos lançamentos diverge do oficial. Confira antes de pagar.</small>}
-                                    </td>
-                                    <td className="px-4 py-4 font-black text-blue-700">
-                                      R$ {r.registeredAmount.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-                                      <small className="block text-[10px] text-slate-500 mt-1">{r.registeredRows.length} lançamento(s)</small>
-                                      {r.registeredRows.length>0 && <details className="text-[10px] mt-1 font-normal text-slate-600"><summary className="cursor-pointer text-blue-700 font-bold">Ver registros</summary>{r.registeredRows.map(t=><div key={t.id} className="py-1 border-b border-slate-100">{t.description} • R$ {Number(t.amount||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} • {getTransactionStatusLabel(t)}{isPixNoCreditoTransaction(t)?' • Pix no Crédito':''}{getEffectivePaymentDate(t)?` • ${formatToDDMMAAAA(getEffectivePaymentDate(t))}`:''} • {t.bank||'Sem banco'} {t.type==='refinanced'?<button className="ml-2 font-bold text-blue-700" onClick={()=>{setDebtMonth(String(t.dueDate).slice(0,7));setDebtMode('refinanced');setActiveTab('debts');}}>Ver vínculo</button>:<button className="ml-2 font-bold text-blue-700" onClick={()=>handleEditClick(t)}>Editar lançamento</button>}</div>)}</details>}
-                                    </td>
-                                    <td className={`px-4 py-4 font-black ${r.isPaid ? 'text-emerald-600' : r.isPartial ? 'text-orange-600' : 'text-slate-500'}`}>
-                                      R$ {r.paidAmount.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-                                      {Math.abs(diff) > 0.009 && (
-                                        <small className="block mt-1 text-[9px] text-slate-400">
-                                          Não detalhado: {diff > 0 ? '+' : '-'} R$ {absDiff.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-                                        </small>
-                                      )}
-                                    </td>
-                                    <td className={`px-4 py-4 font-black ${paymentRemaining <= 0.009 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                                      R$ {paymentRemaining.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-                                    </td>
-                                    <td className="px-4 py-4"><span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-black border ${statusClass}`}>{r.isPaid ? <CheckCircle className="w-3.5 h-3.5"/> : <AlertCircle className="w-3.5 h-3.5"/>}{statusLabel}</span></td>
-                                    <td className="px-4 py-4">
-                                      {diff > 0.009 ? (
-                                        <button onClick={() => openDifferenceLaunchModal([{...r, difference: diff}])} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition">
-                                          <Plus className="w-3.5 h-3.5" /> Lançar diferença
-                                        </button>
-                                      ) : diff < -0.009 ? (
-                                        <button onClick={() => openInvoiceAdjustment(r, Math.abs(diff))} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black border bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 transition">
-                                          <Plus className="w-3.5 h-3.5" /> Registrar desconto
-                                        </button>
-                                      ) : (
-                                        <button onClick={() => openInvoiceAdjustment(r)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 transition">
-                                          <Plus className="w-3.5 h-3.5" /> Ajuste
-                                        </button>
-                                      )}
-                                    </td>
-                                  </tr>
-                                );
-                              })}
-                            </tbody>
-                          </table>
-                        </div>
-
+<section className="bg-white p-4 text-slate-800 space-y-4">                        {!baseRows.length&&<p className="text-sm text-slate-500 p-4">Nenhuma fatura encontrada com estes filtros.</p>}<div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-2 central-grid-v181">
+                        {baseRows.map(r=>{const card=myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(r.cardName));const purchases=pmExpenses.filter(p=>normalizeCardName(p.pagamento)===normalizeCardName(r.cardName)&&getInstallmentInfo(p,r.monthKey,myCards));const visual=getBankVisualMeta(r.cardName);const palette=BANK_COLORS[visual.label]||visual;const btn='border border-blue-200 bg-blue-50 text-blue-800 rounded-lg px-2 py-1 text-xs font-bold';return <article key={r.cardName} className="central-card-v181" style={{'--bank-accent':palette.c1,'--bank-dark':palette.c2}}>
+                          <div className="central-head-v181 flex justify-between gap-2"><div><h4 className="font-black text-lg text-blue-900">{r.cardName}</h4><p className="text-xs text-slate-500">Vencimento: {formatToDDMMAAAA(r.invoiceDueDate)}</p></div><span className={`self-start rounded-full px-3 py-1 text-xs font-bold ${r.isPaid?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-800'}`}>{r.isPaid?'Confirmado':r.isPartial?'Parcial':r.invoiceAmount>0.009?'Pendente':'Sem fatura'}</span></div>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-1 central-values-v181">{[['Valor da fatura',r.invoiceAmount],['Compras detalhadas (líquido)',r.calculatedInvoiceAmount],['Diferença de detalhamento',r.difference],['Registrado em lançamentos',r.registeredAmount],['Valor pago',r.paidAmount],['Falta pagar',r.paymentRemaining]].map(([label,value])=><div key={label} className="bg-white border rounded-lg p-2"><small className="block text-xs text-slate-500">{label}</small><b className="text-blue-900">{debtMoney(value)}</b></div>)}</div>
+                          <p className="text-xs text-slate-500">{r.invoiceSource==='official'?'Valor oficial informado':r.invoiceSource==='registered'?'Referência dos lançamentos':'Calculado pelas compras'}{r.paymentDate?' • Pagamento: '+formatToDDMMAAAA(r.paymentDate):''}</p>
+                          {forecastInvoiceV138(r)>0&&<p className="text-xs text-amber-700">Pix previsto (a confirmar): {debtMoney(forecastInvoiceV138(r))} • não incluído no valor oficial</p>}{r.invoiceSource==='official'&&Math.abs(r.invoiceAmount-r.registeredAmount)>0.009&&r.registeredAmount>0&&<p className="text-xs text-rose-700">Valor dos lançamentos diverge do oficial. Confira antes de pagar.</p>}<div className="flex flex-wrap gap-1"><button className={btn} onClick={()=>openInvoiceBreakdown(r.cardName,r.monthKey)}>Ver compras / composição</button><button className={btn} onClick={()=>handleSetInvoiceAmount(r)}>Editar valor</button>{card&&<button className={btn} onClick={()=>handleEditCardClick(card)}>Editar cartão</button>}{r.difference>0.009?<button className={btn} onClick={()=>openDifferenceLaunchModal([{...r,difference:r.difference}])}>Lançar diferença</button>:<button className={btn} onClick={()=>openInvoiceAdjustment(r,Math.max(0,-r.difference))}>Desconto / ajuste</button>}<button className={btn} onClick={()=>setExtratoModal({isOpen:true,bankName:r.cardName,period:r.monthKey,status:'all'})}>Extrato bancário vinculado</button>{r.paymentRemaining>0.009&&<><button className="bg-emerald-600 text-white rounded-lg px-2 py-1 font-bold text-xs" onClick={()=>openCashInvoice(r)}>Confirmar pagamento</button><button className={btn} onClick={()=>{setDebtMonth(r.monthKey);setActiveTab('debts');}}>Refinanciar em Pendências</button></>}</div>
+                          {r.registeredRows.length>0 && <details className="text-[10px] mt-1 font-normal text-slate-600"><summary className="cursor-pointer text-blue-700 font-bold">Ver registros</summary>{r.registeredRows.map(t=><div key={t.id} className="py-1 border-b border-slate-100">{t.description} • R$ {Number(t.amount||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})} • {getTransactionStatusLabel(t)}{isPixNoCreditoTransaction(t)?' • Pix no Crédito':''}{getEffectivePaymentDate(t)?` • ${formatToDDMMAAAA(getEffectivePaymentDate(t))}`:''} • {t.bank||'Sem banco'} {t.type==='refinanced'?<button className="ml-2 font-bold text-blue-700" onClick={()=>{setDebtMonth(String(t.dueDate).slice(0,7));setDebtMode('refinanced');setActiveTab('debts');}}>Ver vínculo</button>:<button className="ml-2 font-bold text-blue-700" onClick={()=>handleEditClick(t)}>Editar lançamento</button>}</div>)}</details>}<details className="bg-white rounded-lg border p-2"><summary className="cursor-pointer font-bold text-sm text-blue-800">Compras do mês ({purchases.length})</summary><div className="overflow-x-auto mt-2"><table className="w-full text-xs text-left"><thead><tr><th>Data da compra</th><th>Descrição</th><th>Parcela</th><th>Valor</th></tr></thead><tbody>{purchases.map(p=>{const info=getInstallmentInfo(p,r.monthKey,myCards);return <tr key={p.id} className="border-t"><td className="py-2">{formatToDDMMAAAA(p.data)}</td><td>{p.produto||p.local}</td><td>{info?.current??'—'}/{p.parcelas||1}</td><td>{debtMoney(info?.value)}</td></tr>})}</tbody></table></div><p className="text-xs text-slate-500 mt-2">Compras brutas; ajustes e descontos constam na composição da fatura.</p></details>
+                          <details className="bg-white rounded-lg border p-2"><summary className="cursor-pointer font-bold text-sm text-blue-800">Histórico de faturas</summary>{cardAnalysisData.filter(x=>x.cardName===r.cardName&&x.invoiceAmount>0.009).map(x=><button key={x.monthKey} type="button" onClick={()=>setConferenceSelectedMonth(x.monthKey)} className="flex justify-between w-full text-xs border-b py-2"><span>{x.monthLabel||x.monthKey}</span><b>{debtMoney(x.invoiceAmount)} • {x.isPaid?'Paga':'Pendente'}</b></button>)}</details>
+                        </article>})}
+                        </div><p className="text-xs text-slate-500">Extrato bancário vinculado mostra movimentações da conta de mesmo nome, não substitui a composição das compras do cartão.</p>
+                      </section>
                         <div className="px-5 py-4 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#07245a]">
                           <div className="flex items-center gap-2 text-xs text-blue-100/80">
                             <AlertCircle className="w-4 h-4 text-sky-300" />
@@ -27553,6 +27468,29 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                             R$ {moneyBR(totalBalanceAllTime)}
                           </strong>
                         </div>
+                        <div className="mt-4 space-y-2">
+                          <h4 className="font-black text-sm text-slate-800">Gerenciar contas cadastradas</h4>
+                          <input aria-label="Pesquisar conta cadastrada" className="w-full border rounded-lg p-2 text-xs" placeholder="Pesquisar banco ou conta..." value={bankConfigSearch182} onChange={e=>setBankConfigSearch182(e.target.value)}/>
+                          <div className="space-y-2 max-h-[65vh] overflow-y-auto">
+                            {banks.filter(b=>b.toLowerCase().includes(bankConfigSearch182.toLowerCase().trim())).slice().sort((a,b)=>a.localeCompare(b,'pt-BR')).map(b=>{
+                              const meta=getBankVisualMeta(b);
+                              const count=transactions.filter(t=>[t.bank,t.payerBank,t.destinationBank,t.refinancedBank,t.refinancedCard,t.associatedCard].includes(b)).length+pmExpenses.filter(p=>p.pagamento===b).length;
+                              return <div key={b} className="border border-slate-200 rounded-xl p-2 bg-white">
+                                <div className="flex items-center gap-2">
+                                  <span className="rounded-lg text-white font-black text-xs p-2" style={{background:meta.c1}}>{meta.short}</span>
+                                  <div className="flex-1 min-w-0">{editingBankName===b?<input aria-label="Novo nome" className="w-full border rounded p-1 text-xs" value={editingBankValue} onChange={e=>setEditingBankValue(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')handleSaveBankEdit(b);if(e.key==='Escape')handleCancelEditBank();}}/>:<b className="text-sm break-words">{b}</b>}<small className="block text-slate-500">{count} registro(s) vinculado(s)</small></div>
+                                </div>
+                                <div className="flex flex-wrap gap-1 mt-2 text-xs">
+                                  {editingBankName===b?<><button type="button" className="border rounded px-2 py-1 text-emerald-700" onClick={()=>handleSaveBankEdit(b)}>Salvar</button><button type="button" className="border rounded px-2 py-1" onClick={handleCancelEditBank}>Cancelar</button></>:<button type="button" className="border rounded px-2 py-1 text-blue-700" onClick={()=>handleEditBank(b)}>Editar nome</button>}
+                                  <button type="button" className="border rounded px-2 py-1" onClick={()=>setExtratoModal({isOpen:true,bankName:b})}>Extrato</button>
+                                  <button type="button" className="border rounded px-2 py-1" onClick={()=>setBankLinkedModal({isOpen:true,bankName:b})}>Vínculos</button>
+                                  <button type="button" className="border rounded px-2 py-1 text-rose-700" onClick={()=>{if(window.confirm('Excluir a conta '+b+'? Contas vinculadas não serão removidas.'))handleDeleteBank(b);}}>Excluir</button>
+                                </div>
+                              </div>;
+                            })}
+                            {!banks.some(b=>b.toLowerCase().includes(bankConfigSearch182.toLowerCase().trim()))&&<p className="text-xs text-slate-500">Nenhuma conta encontrada.</p>}
+                          </div>
+                        </div>
                       </section>
                     </div>
 
@@ -27682,6 +27620,12 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const bills=transactions.filter(t=>['expense','refinanced'].includes(t.type) && (!debtIsInvoice(t)||t.refinancedInvoice) && !isCofrinhoRecord(t) && String(t.dueDate||'').slice(0,7)===debtMonth);
                 const pending=bills.filter(t=>t.type==='expense'&&!isPaidTransaction(t));
                 const refinanced=bills.filter(t=>t.type==='refinanced');
+                // V174: month of actual settlement, with disjoint payment methods.
+                const refinancedMethod174=t=>t.refinancedPaymentMethod==='bankcredit'?'bank':t.refinancedPaymentMethod==='pix_credito'?'pix':t.refinancedBankTxId&&!t.refinancedPmId?'bank':t.refinancedPmId&&!t.refinancedBankTxId?'pix':'unknown';
+                const refinancedMonth174=transactions.filter(t=>t.type==='refinanced'&&isPaidTransaction(t)&&!isCofrinhoRecord(t)&&String(t.paymentDate||'').slice(0,7)===debtMonth);
+                const refinancedPix174=refinancedMonth174.filter(t=>refinancedMethod174(t)==='pix');
+                const refinancedBank174=refinancedMonth174.filter(t=>refinancedMethod174(t)==='bank');
+                const refinancedUnknown174=refinancedMonth174.filter(t=>refinancedMethod174(t)==='unknown');
                 const late=bills.filter(t=>t.type==='expense'&&isPaidTransaction(t)&&String(t.paymentDate||'').slice(0,7)>debtMonth);
                 const invoices=cardAnalysisData.filter(r=>r.monthKey===debtMonth && Number(r.paymentRemaining)>0.009 && !r.isPaid);
                 const older=transactions.filter(t=>debtEligible(t)&&String(t.dueDate||'').slice(0,7)<debtMonth);
@@ -27750,7 +27694,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   if(key==='unassigned')return method!=='cash'&&!planIsCredit(method);
                   return method===key;
                 };
-                const planModeMatches170=item=>debtMode==='pending'?item.kind==='conta'&&String(item.due).slice(0,7)===debtMonth:debtMode==='invoices'?item.kind==='fatura':debtMode==='previous'?item.kind==='conta'&&String(item.due).slice(0,7)===previousDebtMonth:debtMode==='earlier'?item.kind==='conta'&&String(item.due).slice(0,7)<previousDebtMonth:debtMode==='older'?item.kind==='conta'&&String(item.due).slice(0,7)<debtMonth:true;
+                const planModeMatches170=item=>['refinancedPix','refinancedBank','refinancedUnknown'].includes(debtMode)?false:debtMode==='pending'?item.kind==='conta'&&String(item.due).slice(0,7)===debtMonth:debtMode==='invoices'?item.kind==='fatura':debtMode==='previous'?item.kind==='conta'&&String(item.due).slice(0,7)===previousDebtMonth:debtMode==='earlier'?item.kind==='conta'&&String(item.due).slice(0,7)<previousDebtMonth:debtMode==='older'?item.kind==='conta'&&String(item.due).slice(0,7)<debtMonth:true;
                 const planVisibleItems=planItems.filter(item=>planModeMatches170(item)&&planMatchesView(item,planViewKey)&&(!bankFilter170||item.account===bankFilter170)&& (statusFilter170==='all'||(statusFilter170==='overdue'?item.due<today:statusFilter170==='today'?item.due===today:item.due>today))).sort((a,b)=>sortDebt170==='value'?b.cents-a.cents:sortDebt170==='desc'?String(b.due).localeCompare(String(a.due)):String(a.due).localeCompare(String(b.due)));
                 const planViewCards=[
                   {key:'all',label:'Total a organizar',total:planTotals.total,detail:`${planItems.length} conta(s) e fatura(s)`},
@@ -27774,12 +27718,16 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const overdue=pending.filter(t=>cutoff&&t.dueDate<=cutoff);
                 const financedLater=refinanced.filter(t=>cutoff&&String(t.paymentDate||'')>cutoff);
                 const missedTotal=sum(overdue)+sum(late)+sum(financedLater);
-                const rows=debtMode==='pending'?pending:debtMode==='refinanced'?refinanced:debtMode==='previousRefinanced'?previousRefinancedRows:debtMode==='late'?late:debtMode==='previous'?previousDebtRows:debtMode==='earlier'?earlierDebtRows:debtMode==='older'?older:debtMode==='invoices'?[]:[...pending,...refinanced,...late];
+                const rows=debtMode==='pending'?pending:debtMode==='refinancedPix'?refinancedPix174:debtMode==='refinancedBank'?refinancedBank174:debtMode==='refinancedUnknown'?refinancedUnknown174:debtMode==='refinanced'?refinancedMonth174:debtMode==='previousRefinanced'?previousRefinancedRows:debtMode==='late'?late:debtMode==='previous'?previousDebtRows:debtMode==='earlier'?earlierDebtRows:debtMode==='older'?older:debtMode==='invoices'?[]:[...pending,...refinanced,...late];
                 const invoiceRemainingTotal = invoices.reduce((a,r)=>a+Number(r.paymentRemaining||0),0);
                 const debtCards = [
                   {key:'pending', title:'Contas pendentes do mês selecionado', total:sum(pending), count:pending.length, detail:`${pending.length} conta(s) • ${debtMoney(sum(overdue))} já vencidas/até hoje`, red:true},
                   {key:'invoices', title:'Faturas pendentes do mês selecionado', total:invoiceRemainingTotal, count:invoices.length, detail:`${invoices.length} fatura(s) • valores da conferência`, red:true},
-                  {key:'refinanced', title:'Transferido ao crédito', total:sum(refinanced), count:refinanced.length, detail:`Taxas: ${debtMoney(refinanced.reduce((a,t)=>a+Number(t.refinancedFee||0),0))}`},
+                  ...[
+                    {key:'refinancedPix',title:'Refinanciamento no mês — Pix no Crédito',list:refinancedPix174},
+                    {key:'refinancedBank',title:'Refinanciamento no mês — Crédito em conta corrente',list:refinancedBank174},
+                    ...(refinancedUnknown174.length?[{key:'refinancedUnknown',title:'Refinanciamento — modalidade a conferir',list:refinancedUnknown174}]:[])
+                  ].map(({key,title,list})=>({key,title,total:sum(list),count:list.length,detail:`${list.length} conta(s) • Taxas: ${debtMoney(list.reduce((a,t)=>a+Number(t.refinancedFee||0),0))} • Total com taxas: ${debtMoney(sum(list)+list.reduce((a,t)=>a+Number(t.refinancedFee||0),0))}`})),
                   {key:'late', title:'Pagas em mês posterior', total:sum(late), count:late.length, detail:`${late.length} registro(s) pagos depois`},
                   {key:'previous', title:'Pendências do mês anterior', total:sum(previousDebtRows), count:previousDebtRows.length, detail:`${previousDebtRows.length} conta(s) • ${previousDebtLabel}`, red:true},
                   {key:'earlier', title:'Pendências dos meses mais antigos', total:sum(earlierDebtRows), count:earlierDebtRows.length, detail:`${earlierDebtRows.length} conta(s) • antes de ${previousDebtLabel}`, red:true},
@@ -27788,13 +27736,13 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const selectedDebtCard = debtCards.find(c=>c.key===debtMode) || (debtMode==='older'?{title:'Todas as pendências anteriores',count:older.length,total:sum(older)}:null);
                 const openDebtDetails = key => {
                   setDebtMode(key); setPayPlanExpanded(true); setPayPlanView({scope:planScopeKey,key:'all'}); setBankFilter170(''); setStatusFilter170('all');
-                  requestAnimationFrame(()=>document.getElementById(['refinanced','previousRefinanced','late'].includes(key)?'debt-details-v119':'pay-plan-details-v121')?.scrollIntoView({behavior:'smooth',block:'start'}));
+                  requestAnimationFrame(()=>document.getElementById(['refinanced','refinancedPix','refinancedBank','refinancedUnknown','previousRefinanced','late'].includes(key)?'debt-details-v119':'pay-plan-details-v121')?.scrollIntoView({behavior:'smooth',block:'start'}));
                 };
                 const formTx=debtForm?(transactions.find(t=>t.id===debtForm.id)||debtForm.invoiceSource):null;
                 const totalCents=debtCents(formTx?.amount||0)+debtCents(debtForm?.fee||0);
                 const n=Math.max(1,Number(debtForm?.parts)||1), base=Math.floor(totalCents/n), last=totalCents-base*(n-1);
                 return <div className="debt-page-v117">
-                  <section className="debt-hero-v117"><div><span>CONTROLE MENSAL</span><h2>Contas não pagas e refinanciadas</h2><p>Confira o que ficou pendente, o que foi pago depois do mês e o que passou para o cartão.</p></div><label> Mês de vencimento <input type="month" disabled={debtBusy} value={debtMonth} onChange={e=>{if(e.target.value){setDebtMonth(e.target.value);setDebtForm(null);}}}/></label></section>
+                  <section className="debt-hero-v117"><div><span>CONTROLE MENSAL</span><h2>Contas não pagas e refinanciadas</h2><p>Confira pendências, pagamentos posteriores e refinanciamentos por modalidade. Os quadros de refinanciamento no mês usam a data efetiva do pagamento.</p></div><label> Mês de vencimento <input type="month" disabled={debtBusy} value={debtMonth} onChange={e=>{if(e.target.value){setDebtMonth(e.target.value);setDebtForm(null);}}}/></label></section>
                   <div className="debt-stats-v117 debt-stats-v119 debt-stats-v127">
                     {debtCards.map(c=>{return <div key={c.key} className={`debt-stat-v119 debt-group-v132 ${debtMode===c.key?'selected':''}`}>
                       <div className="debt-group-head-v132"><small>{c.title}</small></div>
@@ -27885,13 +27833,24 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       {!debtCloudReady()&&<p className="debt-warning-v117">É necessário estar sincronizado para salvar esta operação.</p>}
                     </form></section></div>}
                   <section className="debt-section-v117 debt-details-v119" id="debt-details-v119">
-                    <div className="debt-heading-v117"><div><h3>{selectedDebtCard?.title || 'Todas as contas e faturas do período'}</h3><p>{debtMonth.slice(5,7)}/{debtMonth.slice(0,4)} • {selectedDebtCard ? `${selectedDebtCard.count} registro(s) • Total: ${debtMoney(selectedDebtCard.total)}` : 'Selecione um quadro ou um filtro para conferir os valores.'}</p></div><div className="debt-tabs-v117">{[['all','Todas'],['pending','Pendentes'],['invoices','Faturas'],['refinanced','Refinanciadas'],['previousRefinanced','Refinanciadas do mês anterior'],['late','Pagas depois'],['previous','Mês anterior'],['earlier','Meses mais antigos'],['older','Todos os anteriores']].map(([key,label])=><button type="button" key={key} className={debtMode===key?'selected':''} aria-pressed={debtMode===key} onClick={()=>openDebtDetails(key)}>{label}</button>)}</div></div>
+                    <div className="debt-heading-v117"><div><h3>{selectedDebtCard?.title || 'Todas as contas e faturas do período'}</h3><p>{debtMonth.slice(5,7)}/{debtMonth.slice(0,4)} • {selectedDebtCard ? `${selectedDebtCard.count} registro(s) • Total: ${debtMoney(selectedDebtCard.total)}` : 'Selecione um quadro ou um filtro para conferir os valores.'}</p></div><div className="debt-tabs-v117">{[['all','Todas'],['pending','Pendentes'],['invoices','Faturas'],['refinancedPix','Pix no Crédito'],['refinancedBank','Crédito em conta corrente'],...(refinancedUnknown174.length?[['refinancedUnknown','Modalidade a conferir']]:[]),['previousRefinanced','Refinanciadas do mês anterior'],['late','Pagas depois'],['previous','Mês anterior'],['earlier','Meses mais antigos'],['older','Todos os anteriores']].map(([key,label])=><button type="button" key={key} className={debtMode===key?'selected':''} aria-pressed={debtMode===key} onClick={()=>openDebtDetails(key)}>{label}</button>)}</div></div>
                   </section>
-                  {(debtMode==='previousRefinanced'||rows.some(t=>isPaidTransaction(t)||!debtEligible(t))) && <section className="debt-section-v117"><div className="debt-heading-v117"><div><h3>{selectedDebtCard?.title || 'Contas do período'}</h3><p>{debtMode==='previousRefinanced'?'Previsões de refinanciamento vindas do mês anterior e operações já realizadas. As previsões não quitam a conta; os Pix realizados já estão vinculados às faturas e não são somados novamente na calculadora.':'Escolha a forma de resolver cada pendência.'}</p></div></div>
+                  {(debtMode==='previousRefinanced'||['refinancedPix','refinancedBank','refinancedUnknown'].includes(debtMode)||rows.some(t=>isPaidTransaction(t)||!debtEligible(t))) && <section className="debt-section-v117"><div className="debt-heading-v117"><div><h3>{selectedDebtCard?.title || 'Contas do período'}</h3><p>{debtMode==='previousRefinanced'?'Previsões de refinanciamento vindas do mês anterior e operações já realizadas. As previsões não quitam a conta; os Pix realizados já estão vinculados às faturas e não são somados novamente na calculadora.':'Escolha a forma de resolver cada pendência.'}</p></div></div>
                     {debtMode==='earlier' && earlierDebtRows.length>0 && <div className="debt-stats-v117 debt-stats-v119 debt-stats-v127" style={{marginBottom:12}}>{Array.from(new Set(earlierDebtRows.map(t=>String(t.dueDate||'').slice(0,7)))).sort().reverse().map(month=>{const group=earlierDebtRows.filter(t=>String(t.dueDate||'').slice(0,7)===month);return <div key={month} className="debt-stat-v119"><small>{month.slice(5,7)}/{month.slice(0,4)}</small><strong className="debt-red">{debtMoney(sum(group))}</strong><p>{group.length} conta(s)</p></div>})}</div>}
                     {debtMode==='previousRefinanced' && previousPlannedRows.length>0 && <div className="space-y-2"><h4 className="font-bold text-blue-900">Refinanciamentos previstos para este mês</h4>{previousPlannedRows.map(x=><div className="debt-row-v117" key={x.key}><div><b>{x.title}</b><small>Origem: {formatToDDMMAAAA(x.due)} • {planLabel(x.plan.method)}</small><small>Quitação prevista: {formatToDDMMAAAA(x.plan.due)} • Taxas: {planFmt(x.feeCents)}</small></div><div><span className="debt-status-v117">Previsto</span><strong>{planFmt(x.cents+x.feeCents)}</strong></div><div className="debt-actions-v117">{x.tx?<button onClick={()=>handleEditClick(x.tx)}>Ver conta</button>:<button onClick={()=>openInvoiceBreakdown(x.invoice.cardName,x.invoice.monthKey)}>Ver fatura original</button>}</div></div>)}</div>}
-                    {debtMode==='previousRefinanced'&&rows.length>0&&<h4 className="font-bold text-blue-900">Refinanciamentos realizados (já vinculados às faturas)</h4>}
-                    {rows.filter(t=>isPaidTransaction(t)||!debtEligible(t)).length===0?<p className="debt-empty-v117">{debtMode==='previousRefinanced'&&previousPlannedRows.length?'Nenhum refinanciamento realizado neste grupo.':'Nenhuma conta nesta seleção.'}</p>:rows.filter(t=>isPaidTransaction(t)||!debtEligible(t)).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate))).map(t=>{const p=pmExpenses.find(x=>x.id===t.refinancedPmId); const financed=t.type==='refinanced'; const bankCredit=financed&&t.refinancedPaymentMethod==='bankcredit'; const bankDebt=bankCredit?transactions.find(x=>x.id===t.refinancedBankTxId):null; return <div className="debt-row-v117" key={t.id}><div><b>{t.description}</b><small>Vencimento original: {formatToDDMMAAAA(t.dueDate)} • {categories.find(c=>c.id===t.category)?.name||'Sem categoria'}</small><small>{financed?'Conta original':'Banco / pagador'}: {t.payerBank||t.bank||'Não informado'}</small>{t.debtPlannedDate&&<small>Previsão: {formatToDDMMAAAA(t.debtPlannedDate)}</small>}{financed&&<small>{bankCredit?'Crédito em conta corrente':'Pix no Crédito'} em {formatToDDMMAAAA(t.paymentDate)} • {bankCredit?t.refinancedBank:(p?.pagamento||t.refinancedCard)} • {p?.parcelas||t.refinancedParts}x • Taxas: {debtMoney(t.refinancedFee)} • {bankCredit?'Vencimento do débito':'Primeira fatura'}: {formatToDDMMAAAA(p?.vencimento||t.refinancedFirstDue)}</small>}{!financed&&isPaidTransaction(t)&&<small>Pago em {formatToDDMMAAAA(t.paymentDate)}</small>}</div><div><span className={financed||isPaidTransaction(t)?'debt-status-v117 settled':'debt-status-v117'}>{financed?'Paga • Refinanciada':isPaidTransaction(t)?'Paga depois':t.dueDate<today?'Vencida':'Pendente'}</span><strong>{debtMoney(t.amount)}</strong>{financed&&<small>{bankCredit?'Débito bancário':'No cartão'}: {debtMoney(bankCredit?(bankDebt?.amount??(Number(t.amount)+Number(t.refinancedFee||0))):(p?.valorTotal??(Number(t.amount)+Number(t.refinancedFee||0))))}{bankCredit&&bankDebt?` • ${isPaidTransaction(bankDebt)?'Confirmado':'Pendente'}`:''}</small>}{debtMode==='previousRefinanced'&&financed&&<small>Parcela neste mês: {debtMoney(prevRealInfo(t)?.value||0)}</small>}</div><div className="debt-actions-v117">{financed?<><button onClick={()=>{if(bankCredit){if(!bankDebt){showToast('Débito bancário vinculado não localizado. Confira a sincronização.','error');return;}setFilterMonth(String(bankDebt.dueDate).slice(0,7));setFilterType('all');setFilterBank('all');setFilterCategory('all');setFilterPaymentMethod('all');setSearchTerm(bankDebt.description);setActiveTab('transactions');}else if(p)openInvoiceBreakdown(p.pagamento,String(p.vencimento).slice(0,7));else showToast('Compra vinculada não localizada.','error');}}>{bankCredit?'Ver débito bancário':'Ver fatura'}</button>{!bankCredit&&<button disabled={debtBusy} onClick={()=>debtUndo(t)}>Desfazer registro</button>}</>:!isPaidTransaction(t)?<><button onClick={()=>debtOpenForm(t,'pix')}>Confirmar pagamento refinanciado</button><button onClick={()=>debtOpenForm(t,'partial')}>Parcial</button><button onClick={()=>debtOpenForm(t,'plan')}>Prever pagamento</button><button onClick={()=>handleTogglePaid(t)}>Pagar no banco</button><button onClick={()=>handleEditClick(t)}>Editar</button></>:null}</div></div>})}
+                    {debtMode==='previousRefinanced'&&rows.length>0&&<h4 className="font-bold text-blue-900">Refinanciamentos realizados (cartões e bancos)</h4>}
+                    {(() => {
+                      const visible=rows.filter(t=>isPaidTransaction(t)||!debtEligible(t)).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
+                      if(!visible.length)return <p className="debt-empty-v117">Nenhuma conta nesta seleção.</p>;
+                      const renderRow=t=>{const p=pmExpenses.find(x=>x.id===t.refinancedPmId); const financed=t.type==='refinanced'; const bankCredit=financed&&refinancedMethod174(t)==='bank'; const bankDebt=bankCredit?transactions.find(x=>x.id===t.refinancedBankTxId):null; return <div className="debt-row-v117" key={t.id}><div><b>{t.description}</b><small>Vencimento original: {formatToDDMMAAAA(t.dueDate)} • {categories.find(c=>c.id===t.category)?.name||'Sem categoria'}</small><small>{financed?'Conta original':'Banco / pagador'}: {t.payerBank||t.bank||'Não informado'}</small>{t.debtPlannedDate&&<small>Previsão: {formatToDDMMAAAA(t.debtPlannedDate)}</small>}{financed&&<small>{bankCredit?'Crédito em conta corrente':refinancedMethod174(t)==='pix'?'Pix no Crédito':'Modalidade a conferir'} em {formatToDDMMAAAA(t.paymentDate)} • {bankCredit?t.refinancedBank:(p?.pagamento||t.refinancedCard)} • {p?.parcelas||t.refinancedParts}x • Taxas: {debtMoney(t.refinancedFee)} • {bankCredit?'Vencimento do débito':'Primeira fatura'}: {formatToDDMMAAAA(p?.vencimento||t.refinancedFirstDue)}</small>}{!financed&&isPaidTransaction(t)&&<small>Pago em {formatToDDMMAAAA(t.paymentDate)}</small>}</div><div><span className={financed||isPaidTransaction(t)?'debt-status-v117 settled':'debt-status-v117'}>{financed?'Paga • Refinanciada':isPaidTransaction(t)?'Paga depois':t.dueDate<today?'Vencida':'Pendente'}</span><strong>{debtMoney(t.amount)}</strong>{financed&&<small>{bankCredit?'Débito bancário':'No cartão'}: {debtMoney(bankCredit?(bankDebt?.amount??(Number(t.amount)+Number(t.refinancedFee||0))):(p?.valorTotal??(Number(t.amount)+Number(t.refinancedFee||0))))}{bankCredit&&bankDebt?` • ${isPaidTransaction(bankDebt)?'Confirmado':'Pendente'}`:''}</small>}{debtMode==='previousRefinanced'&&financed&&<small>Parcela neste mês: {debtMoney(prevRealInfo(t)?.value||0)}</small>}</div><div className="debt-actions-v117">{financed?<><button onClick={()=>{if(bankCredit){if(!bankDebt){showToast('Débito bancário vinculado não localizado. Confira a sincronização.','error');return;}setFilterMonth(String(bankDebt.dueDate).slice(0,7));setFilterType('all');setFilterBank('all');setFilterCategory('all');setFilterPaymentMethod('all');setSearchTerm(bankDebt.description);setActiveTab('transactions');}else if(p)openInvoiceBreakdown(p.pagamento,String(p.vencimento).slice(0,7));else showToast('Compra vinculada não localizada.','error');}}>{bankCredit?'Ver débito bancário':'Ver fatura'}</button>{!bankCredit&&<button disabled={debtBusy} onClick={()=>debtUndo(t)}>Desfazer registro</button>}</>:!isPaidTransaction(t)?<><button onClick={()=>debtOpenForm(t,'pix')}>Confirmar pagamento refinanciado</button><button onClick={()=>debtOpenForm(t,'partial')}>Parcial</button><button onClick={()=>debtOpenForm(t,'plan')}>Prever pagamento</button><button onClick={()=>handleTogglePaid(t)}>Pagar no banco</button><button onClick={()=>handleEditClick(t)}>Editar</button></>:null}</div></div>};
+                      const groups=[['pix','Pix no Crédito — realizado'],['bank','Crédito em conta corrente — realizado'],['unknown','Modalidade a conferir'],['other','Demais contas do período']];
+                      return groups.map(([key,label])=>{
+                        const list=visible.filter(t=>(t.type==='refinanced'?refinancedMethod174(t):'other')===key);
+                        if(!list.length)return null;
+                        const fees=list.reduce((a,t)=>a+Number(t.refinancedFee||0),0);
+                        return <div key={key} className="mb-4 border border-slate-200 rounded-xl overflow-hidden"><div className="bg-blue-50 px-4 py-3 flex flex-wrap justify-between gap-2"><div><h4 className="font-black text-blue-900">{label}</h4><small>{list.length} conta(s)</small></div><div className="text-right"><b>{debtMoney(sum(list))}</b>{key!=='other'&&<small className="block">Taxas: {debtMoney(fees)} • Total com taxas: {debtMoney(sum(list)+fees)}</small>}</div></div>{list.map(renderRow)}</div>;
+                      });
+                    })()}
                   </section>}
 
                 </div>;
@@ -28129,7 +28088,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   <h3 className="font-extrabold text-slate-900 text-lg">{editingTransaction ? 'Editar Conta' : formData.duplicateMode ? 'Duplicar conta / lançamento' : 'Nova Conta / Lançamento'}</h3>
                   <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-800 bg-white border border-slate-200 p-1.5 rounded-lg shadow-sm"><X className="h-5 w-5" /></button>
                 </div>
-                <form onSubmit={handleSaveTransaction} className="p-6 overflow-y-auto space-y-5 text-sm">
+                <form onSubmit={handleSaveTransaction} onInvalid={e=>setAccountSaveError176("Confira os campos obrigatórios: "+(e.target.closest("div")?.querySelector("label")?.textContent||e.target.validationMessage))} className="p-6 overflow-y-auto space-y-5 text-sm">
                   
                   {formData.duplicateMode && <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4 space-y-3">
                     <b className="text-indigo-900">Configurar duplicação mensal</b>
@@ -28222,7 +28181,16 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       {formData.type === 'expense' && (() => {
                         const selectedCategory = categories.find(c => c.id === formData.category);
                         const normalizeCategory = (v) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-                        const isCardCategory = normalizeCategory(selectedCategory?.name || formData.category).includes('cartao de credito');
+                        const categoryKey = normalizeCardName(selectedCategory?.name || formData.category);
+                        const isCardCategory = categoryKey.includes('cartao') && categoryKey.includes('credito');
+                        const previewCard = myCards.find(c=>normalizeCardName(c.name)===normalizeCardName(formData.associatedCard));
+                        const previewAmount = Math.round(Number(formData.amount)*100)/100;
+                        const previewParts = Number(editingTransaction?1:formData.installments||1);
+                        const previewPurchase = {data:formData.dueDate,pagamento:previewCard?.name,valorTotal:previewAmount,parcelas:String(previewParts),tipoLancamento:'cartao'};
+                        const previewDue = !isCardCategory && previewCard ? calculateFirstPaymentDate(previewPurchase,myCards) : '';
+                        const previewMonth = previewDue.slice(0,7);
+                        const previewInstallment = previewDue && previewAmount>0 && Number.isInteger(previewParts) && previewParts>0 ? getInstallmentInfo(previewPurchase,previewMonth,myCards) : null;
+                        const previewInvoice = previewDue ? cardAnalysisData.find(r=>r.monthKey===previewMonth&&normalizeCardName(r.cardName)===normalizeCardName(previewCard.name)) : null;
                         if (!isCardCategory && formData.paymentMethod !== 'credito') return null;
                         return (
                           <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
@@ -28237,6 +28205,17 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                               {myCards.map(card => <option key={card.name} value={card.name}>{card.name}</option>)}
                             </select>
                             <p className="text-[11px] text-indigo-600 mt-1.5">{isCardCategory ? 'Cartão da fatura a pagar.' : 'A compra será registrada em Compras e cobrada na fatura do cartão, conforme fechamento e vencimento.'}</p>
+                            {!isCardCategory && previewDue && (
+                              <div className="mt-3 bg-white border border-indigo-200 rounded-xl p-3 text-xs text-slate-700 space-y-2" aria-live="polite">
+                                <div className="flex items-center gap-2 font-black text-indigo-800"><Calendar className="w-4 h-4"/> Previsão de cobrança</div>
+                                <div className="flex justify-between gap-2"><span>Cartão</span><b>{previewCard.name}</b></div>
+                                <div className="flex justify-between gap-2"><span>Mês da primeira fatura</span><b>{new Date(previewDue+'T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b></div>
+                                <div className="flex justify-between gap-2"><span>Vencimento</span><b>{previewDue.split('-').reverse().join('/')}</b></div>
+                                <div className="flex justify-between gap-2"><span>Fechamento cadastrado</span><b>Dia {previewCard.fechamento || 1}</b></div>
+                                {previewInstallment && <div className="flex justify-between gap-2 border-t border-indigo-100 pt-2"><span>Primeira parcela (1/{previewParts})</span><b className="text-indigo-700">{debtMoney(previewInstallment.value)}</b></div>}
+                                {previewInvoice?.isPaid || previewCard.faturasPagas?.[previewMonth] ? <p className="text-red-700 font-bold">Esta fatura já está quitada. Confira a data da compra.</p> : <p className="text-slate-500">Sem saída bancária imediata. A cobrança será feita na fatura. {previewParts>1?'As demais parcelas serão distribuídas nos meses seguintes.':''}</p>}
+                              </div>
+                            )}
                           </div>
                         );
                       })()}
@@ -28293,10 +28272,11 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     </div>
                   )}
 
+                  {accountSaveError176 && <div role="alert" className="bg-rose-50 text-rose-800 border border-rose-200 rounded-xl p-3 font-bold text-xs">{accountSaveError176}</div>}
                   <div className="flex gap-3 pt-6 border-t border-slate-200 mt-2">
                     <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 py-3 rounded-xl font-bold transition">Cancelar</button>
-                    <button type="submit" className={`flex-1 ${formData.type === 'future' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-500 hover:bg-emerald-600'} text-white font-bold py-3 rounded-xl shadow-md transition`}>
-                      {formData.duplicateMode ? 'Criar novas contas' : formData.type === 'future' ? 'Salvar como Gasto Futuro' : 'Confirmar Dados'}
+                    <button type="submit" disabled={accountSaveBusy176} className={`flex-1 disabled:opacity-50 ${formData.type === 'future' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-emerald-500 hover:bg-emerald-600'} text-white font-bold py-3 rounded-xl shadow-md transition`}>
+                      {accountSaveBusy176 ? 'Salvando…' : formData.duplicateMode ? 'Criar novas contas' : formData.type === 'future' ? 'Salvar como Gasto Futuro' : 'Confirmar Dados'}
                     </button>
                   </div>
 
