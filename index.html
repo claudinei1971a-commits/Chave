@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Finanças Pro — Versão 203</title>
+  <title>Finanças Pro — Versão 212</title>
   <meta name="description" content="Aplicativo de controle financeiro pessoal com funcionamento offline e sincronização opcional pelo Firebase.">
   <meta name="theme-color" content="#0f172a">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13612,6 +13612,28 @@
 <style id="financas-pro-v122-data-credito">
 .pay-plan-table-v120 .plan-auto-date-v122{color:#047857;font-weight:800}.pay-plan-table-v120 input[type="date"]:disabled{opacity:1;color:#24496a;background:#f0f6ff}
 </style>
+<style id="financas-pro-v206-total-embaixo">
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head{
+    align-items:stretch!important;
+  }
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head > div:first-child{
+    width:100%!important;
+  }
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head-actions{
+    width:100%!important;
+    flex-direction:column-reverse!important;
+    align-items:stretch!important;
+    gap:8px!important;
+  }
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-total{
+    width:100%!important;
+    min-width:0!important;
+    text-align:left!important;
+  }
+  .monthgoals-v28 .monthgoals-bottom-grid-v28 .monthgoals-list-head button{
+    width:100%!important;
+  }
+</style>
 
 <style id="financas-pro-acesso-qr-v123">
   .sync-access-grid-v123 > div{min-width:0}
@@ -13651,6 +13673,46 @@
 <style id="ref-v186">.monthgoals-v28 .ref-grid-v186{grid-template-columns:repeat(2,minmax(0,1fr))!important}.monthgoals-v28 .ref-grid-v186 .monthgoals-card-list-v115{grid-column:auto!important}.ref-panel-v186 .monthgoals-list-body{max-height:420px;overflow:auto}@media(max-width:800px){.monthgoals-v28 .ref-grid-v186{grid-template-columns:1fr!important}}</style>
 <style id="compact-goals-v187">
 .compact-goals-v187 [hidden]{display:none!important}.compact-goals-v187{gap:10px!important}.compact-goals-v187 .monthgoals-header h2{color:#fff!important;font-size:22px!important}.compact-goals-v187 .monthgoals-header p{color:#e0ecff!important}.compact-filter-v187,.compact-tabs-v187,.compact-goal-action-v187{background:#fff;border:1px solid #dbe6f2;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#153558;font-size:12px}.compact-filter-v187 label{display:flex;align-items:center;gap:8px;font-weight:700}.compact-filter-v187 select{border:1px solid #ccd9e8;border-radius:7px;padding:6px;max-width:100%}.compact-months-v187{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;width:100%}.compact-months-v187 button,.compact-tabs-v187 button,.compact-goal-action-v187 button{padding:8px 10px;border-radius:7px;background:#edf3fa;color:#174577;font-weight:700;font-size:12px}.compact-months-v187 button[aria-pressed=true],.compact-tabs-v187 button[aria-pressed=true]{background:#1754b5;color:#fff}.compact-tabs-v187 button{flex:1}.compact-goals-v187 .monthgoals-summary{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}.compact-goals-v187 .monthgoals-summary-card{min-height:0!important;padding:10px!important}.compact-goals-v187 .monthgoals-summary-card strong{font-size:17px!important}.compact-goals-v187 .monthgoals-list-card{min-height:0!important;height:auto!important;align-self:start!important}.compact-goals-v187 .monthgoals-list-body{min-height:0!important;max-height:360px;overflow:auto}.compact-detail-v187{background:#fff;border:1px solid #d9e4ef;border-radius:9px;color:#173c6d}.compact-detail-v187 summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:12px}.compact-goals-v187 .monthgoals-chart-wrap{height:260px!important;min-height:0!important}.compact-goals-v187 .monthgoals-category-card{min-height:0!important;padding:10px!important}.compact-goals-v187 .monthgoals-category-grid{gap:8px!important}.compact-goals-v187 .monthgoals-section-card{padding:12px!important}.compact-goals-v187 .monthgoals-category-card .monthgoals-card-click-hint{margin-top:4px!important}.compact-goals-v187 .monthgoals-bottom-grid{align-items:start!important}@media(max-width:1050px){.compact-goals-v187 .monthgoals-summary{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:600px){.compact-months-v187{grid-template-columns:repeat(6,minmax(0,1fr))}.compact-goals-v187 .monthgoals-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}.compact-tabs-v187{gap:4px;padding:5px}.compact-tabs-v187 button{padding:8px 4px;font-size:11px}}@media print{.compact-tabs-v187,.compact-filter-v187{display:none!important}.compact-goals-v187 [hidden]{display:none!important}.compact-goals-v187 .monthgoals-header h2,.compact-goals-v187 .monthgoals-header p{color:#111!important}}
+</style>
+
+<style id="compact-movement-v205">
+@media screen {
+.monthgoals-page .ref-grid-v186 {grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;}
+.monthgoals-page .ref-grid-v186 > .monthgoals-list-card {min-width:0!important;min-height:0!important;padding:0!important;border-radius:10px!important;grid-column:auto!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:9px!important;min-height:0!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head h3 {font-size:13px!important;line-height:1.25!important;margin:0!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head p {font-size:10px!important;line-height:1.3!important;margin:3px 0 0!important;min-height:26px;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head-actions {display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;gap:5px!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-total {width:100%!important;min-width:0!important;max-width:none!important;padding:5px 8px!important;text-align:left!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-total span {font-size:9px!important;line-height:1.15!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-total strong {font-size:16px!important;line-height:1.2!important;margin:2px 0!important;white-space:normal!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-total small {display:block;font-size:10px!important;line-height:1.2!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head button {width:100%!important;padding:5px 7px!important;font-size:10px!important;min-height:0!important;white-space:normal!important;}
+.monthgoals-page .ref-grid-v186 > .monthgoals-list-card > details > summary {padding:7px 9px!important;font-size:11px!important;}
+.monthgoals-page .ref-grid-v186 > .monthgoals-list-card:has(> details[open]) {grid-column:1/-1!important;order:-1!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-body {max-height:380px!important;min-height:0!important;}
+@media(max-width:1199px){.monthgoals-page .ref-grid-v186 {grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+@media(max-width:800px){.monthgoals-page .ref-grid-v186 {grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:440px){.monthgoals-page .ref-grid-v186 {grid-template-columns:1fr!important;}}
+}
+</style>
+<style id="movement-alignment-v207">
+@media screen {
+.monthgoals-page.compact-goals-v187 .ref-grid-v186 {align-items:stretch!important;}
+.monthgoals-page.compact-goals-v187 .ref-grid-v186 > .monthgoals-list-card {display:flex!important;flex-direction:column;align-self:stretch!important;height:auto!important;}
+.monthgoals-page .ref-grid-v186 > .monthgoals-list-card > .monthgoals-list-head {flex:1;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-head-actions {margin-top:auto;flex-direction:column-reverse!important;}
+.monthgoals-page .ref-grid-v186 .monthgoals-list-total {min-height:64px;display:flex;flex-direction:column;justify-content:center;}
+.monthgoals-page .ref-grid-v186 > .monthgoals-list-card > details {margin-top:auto;}
+.movement-grand-v207 {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;background:#fff;border:1px solid #cbdcf1;border-left:5px solid #dc2626;border-radius:10px;padding:10px 16px;margin-top:10px;color:#123e78;}
+.movement-grand-v207 b {display:block;font-size:14px;}.movement-grand-v207 small {display:block;font-size:11px;color:#64748b;}.movement-grand-v207 strong {font-size:24px;color:#be123c;font-weight:900;}
+}
+</style>
+<style id="spend-cards-v213">
+.spend-section-v213{margin-top:12px}.spend-grid-v213{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}.spend-grid-v213>.spend-card-v213{display:flex;flex-direction:column;min-width:0}.spend-grid-v213>.spend-card-v213:has(>details[open]){grid-column:1/-1;order:-1}.spend-card-v213>.monthgoals-list-head{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:9px!important;flex:1}.spend-title-v213{display:flex;align-items:center;gap:6px;min-width:0}.spend-title-v213 h3{font-size:12px!important;overflow-wrap:anywhere}.spend-icon-v213{display:flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;border-radius:8px;color:white;font-size:11px;font-weight:900}.spend-card-v213 .monthgoals-list-head p{font-size:10px!important;min-height:26px}.spend-card-v213 .monthgoals-list-total{margin-top:auto;width:100%;min-width:0;text-align:left;background:#eef4ff;border-color:#c8d8ff}.spend-card-v213 .monthgoals-list-total strong{color:#174a88!important;font-size:15px!important;white-space:normal}.spend-card-v213 .monthgoals-list-head button{border:1px solid #cbd5e1;border-radius:7px;padding:5px;font-size:10px;font-weight:800}.spend-card-v213>details>summary{padding:7px 9px;font-size:11px}.spend-card-v213 .monthgoals-list-body{max-height:380px;overflow:auto;min-height:0}.spend-section-v213 .movement-grand-v207{margin-top:8px}@media(max-width:1199px){.spend-grid-v213{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.spend-grid-v213{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.spend-grid-v213{grid-template-columns:1fr}}
+</style>
+<style id="financas-pro-v214-evolucao">
+.trend214-controls,.trend214-panel{background:#fff;border:1px solid #dbe5ef;border-radius:12px;padding:10px;margin-bottom:10px;color:#173854}.trend214-tabs{display:flex;gap:6px;flex-wrap:wrap}.trend214-tabs button,.trend214-print,.trend214-detail button{border:1px solid #c8d9eb;background:#f4f8fd;color:#164980;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:800}.trend214-tabs button.active{background:#1654a5;color:white}.trend214-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0}.trend214-kpis>div{border:1px solid #dbe5ef;border-radius:8px;padding:9px;background:#f8fafc}.trend214-kpis small,.trend214-grid small{display:block;font-size:10px;color:#52677b}.trend214-kpis strong,.trend214-grid strong{display:block;font-size:17px;color:#174a88}.trend214-panel h3{font-weight:900;font-size:15px}.trend214-panel p{font-size:11px;margin:4px 0 8px}.trend214-panel input{border:1px solid #cbd5e1;border-radius:6px;padding:6px 10px;margin-bottom:8px}.trend214-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.trend214-grid>button{display:flex;flex-direction:column;justify-content:space-between;text-align:left;gap:5px;min-height:104px;background:#fff;border:1px solid #dbe5ef;border-radius:8px;padding:9px}.trend214-grid b{font-size:12px}.trend214-detail{border:1px solid #cbd5e1;margin-top:10px;padding:10px;border-radius:8px;overflow:auto}.trend214-detail table{width:100%;border-collapse:collapse;font-size:12px}.trend214-detail td,.trend214-detail th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}.trend214-chart .monthgoals-chart-wrap{height:260px!important}.trend214-print{margin:8px}.trend214-chart[hidden]{display:none!important}@media(max-width:900px){.trend214-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trend214-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.trend214-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trend214-kpis strong,.trend214-grid strong{font-size:14px}}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -13774,7 +13836,7 @@
     }
 
     // --- CONSTANTS & INITIAL DATA ---
-    const APP_VERSION = '203';
+    const APP_VERSION = '214';
     const COFRINHO_BANK = '__COFRINHO__';
     const displayFinancialPlace = (value) => value === COFRINHO_BANK ? 'Cofrinho' : (value || '—');
     const DEFAULT_CATEGORIES = [
@@ -14319,6 +14381,7 @@
       const [sortDebt170,setSortDebt170]=useState('asc');
       const [debtForm, setDebtForm] = useState(null);
       const [debtBusy, setDebtBusy] = useState(false);
+      const [editRef211,setEditRef211]=useState(null);
       const [debtSaveError, setDebtSaveError] = useState('');
       useEffect(()=>{setDebtSaveError('');},[debtForm?.id]);
       const debtLock = useRef(false);
@@ -14378,6 +14441,9 @@
       const [advancedViewMonths, setAdvancedViewMonths] = useState(12);
       const [advancedBuyer, setAdvancedBuyer] = useState('Todos');
       const [compactView187,setCompactView187]=useState('summary');
+      const [trendMode214,setTrendMode214]=useState('monthly');
+      const [trendQuery214,setTrendQuery214]=useState('');
+      const [trendOpen214,setTrendOpen214]=useState('');
       const [dueSort185,setDueSort185]=useState('asc');
       const [futureGoalEdit, setFutureGoalEdit] = useState({ categoryId: null, value: '' });
       const [categoryExpenseDetail, setCategoryExpenseDetail] = useState(null);
@@ -20093,6 +20159,31 @@
           const b=auditPart192(o);return a.base===b.base&&a.current===b.current&&a.total===b.total&&debtCents(o.amount)===debtCents(t.amount);
         })||null;
       };
+      // V210: reconcile existing explicit links for display; never write or create debt here.
+      const resolvedRef210 = transactions.flatMap(t=>{
+        if(!isPaidTransaction(t)||isCofrinhoRecord(t))return [];
+        const ps=pmExpenses.filter(p=>p.refinancedSourceId===t.id || (t.refinancedPmId===p.id&&!p.refinancedSourceId));
+        const bs=transactions.filter(b=>b.id!==t.id&&(b.bankCreditSourceId===t.id||(t.refinancedBankTxId===b.id&&!b.bankCreditSourceId)));
+        if(ps.length+bs.length!==1)return [];
+        const p=ps[0],b=bs[0];
+        if(p&&transactions.some(o=>o.id!==t.id&&o.refinancedPmId===p.id))return [];
+        if(b&&transactions.some(o=>o.id!==t.id&&o.refinancedBankTxId===b.id))return [];
+        const date=String(t.paymentDate||p?.data||'');
+        const due=String(b?.dueDate||p?.vencimento||(p?calculateFirstPaymentDate(p,myCards):'')||t.refinancedFirstDue||'');
+        const principal=debtCents(t.amount),total=debtCents(b?.amount??p?.valorTotal);
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^\d{4}-\d{2}-\d{2}$/.test(due)||!Number.isFinite(principal)||!Number.isFinite(total)||principal<=0||total<principal)return [];
+        return [{...t,type:'refinanced',paymentDate:date,refinancedPaymentMethod:p?'pix_credito':'bankcredit',refinancedPmId:p?.id,refinancedBankTxId:b?.id,refinancedCard:p?.pagamento,refinancedBank:b?.bank,refinancedFirstDue:due,refinancedParts:p?.parcelas||1,refinancedFee:(total-principal)/100,linkedPurchase210:p,linkedBank210:b}];
+      });
+      const settledPlanKeys210=new Set(resolvedRef210.map(t=>planTxKey(t)));
+      resolvedRef210.forEach(t=>{
+        if(!debtIsInvoice(t)&&!t.refinancedInvoice)return;
+        const m=String(t.refinancedInvoiceMonth||t.dueDate||'').slice(0,7);
+        for(const c of myCards){if(invoiceSourceMatchesV142(t,c.name,myCards)){
+          const r=cardAnalysisData.find(x=>x.monthKey===m&&normalizeCardName(x.cardName)===normalizeCardName(c.name));
+          // Only suppress a stale plan for a fully covered original invoice.
+          if(r&&debtCents(t.amount)>=debtCents(r.invoiceAmount))settledPlanKeys210.add(planInvoiceKey(r));
+        }}
+      });
       const auditProtected192 = t => !t||isPaidTransaction(t)||t.type!=='expense'||t.refinancedPmId||t.refinancedBankTxId||t.bankCreditSourceId||t.partialSourceId||isCofrinhoRecord(t)||transactions.some(x=>x.id!==t.id&&(x.bankCreditSourceId===t.id||x.partialSourceId===t.id||x.refinancedBankTxId===t.id))||pmExpenses.some(x=>x.refinancedSourceId===t.id);
       const auditDelete192 = async t => {
         if(auditProtected192(t)||debtLock.current){showToast('Registro protegido ou operação em andamento.','error');return;}
@@ -20674,6 +20765,77 @@
         }catch(err){debtRemovedPm.current.delete(purchase.id);showToast(String(err?.message||err),'error');}finally{debtLock.current=false;setDebtBusy(false);}
       };
 
+      // V211: edit the existing explicit link, never create a new payment.
+      const openEditRef211 = id => {
+        const r=resolvedRef210.find(x=>x.id===id);
+        if(!r){showToast('Vínculo não localizado ou ambíguo. Confira a auditoria.','error');return;}
+        setEditRef211({id,principal:String(r.amount),fee:String(r.refinancedFee||0),date:r.paymentDate,due:r.refinancedFirstDue,account:r.refinancedCard||r.refinancedBank,parts:Number(r.refinancedParts)||1,bank:!!r.linkedBank210,error:''});
+      };
+      const saveEditRef211 = async () => {
+        const f=editRef211,r=resolvedRef210.find(x=>x.id===f?.id);
+        const fail=msg=>setEditRef211(v=>v?{...v,error:msg}:v);
+        if(!r||debtLock.current||!debtCloudReady()){fail('Sincronize os dados antes de editar.');return;}
+        const original=transactions.find(x=>x.id===r.id), p=r.linkedPurchase210,b=r.linkedBank210;
+        const principal=debtCents(f.principal),fee=debtCents(f.fee),total=principal+fee;
+        const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+        if(!String(f.principal).trim()||!String(f.fee).trim()||!Number.isSafeInteger(principal)||!Number.isSafeInteger(fee)||principal<=0||fee<0||!validDate(f.date)||!validDate(f.due)||f.date>cofrinhoTodayIso()||f.due<f.date){fail('Confira valores e datas. O pagamento não pode estar no futuro.');return;}
+        if(principal!==debtCents(original.amount)){fail('O principal quitado é protegido. Corrija a origem em uma revisão individual.');return;}
+        if(p&&(f.account!==r.refinancedCard||f.due!==r.refinancedFirstDue||f.parts!==Number(r.refinancedParts))){fail('Para alterar cartão, vencimento ou parcelas de Pix, é necessária conferência das faturas afetadas.');return;}
+        if(b&&(isPaidTransaction(b)||b.bankCreditSourceId!==r.id)){fail('Débito bancário pago ou sem vínculo explícito.');return;}
+        if(p&&(p.refinancedSourceId!==r.id||original.refinancedPmId!==p.id)){fail('O vínculo precisa ser reparado antes da edição.');return;}
+        if(b&&!f.account){fail('Informe o banco.');return;}
+        const oldTotal=debtCents(p?.valorTotal??b?.amount), delta=total-oldTotal;
+        const affected=p?Array.from({length:Number(r.refinancedParts)||1},(_,i)=>addMonthsClampedIso(r.refinancedFirstDue,i).slice(0,7)):[];
+        const invoiceRows=p?cardAnalysisData.filter(x=>normalizeCardName(x.cardName)===normalizeCardName(p.pagamento)&&affected.includes(x.monthKey)):[];
+        if(invoiceRows.some(x=>x.isPaid||Number(x.paidAmount)>0.009)){fail('Uma das faturas vinculadas já possui pagamento. Edição bloqueada.');return;}
+        if(p&&delta&&(p.refinancedExisting||Number(r.refinancedParts)!==1)){fail('Alteração de taxas de compra preexistente ou parcelada exige conferência individual.');return;}
+        if(!window.confirm('Salvar a correção no registro existente? Nenhum novo pagamento será criado.'))return;
+        debtLock.current=true;setDebtBusy(true);fail('');
+        try{
+          const txRef=id=>doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_transactions`,id);
+          const childRef=p?doc(db,'artifacts',appId,'public','data',`pm_${syncKey}_expenses`,p.id):txRef(b.id);
+          const settingsRef=doc(db,'artifacts',appId,'public','data',`wallet_${syncKey}_settings`,'preferences');
+          const clean=x=>JSON.parse(JSON.stringify(x));
+          const out=await runTransaction(db,async tr=>{
+            const a=await tr.get(txRef(r.id)),c=await tr.get(childRef),settings=await tr.get(settingsRef);
+            if(!a.exists()||!c.exists())throw new Error('Registro não localizado na nuvem.');
+            const o=a.data(),child=c.data();
+            if(o.type!=='refinanced'||!isPaidTransaction(o)||debtCents(o.amount)!==principal||o.paymentDate!==original.paymentDate||o.refinancedFee!==original.refinancedFee||o.refinancedPmId!==original.refinancedPmId||o.refinancedBankTxId!==original.refinancedBankTxId)throw new Error('Origem mudou. Reabra o formulário.');
+            let nextChild,updatedCards=null,dest=[];
+            if(p){
+              if(child.refinancedSourceId!==r.id||debtCents(child.valorTotal)!==oldTotal||child.pagamento!==p.pagamento||child.vencimento!==p.vencimento||String(child.parcelas)!==String(p.parcelas))throw new Error('Compra mudou. Reabra o formulário.');
+              const cards=settings.data()?.myCards||[], remote=cards.find(x=>x.name===p.pagamento),local=myCards.find(x=>x.name===p.pagamento);
+              if(!remote||!local)throw new Error('Cartão não localizado.');
+              for(const m of affected){for(const k of ['faturasValoresInformados','faturasPagas','faturasPagasValores','faturasAjustes'])if(JSON.stringify(remote[k]?.[m]??null)!==JSON.stringify(local[k]?.[m]??null))throw new Error('Fatura mudou. Reabra o formulário.');if(remote.faturasPagas?.[m]||Number(remote.faturasPagasValores?.[m]||0)>0)throw new Error('Fatura já paga.');}
+              for(const x of invoiceRows.flatMap(x=>x.registeredRows||[])){const d=await tr.get(txRef(x.id));if(!d.exists()||isPaidTransaction(d.data())||d.data().type!=='expense'||debtCents(d.data().amount)!==debtCents(x.amount))throw new Error('Lançamento da fatura mudou ou foi pago.');}
+              const official=child.refinancedOfficialChanges||[], changes=child.refinancedDestinationChanges||[];
+              if(delta){
+                if(official.length!==1||changes.length!==1)throw new Error('Sem histórico completo do acréscimo à fatura. Confira a fatura manualmente.');
+                const ch=official[0], dc=changes[0], d=await tr.get(txRef(dc.id));
+                if(ch.month!==affected[0]||debtCents(remote.faturasValoresInformados?.[ch.month])!==debtCents(ch.after)||!d.exists()||isPaidTransaction(d.data())||d.data().type!=='expense'||debtCents(d.data().amount)!==debtCents(dc.afterAmount)||d.data().dueDate!==dc.afterDue)throw new Error('A fatura foi alterada após o refinanciamento. Revise antes de corrigir.');
+                const after=(debtCents(ch.after)+delta)/100, amount=(debtCents(dc.afterAmount)+delta)/100;
+                if(after<0||amount<0)throw new Error('Correção resultaria em valor negativo.');
+                updatedCards=cards.map(x=>x.name===remote.name?{...x,faturasValoresInformados:{...x.faturasValoresInformados,[ch.month]:after}}:x);
+                dest=[{...d.data(),id:dc.id,amount}];
+                nextChild={...child,refinancedOfficialChanges:[{...ch,after}],refinancedDestinationChanges:[{...dc,afterAmount:amount}]};
+              }else nextChild={...child};
+              nextChild={...nextChild,id:p.id,data:f.date,valorTotal:total/100,valorParcela:Math.floor(total/f.parts)/100,refinancedFee:fee/100,refinancedPrincipal:principal/100};
+            }else{
+              if(child.bankCreditSourceId!==r.id||isPaidTransaction(child)||child.type!=='expense'||debtCents(child.amount)!==oldTotal||child.bank!==b.bank||child.dueDate!==b.dueDate)throw new Error('Débito bancário mudou ou foi pago.');
+              nextChild={...child,id:b.id,amount:total/100,bank:f.account,payerBank:f.account,dueDate:f.due};
+            }
+            const next={...o,id:r.id,paymentDate:f.date,refinancedFee:fee/100,refinancedFirstDue:f.due,...(b?{refinancedBank:f.account}:{})};
+            tr.set(txRef(r.id),clean(next));tr.set(childRef,clean(nextChild));
+            if(updatedCards)tr.set(settingsRef,{myCards:updatedCards},{merge:true});
+            for(const d of dest)tr.set(txRef(d.id),clean(d));
+            return {next,nextChild,updatedCards,dest};
+          });
+          setTransactions(prev=>{const updates=[out.next,...out.dest,...(b?[out.nextChild]:[])];const rows=prev.map(x=>updates.find(y=>y.id===x.id)||x);try{localStorage.setItem('local_transactions',JSON.stringify(rows));}catch(e){}return rows;});
+          if(p)setPmExpenses(prev=>{const rows=prev.map(x=>x.id===p.id?out.nextChild:x);try{localStorage.setItem('local_pm_expenses',JSON.stringify(rows));}catch(e){}return rows;});
+          if(out.updatedCards){setMyCards(out.updatedCards);try{localStorage.setItem('local_my_cards',JSON.stringify(out.updatedCards));}catch(e){}}
+          setEditRef211(null);showToast('Refinanciamento atualizado, sem novo pagamento.');
+        }catch(e){fail(String(e?.message||e));}finally{debtLock.current=false;setDebtBusy(false);}
+      };
       const handleExportData = () => {
         try {
           // Backup completo: usa o estado atual e também uma cópia dos dados persistidos no navegador.
@@ -21001,16 +21163,37 @@
                   0,
                   totalGastosRealizadosMes - totalGastosPagosForaCartaoMes
                 );
+                const prevMonthDate197 = new Date(Number(resumoSelecionado.key.slice(0,4)), Number(resumoSelecionado.key.slice(5,7)) - 2, 1);
+                const prevMonthKey197 = `${prevMonthDate197.getFullYear()}-${String(prevMonthDate197.getMonth()+1).padStart(2,'0')}`;
+                const prevMonthLabel197 = prevMonthDate197.toLocaleString('pt-BR',{month:'long',year:'numeric'});
+                const pendenciasMesAnterior197 = transactions
+                  .filter(t =>
+                    t.type === 'expense' &&
+                    mesDaTransacao(t) === prevMonthKey197 &&
+                    !isPaidTransaction(t) &&
+                    !isPagamentoFaturaParaCategorias(t) &&
+                    !transactions.some(o =>
+                      o.type === 'refinanced' &&
+                      isPaidTransaction(o) &&
+                      (o.refinancedBankTxId === t.id || t.bankCreditSourceId === o.id) &&
+                      o.paymentDate &&
+                      String(o.paymentDate).slice(0,7) <= resumoSelecionado.key
+                    )
+                  )
+                  .sort((a,b) => referenciaTransacao(a).localeCompare(referenciaTransacao(b))*(dueSort185==='asc'?1:-1));
+                const totalPendenciasMesAnterior197 = pendenciasMesAnterior197.reduce(
+                  (sum, item) => sum + (parseFloat(item.amount) || 0), 0
+                );
                 // V186: acompanhamento informativo, sem alterar totais de despesas.
                 const refMonth186 = resumoSelecionado.key;
                 const refBuyer186 = true;
                 const refMethod186 = t => t.refinancedPaymentMethod === 'bankcredit' ? 'bankcredit' : t.refinancedPaymentMethod === 'pix_credito' ? 'pix' : t.refinancedBankTxId && !t.refinancedPmId ? 'bankcredit' : t.refinancedPmId && !t.refinancedBankTxId ? 'pix' : 'unknown';
-                const refActual186 = refBuyer186 ? transactions.filter(t=>t.type==='refinanced' && isPaidTransaction(t) && !isCofrinhoRecord(t) && String(t.paymentDate||'').slice(0,7)===refMonth186).map(t=>({id:t.id,title:t.description,method:refMethod186(t),account:t.refinancedBank||t.refinancedCard||'',date:t.paymentDate,due:t.refinancedFirstDue,principal:debtCents(t.amount)||0,fee:debtCents(t.refinancedFee)||0})) : [];
+                const refActual186 = refBuyer186 ? resolvedRef210.filter(t=>String(t.paymentDate).slice(0,7)===refMonth186).map(t=>({id:t.id,title:t.description,method:refMethod186(t),account:t.refinancedBank||t.refinancedCard||'',date:t.paymentDate,due:t.refinancedFirstDue,principal:debtCents(t.amount)||0,fee:debtCents(t.refinancedFee)||0})) : [];
                 // V188: obrigações de refinanciamentos anteriores por competência de vencimento.
-                const refIncoming188 = refBuyer186 ? transactions.filter(t=>t.type==='refinanced' && isPaidTransaction(t) && !isCofrinhoRecord(t) && String(t.paymentDate||'').slice(0,7)<refMonth186 && !!t.paymentDate).flatMap(t=>{
+                const refIncoming188 = refBuyer186 ? resolvedRef210.filter(t=>String(t.paymentDate).slice(0,7)<refMonth186).flatMap(t=>{
                   const method=refMethod186(t);
-                  const purchase=method==='pix'?pmExpenses.find(p=>p.id===t.refinancedPmId&&p.refinancedSourceId===t.id):null;
-                  const bankDebt=method==='bankcredit'?transactions.find(x=>x.id===t.refinancedBankTxId&&x.bankCreditSourceId===t.id):null;
+                  const purchase=method==='pix'?t.linkedPurchase210:null;
+                  const bankDebt=method==='bankcredit'?t.linkedBank210:null;
                   const first=String(bankDebt?.dueDate|| (purchase?calculateFirstPaymentDate(purchase,myCards):'') ||t.refinancedFirstDue||'');
                   if(!/^\d{4}-\d{2}-\d{2}$/.test(first))return [];
                   const parts=method==='bankcredit'?1:Math.max(1,Math.trunc(Number(purchase?.parcelas||t.refinancedParts)||1));
@@ -21055,13 +21238,15 @@
                 const pendingInvoices197=invoiceRows197.reduce((a,r)=>a+r.pending197,0);
                 const refTotal197=refBankTotal197+refPix197;
                 const direct197=debtCents(totalGastosRealizadosMes)||0;
+                const previousPending197=debtCents(totalPendenciasMesAnterior197)||0;
                 const future197=debtCents(totalGastosFuturosMes)||0;
-                const total197=direct197+refTotal197+cardOrdinary197;
-                const pending197=(debtCents(totalGastosPendentesForaCartaoMes)||0)+refBankPending197+pendingInvoices197;
+                const total197=direct197+previousPending197+refTotal197+cardOrdinary197;
+                const pending197=(debtCents(totalGastosPendentesForaCartaoMes)||0)+previousPending197+refBankPending197+pendingInvoices197;
                 const refReview197=refIncoming188.some(r=>r.method==='unknown'||(r.method==='bankcredit'&&!r.bankDebtId)||(r.method==='pix'&&(!r.purchaseId||!invoiceRows197.some(x=>normalizeCardName(x.cardName)===normalizeCardName(r.account)))))||invoiceRows197.some(r=>r.refRaw197>r.total197);
 
         const row=(date,title,bank,value,status,detail='')=>({date,title,bank,value,status,detail});
         const directRows=lancamentosMes.map(t=>row(t.dueDate,t.description,t.bank,debtCents(t.amount),isPaidTransaction(t)?'Pago':'Pendente',categories.find(c=>c.id===t.category)?.name||''));
+        const previousPendingRows=pendenciasMesAnterior197.map(t=>row(t.dueDate,t.description,t.bank,debtCents(t.amount),'Pendente',`Pendente desde ${prevMonthLabel197} • ${categories.find(c=>c.id===t.category)?.name||''}`));
         // Only the amount actually included in the invoice can be separated from the card group.
         const refRows=refBank197.map(r=>row(r.due,r.title,r.account,r.principal+r.fee,isPaidTransaction(transactions.find(t=>t.id===r.bankDebtId))?'Pago':'Pendente','Crédito em conta corrente • taxas '+money(r.fee)));
         invoiceRows197.forEach(inv=>{
@@ -21073,7 +21258,7 @@
         });
         const cardRows=invoiceRows197.map(r=>row(r.invoiceDueDate,'Fatura '+r.cardName,r.cardName,r.ordinary197,r.pending197===0?'Paga':r.pending197<r.total197?'Parcial':'Pendente','Fatura integral '+money(r.total197)+' • refinanciamento separado '+money(r.ref197)+' • falta pagar na fatura integral '+money(r.pending197)));
         const futureRows=futurosMes.map(t=>row(t.date,t.description,'',debtCents(t.amount),'Previsão'));
-        const groups=[['Contas correntes próprias do mês',directRows,direct197],['Refinanciamentos de meses anteriores',refRows,refTotal197],['Cartões de crédito (sem refinanciamentos separados)',cardRows,cardOrdinary197],['Outras despesas previstas (Futuras)',futureRows,future197]];
+        const groups=[['Contas correntes próprias do mês',directRows,direct197],[`Pendências do mês anterior (${prevMonthLabel197})`,previousPendingRows,previousPending197],['Refinanciamentos de meses anteriores',refRows,refTotal197],['Cartões de crédito (sem refinanciamentos separados)',cardRows,cardOrdinary197],['Outras despesas previstas (Futuras)',futureRows,future197]];
         const warnings=[];
         if(refReview197)warnings.push('Existem refinanciamentos sem vínculo válido ou acima da fatura. Confira em Pendências.');
         const relevantIds=new Set(transactions.filter(t=>mesDaTransacao(t)===month).map(t=>t.id));
@@ -24861,16 +25046,37 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   0,
                   totalGastosRealizadosMes - totalGastosPagosForaCartaoMes
                 );
+                const prevMonthDate197 = new Date(Number(resumoSelecionado.key.slice(0,4)), Number(resumoSelecionado.key.slice(5,7)) - 2, 1);
+                const prevMonthKey197 = `${prevMonthDate197.getFullYear()}-${String(prevMonthDate197.getMonth()+1).padStart(2,'0')}`;
+                const prevMonthLabel197 = prevMonthDate197.toLocaleString('pt-BR',{month:'long',year:'numeric'});
+                const pendenciasMesAnterior197 = transactions
+                  .filter(t =>
+                    t.type === 'expense' &&
+                    mesDaTransacao(t) === prevMonthKey197 &&
+                    !isPaidTransaction(t) &&
+                    !isPagamentoFaturaParaCategorias(t) &&
+                    !transactions.some(o =>
+                      o.type === 'refinanced' &&
+                      isPaidTransaction(o) &&
+                      (o.refinancedBankTxId === t.id || t.bankCreditSourceId === o.id) &&
+                      o.paymentDate &&
+                      String(o.paymentDate).slice(0,7) <= resumoSelecionado.key
+                    )
+                  )
+                  .sort((a,b) => referenciaTransacao(a).localeCompare(referenciaTransacao(b))*(dueSort185==='asc'?1:-1));
+                const totalPendenciasMesAnterior197 = pendenciasMesAnterior197.reduce(
+                  (sum, item) => sum + (parseFloat(item.amount) || 0), 0
+                );
                 // V186: acompanhamento informativo, sem alterar totais de despesas.
                 const refMonth186 = resumoSelecionado.key;
                 const refBuyer186 = advancedBuyer === 'Todos' || normalizarTextoFinanceiro(advancedBuyer) === normalizarTextoFinanceiro(PRIMARY_BUYER);
                 const refMethod186 = t => t.refinancedPaymentMethod === 'bankcredit' ? 'bankcredit' : t.refinancedPaymentMethod === 'pix_credito' ? 'pix' : t.refinancedBankTxId && !t.refinancedPmId ? 'bankcredit' : t.refinancedPmId && !t.refinancedBankTxId ? 'pix' : 'unknown';
-                const refActual186 = refBuyer186 ? transactions.filter(t=>t.type==='refinanced' && isPaidTransaction(t) && !isCofrinhoRecord(t) && String(t.paymentDate||'').slice(0,7)===refMonth186).map(t=>({id:t.id,title:t.description,method:refMethod186(t),account:t.refinancedBank||t.refinancedCard||'',date:t.paymentDate,due:t.refinancedFirstDue,principal:debtCents(t.amount)||0,fee:debtCents(t.refinancedFee)||0})) : [];
+                const refActual186 = refBuyer186 ? resolvedRef210.filter(t=>String(t.paymentDate).slice(0,7)===refMonth186).map(t=>({id:t.id,title:t.description,method:refMethod186(t),account:t.refinancedBank||t.refinancedCard||'',date:t.paymentDate,due:t.refinancedFirstDue,principal:debtCents(t.amount)||0,fee:debtCents(t.refinancedFee)||0})) : [];
                 // V188: obrigações de refinanciamentos anteriores por competência de vencimento.
-                const refIncoming188 = refBuyer186 ? transactions.filter(t=>t.type==='refinanced' && isPaidTransaction(t) && !isCofrinhoRecord(t) && String(t.paymentDate||'').slice(0,7)<refMonth186 && !!t.paymentDate).flatMap(t=>{
+                const refIncoming188 = refBuyer186 ? resolvedRef210.filter(t=>String(t.paymentDate).slice(0,7)<refMonth186).flatMap(t=>{
                   const method=refMethod186(t);
-                  const purchase=method==='pix'?pmExpenses.find(p=>p.id===t.refinancedPmId&&p.refinancedSourceId===t.id):null;
-                  const bankDebt=method==='bankcredit'?transactions.find(x=>x.id===t.refinancedBankTxId&&x.bankCreditSourceId===t.id):null;
+                  const purchase=method==='pix'?t.linkedPurchase210:null;
+                  const bankDebt=method==='bankcredit'?t.linkedBank210:null;
                   const first=String(bankDebt?.dueDate|| (purchase?calculateFirstPaymentDate(purchase,myCards):'') ||t.refinancedFirstDue||'');
                   if(!/^\d{4}-\d{2}-\d{2}$/.test(first))return [];
                   const parts=method==='bankcredit'?1:Math.max(1,Math.trunc(Number(purchase?.parcelas||t.refinancedParts)||1));
@@ -24889,7 +25095,8 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const refLatest186 = new Map();
                 Object.entries(refPlans186).sort(([a],[b])=>a.localeCompare(b)).forEach(([m,p])=>Object.entries(p.choices||{}).forEach(([k,c])=>refLatest186.set(k,{...c,month:m})));
                 const refLive186 = new Map([...transactions.filter(debtEligible).map(t=>[planTxKey(t),{title:t.description,due:t.dueDate,principal:debtCents(t.amount)}]),...cardAnalysisData.filter(r=>!r.isPaid&&r.paymentRemaining>0.009).map(r=>[planInvoiceKey(r),{title:`Fatura ${r.cardName}`,due:r.invoiceDueDate,principal:debtCents(r.paymentRemaining)}])]);
-                const refPlanned186 = refBuyer186 ? Array.from(refLatest186.entries()).filter(([k,c])=>c.month===refMonth186&&planIsCredit(c.method)&&refLive186.has(k)).map(([k,c])=>{const item=refLive186.get(k);const choice=planResolveChoice(refMonth186,item,c);return {id:k,title:item.title,method:choice.method,account:choice.account,due:choice.due,principal:item.principal,fee:planMoneyCents(choice.fee)||0};}) : [];
+                const refPlanned186 = refBuyer186 ? Array.from(refLatest186.entries()).filter(([k,c])=>c.month===refMonth186&&planIsCredit(c.method)&&refLive186.has(k)&&!settledPlanKeys210.has(k)).map(([k,c])=>{const item=refLive186.get(k);const choice=planResolveChoice(refMonth186,item,c);return {id:k,title:item.title,method:choice.method,account:choice.account,due:choice.due,principal:item.principal,fee:planMoneyCents(choice.fee)||0};}) : [];
+                const refSuspected210 = refPlanned186.filter(r=>{const t=transactions.find(t=>planTxKey(t)===r.id);return t&&suspectedRefDuplicate200(t);});
                 const refSum186 = rows=>rows.reduce((a,r)=>a+r.principal+r.fee,0)/100;
                 const totalGastosFuturosMes = futurosMes.reduce(
                   (sum, item) => sum + (parseFloat(item.amount) || 0), 0
@@ -24922,9 +25129,10 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const pendingInvoices197=invoiceRows197.reduce((a,r)=>a+r.pending197,0);
                 const refTotal197=refBankTotal197+refPix197;
                 const direct197=debtCents(totalGastosRealizadosMes)||0;
+                const previousPending197=debtCents(totalPendenciasMesAnterior197)||0;
                 const future197=debtCents(totalGastosFuturosMes)||0;
-                const total197=direct197+refTotal197+cardOrdinary197;
-                const pending197=(debtCents(totalGastosPendentesForaCartaoMes)||0)+refBankPending197+pendingInvoices197;
+                const total197=direct197+previousPending197+refTotal197+cardOrdinary197;
+                const pending197=(debtCents(totalGastosPendentesForaCartaoMes)||0)+previousPending197+refBankPending197+pendingInvoices197;
                 const refReview197=refIncoming188.some(r=>r.method==='unknown'||(r.method==='bankcredit'&&!r.bankDebtId)||(r.method==='pix'&&(!r.purchaseId||!invoiceRows197.some(x=>normalizeCardName(x.cardName)===normalizeCardName(r.account)))))||invoiceRows197.some(r=>r.refRaw197>r.total197);
                 const totalMedia3Meses = (() => {
                   let soma = 0;
@@ -25007,6 +25215,15 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                   };
                 });
 
+                const trendSum214=(rows,key)=>rows.reduce((sum,r)=>sum+(Number(r[key])||0),0);
+                const trendActive214=dadosGrafico.filter(r=>r.realizado>0);
+                const trendTotal214=trendSum214(dadosGrafico,'realizado');
+                const trendMax214=trendActive214.slice().sort((a,b)=>b.realizado-a.realizado)[0];
+                const trendMin214=trendActive214.slice().sort((a,b)=>a.realizado-b.realizado)[0];
+                const trendBanks214=Array.from(new Set(transactions.filter(t=>t.type==='expense'&&!isPagamentoFaturaParaCategorias(t)).map(t=>t.bank||'Sem banco')));
+                const trendAccounts214=[...Array.from(new Set(cardAnalysisData.map(r=>r.cardName))).map(name=>({id:'card:'+name,name,kind:'Cartão',valores:mesesVisao.map(m=>({...m,realizado:advancedBuyer==='Todos'?cardAnalysisData.filter(r=>r.monthKey===m.key&&r.cardName===name).reduce((a,r)=>a+Number(r.invoiceAmount||0),0):pmExpenses.filter(x=>normalizeCardName(x.pagamento)===normalizeCardName(name)&&pertenceAoComprador(x)).reduce((a,x)=>a+Number(getInstallmentInfo(x,m.key,myCards)?.value||0),0),meta:0,futuro:0}))})),...((advancedBuyer==='Todos'||normalizarTextoFinanceiro(advancedBuyer)===normalizarTextoFinanceiro(PRIMARY_BUYER))?trendBanks214.map(name=>({id:'bank:'+name,name,kind:'Banco • despesas diretas',valores:mesesVisao.map(m=>({...m,realizado:transactions.filter(t=>t.type==='expense'&&!isPagamentoFaturaParaCategorias(t)&&(t.bank||'Sem banco')===name&&mesDaTransacao(t)===m.key).reduce((a,t)=>a+Number(t.amount||0),0),meta:0,futuro:0}))})):[])];
+                const trendRows214=(trendMode214==='categories'?linhasVisao.map(r=>({id:'cat:'+r.cat.id,name:r.cat.name,kind:'Categoria',color:r.cat.color,valores:r.valores})):trendAccounts214).filter(r=>r.valores.some(v=>v.realizado||v.futuro)&&normalizarTextoFinanceiro(r.name).includes(normalizarTextoFinanceiro(trendQuery214))).sort((a,b)=>trendSum214(b.valores,'realizado')-trendSum214(a.valores,'realizado'));
+                const trendPrint214=(event,landscape=false)=>{const target=event.currentTarget.closest('[data-trend-print]');if(!target)return;const w=window.open('','_blank');if(!w){showToast('Permita janelas pop-up para imprimir.','error');return;}w.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Evolução financeira</title><style>@page{size:A4 '+(landscape?'landscape':'portrait')+';margin:10mm}body{font:11px Arial;color:#173854}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}small{display:block}button,.no-print{display:none!important}tr{break-inside:avoid}thead{display:table-header-group}</style></head><body></body></html>');w.document.close();const clone=target.cloneNode(true);clone.querySelectorAll('button,.no-print').forEach(x=>x.remove());w.document.body.appendChild(clone);w.focus();setTimeout(()=>w.print(),250);};
                 const futurosConsideradosNoGrafico = futureExpenses
                   .filter(item => {
                     const futureBuyer = String(item.comprador || PRIMARY_BUYER).trim() || PRIMARY_BUYER;
@@ -25421,46 +25638,35 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         <div className="credit-spend-empty-v80">Nenhum gasto com cartão neste mês.</div>
                       ) : (
                         <>
-                          <div className="credit-spend-subtitle-v80">Por cartão</div>
-                          <div className="credit-spend-cards-v80">
-                            {gastosCartaoPorCartao.map(row => {
-                              const visual = getBankVisualMeta(row.nome);
-                              return (
-                                <button
-                                  type="button"
-                                  key={row.nome}
-                                  className="credit-spend-card-v80"
-                                  onClick={() => {
-                                    setPmSelectedMonth(resumoSelecionado.key);
-                                    setActiveTab('cards');
-                                  }}
-                                  title="Abrir cartões"
-                                >
-                                  <span className="credit-spend-logo-v80" style={{background:`linear-gradient(135deg,${visual.c1},${visual.c2})`}}>
-                                    {String(row.nome).slice(0,2).toUpperCase()}
-                                  </span>
-                                  <div>
-                                    <b>{row.nome}</b>
-                                    <strong>R$ {moeda(row.total)}</strong>
-                                    <small>
-                                      {row.count} compra(s)
-                                      {row.naoDetalhado > 0.009 ? ` • R$ ${moeda(row.naoDetalhado)} não detalhado` : ''}
-                                    </small>
+                          {[{title:'Por cartão',kind:'card',rows:gastosCartaoPorCartao},{title:'Por categoria',kind:'category',rows:gastosCartaoPorCategoria}].map(group=><section key={group.kind} className="spend-section-v213">
+                            <div className="credit-spend-subtitle-v80">{group.title}</div>
+                            <div className="spend-grid-v213">
+                              {group.rows.map(row=>{
+                                const isCard=group.kind==='card';
+                                const residual=isCard?row.naoDetalhado:row.nome==='Cartão de Crédito — não detalhado'?row.total:0;
+                                const visual=isCard?getBankVisualMeta(row.nome):null;
+                                const cat=categories.find(c=>c.name===row.nome);
+                                const entries=gastosCartaoSelecionado.filter(({item})=>isCard?normalizarTextoFinanceiro(item.pagamento||'Cartão não informado')===normalizarTextoFinanceiro(row.nome):(categories.find(c=>c.id===(item.category||'outros'))?.name||'Outros lançamentos')===row.nome);
+                                return <article key={row.nome} className="monthgoals-list-card spend-card-v213">
+                                  <div className="monthgoals-list-head">
+                                    <div className="spend-title-v213"><span className="spend-icon-v213" style={{background:visual?`linear-gradient(135deg,${visual.c1},${visual.c2})`:(cat?.color||'#315e91')}}>{isCard?String(row.nome).slice(0,2).toUpperCase():<Tag className="w-4 h-4"/>}</span><h3>{row.nome}</h3></div>
+                                    <p>{row.count} compra(s){residual>0.009?` • R$ ${moeda(residual)} não detalhado`:''}</p>
+                                    {isCard&&<button type="button" onClick={()=>openInvoiceBreakdown(row.nome,resumoSelecionado.key)}>Ver fatura</button>}
+                                    <div className="monthgoals-list-total credit-v115"><span>Total</span><strong>R$ {moeda(row.total)}</strong></div>
                                   </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          <div className="credit-spend-subtitle-v80 categories">Por categoria</div>
-                          <div className="credit-spend-categories-v80">
-                            {gastosCartaoPorCategoria.map(row => (
-                              <div key={row.nome} className={row.nome.includes('não detalhado') ? 'unclassified' : ''}>
-                                <span>{row.nome}</span>
-                                <strong>R$ {moeda(row.total)}</strong>
-                              </div>
-                            ))}
-                          </div>
+                                  <details className="compact-detail-v187"><summary>Ver movimentações</summary>
+                                    <div className="flex justify-end px-3 py-2 no-print"><button type="button" className="border rounded-lg px-3 py-1.5 text-xs font-bold text-blue-900" onClick={e=>printMovementPanel203(e,resumoSelecionado.key,advancedBuyer)}><Printer className="w-3.5 h-3.5 inline"/> Imprimir movimentações · A4 retrato</button></div>
+                                    <div className="monthgoals-list-body">
+                                      {entries.map(({item,info})=><button type="button" key={item.id} className="monthgoals-list-item" onClick={()=>handleEditPmClick(item)}><div><b>{item.local||'Compra'}{item.produto?` • ${item.produto}`:''}</b><small>{formatDateBRFull(item.data)} • {item.pagamento||'Cartão'} • {info.currentInstallment||1}/{info.totalInstallments||item.parcelas||1}</small></div><strong>R$ {moeda(info.value)}</strong></button>)}
+                                      {residual>0.009&&<div className="monthgoals-list-item static"><div><b>Valor não detalhado</b><small>Diferença sem compras identificadas</small></div><strong>R$ {moeda(residual)}</strong></div>}
+                                      {!entries.length&&!(residual>0.009)&&<div className="monthgoals-empty">Nenhuma compra detalhada.</div>}
+                                    </div>
+                                  </details>
+                                </article>;
+                              })}
+                            </div>
+                            <div className="movement-grand-v207"><div><b>Total {group.title.toLowerCase()}</b><small>{group.rows.length} grupo(s) • mesma base de despesas, não somar os dois totais</small></div><strong>R$ {moeda(group.rows.reduce((sum,row)=>sum+row.total,0))}</strong></div>
+                          </section>)}
                         </>
                       )}
                     </div>
@@ -25682,7 +25888,13 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
 
                     </div>
                     <div hidden={compactView187!=='trend'||showGoalEditors}>
-                    <div className="monthgoals-chart-card">
+                    <div className="trend214-controls">
+                      <div className="trend214-tabs">{[['monthly','Evolução mensal'],['categories','Por categoria'],['accounts','Cartões e bancos'],['table','Tabela completa']].map(([key,label])=><button key={key} type="button" className={trendMode214===key?'active':''} onClick={()=>{setTrendMode214(key);setTrendQuery214('');setTrendOpen214('');}}>{label}</button>)}</div>
+                      <div className="trend214-kpis">{[['Total do período',trendTotal214,''],['Média dos meses com gastos',trendActive214.length?trendTotal214/trendActive214.length:0,''],['Maior gasto',trendMax214?.realizado||0,trendMax214?.mes],['Menor gasto (com movimento)',trendMin214?.realizado||0,trendMin214?.mes]].map(([label,value,detail])=><div key={label}><small>{label} {detail||''}</small><strong>R$ {moeda(value)}</strong></div>)}</div>
+                      <div className="trend214-tabs">{[3,6,12].map(n=><button type="button" key={n} className={advancedViewMonths===n?'active':''} onClick={()=>setAdvancedViewMonths(n)}>{n===12?'Ano inteiro':n+' meses'}</button>)}</div>
+                    </div>
+                    {(trendMode214==='categories'||trendMode214==='accounts')&&<section className="trend214-panel"><h3>{trendMode214==='categories'?'Evolução por categoria':'Evolução por cartão e banco'}</h3><p>{trendMode214==='accounts'?'Faturas na visão geral; compras atribuídas na visão pessoal. Bancos: despesas diretas do período. Não somar estas visões a outros totais.':'Despesas, metas e previsões por categoria.'}</p><input aria-label="Pesquisar" placeholder="Pesquisar..." value={trendQuery214} onChange={e=>setTrendQuery214(e.target.value)}/><div className="trend214-grid">{trendRows214.map(r=><button key={r.id} type="button" style={{borderTop:'4px solid '+(r.color||'#2563eb')}} onClick={()=>setTrendOpen214(trendOpen214===r.id?'':r.id)}><small>{r.kind}</small><b>{r.name}</b><strong>R$ {moeda(trendSum214(r.valores,'realizado'))}</strong><small>{trendOpen214===r.id?'▾ Fechar':'▸ Ver evolução'}</small></button>)}</div>{!trendRows214.length&&<p>Nenhum registro neste filtro.</p>}{trendRows214.filter(r=>r.id===trendOpen214).map(r=><section key={r.id} data-trend-print="true" className="trend214-detail"><h3>{r.name} — {nomeVisao}</h3><button type="button" onClick={e=>trendPrint214(e)}>Imprimir A4 retrato</button><table><thead><tr><th>Mês</th><th>Despesas</th><th>Meta</th><th>Variação da meta</th><th>Futuro</th></tr></thead><tbody>{r.valores.map(v=><tr key={v.key}><td>{v.key}</td><td>R$ {moeda(v.realizado)}</td><td>{v.meta>0?'R$ '+moeda(v.meta):'—'}</td><td>{v.meta>0?'R$ '+moeda(v.realizado-v.meta):'—'}</td><td>R$ {moeda(v.futuro)}</td></tr>)}</tbody></table></section>)}</section>}
+                    <div hidden={trendMode214!=='monthly'} className="monthgoals-chart-card trend214-chart">
                       <div className="monthgoals-section-head">
                         <div>
                           <h3>Total do Mês, Gastos Futuros e Metas — {nomeVisao}</h3>
@@ -25825,6 +26037,57 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                         </div></details>
                       </div>
 
+                      <div className="monthgoals-list-card monthgoals-prevpending-list-card">
+                        <div className="monthgoals-list-head">
+                          <div>
+                            <h3>Pendências de {prevMonthLabel197}</h3>
+                            <p>
+                              {pendenciasMesAnterior197.length > 0
+                                ? `${pendenciasMesAnterior197.length} conta(s) ainda não pagas do mês anterior`
+                                : 'Nenhuma pendência em aberto do mês anterior'}
+                            </p>
+                          </div>
+                          <div className="monthgoals-list-head-actions">
+                            <div className="monthgoals-list-total" style={{borderColor:'#f2c66d',background:'#fff8e8'}}>
+                              <span>Pendente</span>
+                              <strong>R$ {moeda(totalPendenciasMesAnterior197)}</strong>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={()=>{
+                                setFilterMonth(prevMonthKey197);
+                                setActiveTab('transactions');
+                              }}
+                            >
+                              Abrir mês anterior
+                            </button>
+                          </div>
+                        </div>
+                        <details className="compact-detail-v187"><summary>Ver movimentações</summary><div className="flex justify-end px-3 py-2 no-print"><button type="button" className="bg-white text-blue-900 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1" onClick={e=>printMovementPanel203(e,resumoSelecionado.key,advancedBuyer)}><Printer className="w-3.5 h-3.5"/> Imprimir movimentações · A4 retrato</button></div><div className="monthgoals-list-body">
+                          {pendenciasMesAnterior197.length === 0 ? (
+                            <div className="monthgoals-empty">Nenhuma conta pendente do mês anterior.</div>
+                          ) : pendenciasMesAnterior197.map(t => (
+                            <button
+                              type="button"
+                              key={t.id}
+                              className="monthgoals-list-item"
+                              onClick={()=>handleEditClick(t)}
+                              title="Clique para editar o lançamento"
+                            >
+                              <div>
+                                <b>{t.description || 'Despesa'}</b>
+                                <small>
+                                  {textoDatasTransacao(t)} • {t.bank || 'Sem banco'} •
+                                  <span className="payment-state-v102 pending"> Pendente</span>
+                                </small>
+                                <small>Pendente desde {prevMonthLabel197}</small>
+                              </div>
+                              <strong>R$ {moeda(t.amount)}</strong>
+                            </button>
+                          ))}
+                        </div></details>
+                      </div>
+
                       <div className="monthgoals-list-card monthgoals-card-list-v115">
                         <div className="monthgoals-list-head"><div><h3>Cartão de crédito em {resumoSelecionado.nome}</h3><p>Faturas sem os refinanciamentos anteriores já separados abaixo.</p></div><div className="monthgoals-list-head-actions"><div className="monthgoals-list-total credit-v115"><span>Total próprio</span><strong>R$ {moeda(cardOrdinary197/100)}</strong></div><button type="button" onClick={()=>{setConferenceSelectedMonth(refMonth186);setActiveTab('cardConference');}}>Abrir Cartões</button></div></div>
                         <details className="compact-detail-v187"><summary>Ver movimentações</summary><div className="flex justify-end px-3 py-2 no-print"><button type="button" className="bg-white text-blue-900 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1" onClick={e=>printMovementPanel203(e,resumoSelecionado.key,advancedBuyer)}><Printer className="w-3.5 h-3.5"/> Imprimir movimentações · A4 retrato</button></div><div className="monthgoals-list-body">{invoiceRows197.length===0?<div className="monthgoals-empty">Nenhuma fatura nesta visão.</div>:invoiceRows197.sort((a,b)=>a.invoiceDueDate.localeCompare(b.invoiceDueDate)*(dueSort185==='asc'?1:-1)).map(r=><button type="button" key={r.cardName} className="monthgoals-list-item" onClick={()=>openInvoiceBreakdown(r.cardName,refMonth186)}><div><b>{r.cardName}</b><small>Vence: {formatToDDMMAAAA(r.invoiceDueDate)} • Fatura integral: R$ {moeda(r.total197/100)} • Refinanciamento separado: R$ {moeda(r.ref197/100)}</small><small>Saldo a pagar da fatura integral: R$ {moeda(r.pending197/100)}</small></div><strong>R$ {moeda(r.ordinary197/100)}</strong></button>)}</div></details>
@@ -25865,22 +26128,20 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       <div className="monthgoals-list-card ref-panel-v186">
                         <div className="monthgoals-list-head"><div><h3>Refinanciamentos em {resumoSelecionado.nome}</h3><p>Dívidas de meses anteriores com vencimento neste mês. Histórico separado.</p></div><div className="monthgoals-list-head-actions"><div className="monthgoals-list-total"><span>Recebidos de meses anteriores</span><strong>R$ {moeda(refTotal197/100)}</strong><small>Realizados no mês: R$ {moeda(refSum186(refActual186))}</small></div><button type="button" onClick={()=>{setDebtMonth(refMonth186);setDebtMode('all');setActiveTab('debts');}}>Abrir Pendências</button></div></div>
                         <details className="compact-detail-v187"><summary>Ver movimentações</summary><div className="flex justify-end px-3 py-2 no-print"><button type="button" className="bg-white text-blue-900 border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-bold inline-flex items-center gap-1" onClick={e=>printMovementPanel203(e,resumoSelecionado.key,advancedBuyer)}><Printer className="w-3.5 h-3.5"/> Imprimir movimentações · A4 retrato</button></div><div className="monthgoals-list-body">
-                          {!refBuyer186 && <div className="monthgoals-empty">Refinanciamentos bancários e de faturas disponíveis na visão geral ou da pessoa principal.</div>}
-                          {[{label:'Recebidos de meses anteriores • vencimento neste mês',rows:refIncoming188},{label:'Realizados neste mês • data do pagamento original',rows:refActual186},{label:'Previstos • ainda não pagos',rows:refPlanned186}].map(group=><section key={group.label} className="p-2 border-b border-slate-200"><h4 className="font-black text-blue-900 text-sm">{group.label} — R$ {moeda(refSum186(group.rows))}</h4><small>Principal: R$ {moeda(group.rows.reduce((a,r)=>a+r.principal,0)/100)} • Taxas: R$ {moeda(group.rows.reduce((a,r)=>a+r.fee,0)/100)}</small>{[{key:'pix',label:'Pix no Crédito'},{key:'bankcredit',label:'Crédito em conta corrente'},{key:'unknown',label:'Modalidade a conferir'}].map(m=>{const rows=group.rows.filter(r=>r.method===m.key).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))*(dueSort185==='asc'?1:-1));if(m.key==='unknown'&&!rows.length)return null;return <details key={m.key} open={rows.length>0} className="mt-2 border rounded-lg bg-white p-2"><summary className="cursor-pointer font-bold text-xs text-blue-900">{m.label} ({rows.length}) — R$ {moeda(refSum186(rows))}</summary>{rows.map(r=><div key={r.id} className="monthgoals-list-item static"><div><b>{r.title}</b><small>{r.account||'Destino não informado'}{r.date?` • Pago: ${formatToDDMMAAAA(r.date)}`:''}{r.due?` • Novo venc.: ${formatToDDMMAAAA(r.due)}`:''}</small><small>Principal: R$ {moeda(r.principal/100)} • Taxas: R$ {moeda(r.fee/100)}</small></div><strong>R$ {moeda((r.principal+r.fee)/100)}</strong></div>)}</details>;})}</section>)}
+                          {refSuspected210.length>0&&<div className="p-2 text-xs text-amber-800 bg-amber-50">Há {refSuspected210.length} planejamento(s) com possível parcela já refinanciada. Confira os vínculos em Pendências antes de pagar novamente.</div>}{!refBuyer186 && <div className="monthgoals-empty">Refinanciamentos bancários e de faturas disponíveis na visão geral ou da pessoa principal.</div>}
+                          {[{label:'Recebidos de meses anteriores • vencimento neste mês',rows:refIncoming188},{label:'Realizados neste mês • data do pagamento original',rows:refActual186},{label:'Previstos • ainda não pagos',rows:refPlanned186}].map(group=><section key={group.label} className="p-2 border-b border-slate-200"><h4 className="font-black text-blue-900 text-sm">{group.label} — R$ {moeda(refSum186(group.rows))}</h4><small>Principal: R$ {moeda(group.rows.reduce((a,r)=>a+r.principal,0)/100)} • Taxas: R$ {moeda(group.rows.reduce((a,r)=>a+r.fee,0)/100)}</small>{[{key:'pix',label:'Pix no Crédito'},{key:'bankcredit',label:'Crédito em conta corrente'},{key:'unknown',label:'Modalidade a conferir'}].map(m=>{const rows=group.rows.filter(r=>r.method===m.key).sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))*(dueSort185==='asc'?1:-1));if(m.key==='unknown'&&!rows.length)return null;return <details key={m.key} open={rows.length>0} className="mt-2 border rounded-lg bg-white p-2"><summary className="cursor-pointer font-bold text-xs text-blue-900">{m.label} ({rows.length}) — R$ {moeda(refSum186(rows))}</summary>{rows.map(r=><div key={r.id} className="monthgoals-list-item static"><div><b>{r.title}</b><small>{r.account||'Destino não informado'}{r.date?` • Pago: ${formatToDDMMAAAA(r.date)}`:''}{r.due?` • Novo venc.: ${formatToDDMMAAAA(r.due)}`:''}</small><small>Principal: R$ {moeda(r.principal/100)} • Taxas: R$ {moeda(r.fee/100)}</small></div><div><strong>R$ {moeda((r.principal+r.fee)/100)}</strong>{resolvedRef210.some(x=>x.id===r.id||(r.id.startsWith(x.id+'-')&&(r.purchaseId||r.bankDebtId)))&&<button type="button" className="border rounded px-2 py-1 text-xs text-blue-800" onClick={()=>openEditRef211(resolvedRef210.find(x=>x.id===r.id||(r.id.startsWith(x.id+'-')&&(r.purchaseId||r.bankDebtId))).id)}>Editar refinanciamento</button>}</div></div>)}</details>;})}</section>)}
                         </div></details>
                       </div>
                     </div>
 
-                    <section className="bg-white rounded-xl border border-slate-200 p-4 mt-3">
-                      <h3 className="font-black text-blue-900">Total para pagar em {resumoSelecionado.nome}</h3>{lancamentosMes.some(t=>suspectedRefDuplicate200(t))&&<div className="border border-rose-200 bg-rose-50 rounded-lg p-2 mt-2 text-xs text-rose-800"><b>Possíveis parcelas repetidas (ainda incluídas no total até conferência)</b>{lancamentosMes.filter(t=>suspectedRefDuplicate200(t)).map(t=><div key={t.id} className="flex flex-wrap justify-between gap-2 border-t py-1"><span>{t.description} • {debtMoney(t.amount)} • {formatToDDMMAAAA(t.dueDate)}</span>{!auditProtected192(t)&&<button type="button" className="underline font-bold" onClick={()=>auditDelete192(t)}>Excluir se duplicada</button>}</div>)}</div>}<div className="flex flex-wrap gap-2 mt-2 no-print"><button type="button" onClick={()=>handlePrintGrouped198('portrait',resumoSelecionado.key)} className="border rounded-lg px-3 py-2 text-xs font-bold text-blue-800">Relatório geral A4 retrato</button><button type="button" onClick={()=>handlePrintGrouped198('landscape',resumoSelecionado.key)} className="border rounded-lg px-3 py-2 text-xs font-bold text-blue-800">Relatório geral A4 paisagem</button></div>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-3 text-sm">
-                        {[['Conta corrente do mês',direct197],['Refinanciamentos anteriores',refTotal197],['Cartões sem refinanciamentos anteriores',cardOrdinary197],['Outras previsões (Futuras)',future197]].map(([label,value])=><div key={label} className="rounded-lg border p-2"><small className="block text-slate-600">{label}</small><b>R$ {moeda(value/100)}</b></div>)}
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-3 text-sm"><div className="border rounded-lg p-3">Total de compromissos registrados <strong className="block text-lg">R$ {moeda(total197/100)}</strong></div><div className="border rounded-lg p-3">Ainda falta pagar <strong className="block text-lg text-rose-700">R$ {moeda(pending197/100)}</strong></div><div className="border rounded-lg p-3">Previsão a pagar com gastos futuros <strong className="block text-lg text-blue-800">R$ {moeda((pending197+future197)/100)}</strong></div></div>
-                      <p className="text-xs text-slate-600 mt-2">As faturas são contadas uma única vez; o valor refinanciado é separado de sua composição. Pagamentos parciais são abatidos da fatura integral. Gastos futuros são previsões, não dívidas confirmadas.</p>
-                      {!refBuyer186&&<p className="text-xs text-amber-700">Para consultar todas as obrigações bancárias e faturas, selecione orçamento geral.</p>}
+                    <div className="movement-grand-v207" aria-live="polite">
+                      <div><b>Total geral — {resumoSelecionado.nome} de {anoSelecionado}</b><small>Soma dos cinco grupos, incluindo gastos futuros</small></div>
+                      <strong>R$ {moeda((total197+future197)/100)}</strong>
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-2 no-print"><div className="flex flex-wrap gap-2 mt-2 no-print"><button type="button" onClick={()=>handlePrintGrouped198('portrait',resumoSelecionado.key)} className="bg-white border rounded-lg px-3 py-2 text-xs font-bold text-blue-800">Relatório geral A4 retrato</button><button type="button" onClick={()=>handlePrintGrouped198('landscape',resumoSelecionado.key)} className="bg-white border rounded-lg px-3 py-2 text-xs font-bold text-blue-800">Relatório geral A4 paisagem</button></div></div>
+{lancamentosMes.some(t=>suspectedRefDuplicate200(t))&&<div className="border border-rose-200 bg-rose-50 rounded-lg p-2 mt-2 text-xs text-rose-800"><b>Possíveis parcelas repetidas (ainda incluídas no total até conferência)</b>{lancamentosMes.filter(t=>suspectedRefDuplicate200(t)).map(t=><div key={t.id} className="flex flex-wrap justify-between gap-2 border-t py-1"><span>{t.description} • {debtMoney(t.amount)} • {formatToDDMMAAAA(t.dueDate)}</span>{!auditProtected192(t)&&<button type="button" className="underline font-bold" onClick={()=>auditDelete192(t)}>Excluir se duplicada</button>}</div>)}</div>}
+{!refBuyer186&&<p className="text-xs text-amber-700">Para consultar todas as obrigações bancárias e faturas, selecione orçamento geral.</p>}
                       {refReview197&&<p className="text-xs text-amber-700">Há refinanciamentos sem vínculo válido ou acima do valor da fatura. Confira em Pendências; valores sem confirmação não foram acrescentados ao total.</p>}
-                    </section>
                                         </div>
                     {goalCategoryListModal.isOpen && (() => {
                       const modalYear = goalCategoryListModal.year;
@@ -26863,8 +27124,9 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       );
                     })()}
 
-                    <div hidden={compactView187!=='trend'||showGoalEditors}>
-                    <div className="monthgoals-year-table-card monthgoals-period-table-card">
+                    <div hidden={compactView187!=='trend'||showGoalEditors||trendMode214!=='table'}>
+                    <div data-trend-print="true" className="monthgoals-year-table-card monthgoals-period-table-card">
+                      <button type="button" className="trend214-print" onClick={e=>trendPrint214(e,true)}>Imprimir tabela A4 paisagem</button>
                       <div className="monthgoals-section-head">
                         <div>
                           <h3>
@@ -28075,15 +28337,18 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                 const planOrigin=item=>String(item.tx?.dueDate||item.invoice?.monthKey||item.due||'').slice(0,7);
                 const planOriginGroup=item=>planOrigin(item)<debtMonth?'nextOlder':'nextCurrent';
                 const planCreditSubtotal=key=>planItems.filter(item=>planIsCredit(planChoice(item).method)&&planOriginGroup(item)===key).reduce((a,item)=>a+item.cents+(planMoneyCents(planChoice(item).fee)||0),0);
-                const actualNextCredits=transactions.filter(t=>t.type==='refinanced'&&t.refinancedPmId&&isPaidTransaction(t)).flatMap(t=>{
-                  const p=pmExpenses.find(x=>x.id===t.refinancedPmId&&x.refinancedSourceId===t.id);
-                  if(!p)return [];
-                  const first=String(t.refinancedFirstDue||p.vencimento||'');
+                // V212: compare the actual refinancing date with the displayed maturity month.
+                const actualNextCredits=resolvedRef210.flatMap(t=>{
+                  const p=t.linkedPurchase210,b=t.linkedBank210;
+                  if(!p&&!b)return [];
+                  const first=String(t.refinancedFirstDue||b?.dueDate||p?.vencimento||'');
                   if(!/^\d{4}-\d{2}-\d{2}$/.test(first))return [];
-                  const parts=Math.max(1,Math.min(48,Number(t.refinancedParts||p.parcelas)||1));
-                  const total=debtCents(p.valorTotal), base=Math.floor(total/parts);
-                  return Array.from({length:parts},(_,i)=>({t,p,due:addMonthsClampedIso(first,i),cents:i===parts-1?total-base*(parts-1):base,part:i+1,parts})).filter(x=>x.due.slice(0,7)===nextPlanMonth);
+                  const parts=b?1:Math.max(1,Math.min(48,Math.trunc(Number(t.refinancedParts||p?.parcelas)||1)));
+                  const total=debtCents(b?.amount??p?.valorTotal),base=Math.floor(total/parts);
+                  if(!Number.isFinite(total)||total<=0)return [];
+                  return Array.from({length:parts},(_,i)=>({t,p,b,due:addMonthsClampedIso(first,i),cents:i===parts-1?total-base*(parts-1):base,part:i+1,parts})).filter(x=>x.due.slice(0,7)===nextPlanMonth);
                 });
+                const actualOriginGroup212=x=>String(x.t.paymentDate||x.t.dueDate||'').slice(0,7)<x.due.slice(0,7);
                 const planViewKey=payPlanView.scope===planScopeKey?payPlanView.key:'all';
                 const planMatchesView=(item,key)=>{
                   const method=planChoice(item).method;
@@ -28185,9 +28450,9 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                       </div>
                       <div className="p-3 mx-4 mb-3 rounded-xl border border-blue-200 bg-blue-50 text-slate-700 text-xs">
                         <h4 className="font-bold text-sm text-blue-900">Refinanciamentos já realizados — parcelas previstas para {planPeriod(nextPlanMonth)}</h4>
-                        <p className="mt-1">Contas originais quitadas via Pix no Crédito. Valores já vinculados às faturas; não somar novamente ao planejamento ou ao saldo devedor. Não indica se a fatura foi paga.</p>
+                        <p className="mt-1">Contas originais quitadas via Pix no Crédito ou crédito em conta corrente. Valores vinculados às faturas ou ao banco; não somar novamente. Origem = data do pagamento; referência = mês da cobrança. Não indica quitação da nova obrigação.</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                          {[{older:false,label:'Origem no mês selecionado ou posterior'},{older:true,label:'Origem em meses anteriores'}].map(group=>{const list=actualNextCredits.filter(x=>(String(x.t.dueDate||'').slice(0,7)<debtMonth)===group.older);return <details key={String(group.older)} className="bg-white border rounded-lg p-3"><summary className="cursor-pointer font-bold text-blue-900">{group.label} — {planFmt(list.reduce((a,x)=>a+x.cents,0))} • {list.length} parcela(s)</summary>{list.map(x=><div key={`${x.p.id}-${x.part}`} className="flex justify-between gap-2 border-t mt-2 pt-2"><div><b>{x.t.description}</b><p>Origem {formatToDDMMAAAA(x.t.dueDate)} • {x.p.pagamento} • {x.part}/{x.parts} • {formatToDDMMAAAA(x.due)}</p></div><b>{planFmt(x.cents)}</b></div>)}</details>;})}
+                          {[{older:true,label:'Origem em meses anteriores à cobrança'},{older:false,label:'Origem no mês da cobrança ou posterior'}].map(group=>{const list=actualNextCredits.filter(x=>actualOriginGroup212(x)===group.older);return <details key={String(group.older)} open={list.length>0} className="bg-white border rounded-lg p-3"><summary className="cursor-pointer font-bold text-blue-900">{group.label} — {planFmt(list.reduce((a,x)=>a+x.cents,0))} • {list.length} parcela(s)</summary>{list.map(x=><div key={`${x.t.id}-${x.part}`} className="flex justify-between gap-2 border-t mt-2 pt-2"><div><b>{x.t.description}</b><p>{x.b?'Crédito em conta corrente':'Pix no Crédito'} • Origem {formatToDDMMAAAA(x.t.paymentDate)} • {x.b?.bank||x.p?.pagamento} • {x.part}/{x.parts} • Vence {formatToDDMMAAAA(x.due)}</p></div><div className="flex flex-wrap items-center gap-2"><b>{planFmt(x.cents)}</b><button type="button" onClick={()=>openEditRef211(x.t.id)}>Editar</button>{x.p?<button type="button" onClick={()=>openInvoiceBreakdown(x.p.pagamento,x.due.slice(0,7))}>Ver fatura</button>:<button type="button" onClick={()=>{setActiveTab('banks');}}>Ver bancos</button>}{x.p&&<button type="button" onClick={()=>debtUndo(x.t,x.p)}>Desfazer registro</button>}</div></div>)}</details>;})}
                         </div>
                         <p className="mt-2 font-bold">Total das parcelas vinculadas: {planFmt(actualNextCredits.reduce((a,x)=>a+x.cents,0))}</p>
                       </div>
@@ -28260,7 +28525,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
                     {(() => {
                       const visible=rows.filter(t=>isPaidTransaction(t)||!debtEligible(t)).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
                       if(!visible.length)return <p className="debt-empty-v117">Nenhuma conta nesta seleção.</p>;
-                      const renderRow=t=>{const p=pmExpenses.find(x=>x.id===t.refinancedPmId); const financed=t.type==='refinanced'; const bankCredit=financed&&refinancedMethod174(t)==='bank'; const bankDebt=bankCredit?transactions.find(x=>x.id===t.refinancedBankTxId&&x.bankCreditSourceId===t.id):null; return <div className="debt-row-v117" key={t.id}><div><b>{t.description}</b><small>Vencimento original: {formatToDDMMAAAA(t.dueDate)} • {categories.find(c=>c.id===t.category)?.name||'Sem categoria'}</small><small>{financed?'Conta original':'Banco / pagador'}: {t.payerBank||t.bank||'Não informado'}</small>{t.debtPlannedDate&&<small>Previsão: {formatToDDMMAAAA(t.debtPlannedDate)}</small>}{financed&&<small>{bankCredit?'Crédito em conta corrente':refinancedMethod174(t)==='pix'?'Pix no Crédito':'Modalidade a conferir'} em {formatToDDMMAAAA(t.paymentDate)} • {bankCredit?t.refinancedBank:(p?.pagamento||t.refinancedCard)} • {p?.parcelas||t.refinancedParts}x • Taxas: {debtMoney(t.refinancedFee)} • {bankCredit?'Vencimento do débito':'Primeira fatura'}: {formatToDDMMAAAA(p?.vencimento||t.refinancedFirstDue)}</small>}{!financed&&isPaidTransaction(t)&&<small>Pago em {formatToDDMMAAAA(t.paymentDate)}</small>}</div><div><span className={financed||isPaidTransaction(t)?'debt-status-v117 settled':'debt-status-v117'}>{financed?'Paga • Refinanciada':isPaidTransaction(t)?'Paga depois':t.dueDate<today?'Vencida':'Pendente'}</span><strong>{debtMoney(t.amount)}</strong>{financed&&<small>{bankCredit?'Débito bancário':'No cartão'}: {debtMoney(bankCredit?(bankDebt?.amount??(Number(t.amount)+Number(t.refinancedFee||0))):(p?.valorTotal??(Number(t.amount)+Number(t.refinancedFee||0))))}{bankCredit&&bankDebt?` • ${isPaidTransaction(bankDebt)?'Confirmado':'Pendente'}`:''}</small>}{debtMode==='previousRefinanced'&&financed&&<small>Parcela neste mês: {debtMoney(prevRealInfo(t)?.value||0)}</small>}</div><div className="debt-actions-v117">{financed?<><button onClick={()=>{if(bankCredit){if(!bankDebt){showToast('Débito bancário vinculado não localizado. Confira a sincronização.','error');return;}setFilterMonth(String(bankDebt.dueDate).slice(0,7));setShowAllBanks(true);setShowOnlyForecastBanks(false);setBankSearch161(bankDebt.bank);setBankBalanceFilter161('all');setActiveTab('banks');setBankLinkedModal({isOpen:true,bankName:bankDebt.bank});}else if(p)openInvoiceBreakdown(p.pagamento,String(p.vencimento).slice(0,7));else showToast('Compra vinculada não localizada.','error');}}>{bankCredit?'Ver débito bancário':'Ver fatura'}</button>{!bankCredit&&<button disabled={debtBusy} onClick={()=>debtUndo(t)}>Desfazer registro</button>}</>:!isPaidTransaction(t)?<><button onClick={()=>debtOpenForm(t,'pix')}>Confirmar pagamento refinanciado</button><button onClick={()=>debtOpenForm(t,'partial')}>Parcial</button><button onClick={()=>debtOpenForm(t,'plan')}>Prever pagamento</button><button onClick={()=>handleTogglePaid(t)}>Pagar no banco</button><button onClick={()=>handleEditClick(t)}>Editar</button></>:null}</div></div>};
+                      const renderRow=t=>{const p=pmExpenses.find(x=>x.id===t.refinancedPmId); const financed=t.type==='refinanced'; const bankCredit=financed&&refinancedMethod174(t)==='bank'; const bankDebt=bankCredit?transactions.find(x=>x.id===t.refinancedBankTxId&&x.bankCreditSourceId===t.id):null; return <div className="debt-row-v117" key={t.id}><div><b>{t.description}</b><small>Vencimento original: {formatToDDMMAAAA(t.dueDate)} • {categories.find(c=>c.id===t.category)?.name||'Sem categoria'}</small><small>{financed?'Conta original':'Banco / pagador'}: {t.payerBank||t.bank||'Não informado'}</small>{t.debtPlannedDate&&<small>Previsão: {formatToDDMMAAAA(t.debtPlannedDate)}</small>}{financed&&<small>{bankCredit?'Crédito em conta corrente':refinancedMethod174(t)==='pix'?'Pix no Crédito':'Modalidade a conferir'} em {formatToDDMMAAAA(t.paymentDate)} • {bankCredit?t.refinancedBank:(p?.pagamento||t.refinancedCard)} • {p?.parcelas||t.refinancedParts}x • Taxas: {debtMoney(t.refinancedFee)} • {bankCredit?'Vencimento do débito':'Primeira fatura'}: {formatToDDMMAAAA(p?.vencimento||t.refinancedFirstDue)}</small>}{!financed&&isPaidTransaction(t)&&<small>Pago em {formatToDDMMAAAA(t.paymentDate)}</small>}</div><div><span className={financed||isPaidTransaction(t)?'debt-status-v117 settled':'debt-status-v117'}>{financed?'Paga • Refinanciada':isPaidTransaction(t)?'Paga depois':t.dueDate<today?'Vencida':'Pendente'}</span><strong>{debtMoney(t.amount)}</strong>{financed&&<small>{bankCredit?'Débito bancário':'No cartão'}: {debtMoney(bankCredit?(bankDebt?.amount??(Number(t.amount)+Number(t.refinancedFee||0))):(p?.valorTotal??(Number(t.amount)+Number(t.refinancedFee||0))))}{bankCredit&&bankDebt?` • ${isPaidTransaction(bankDebt)?'Confirmado':'Pendente'}`:''}</small>}{debtMode==='previousRefinanced'&&financed&&<small>Parcela neste mês: {debtMoney(prevRealInfo(t)?.value||0)}</small>}</div><div className="debt-actions-v117">{financed?<><button type="button" onClick={()=>openEditRef211(t.id)}>Editar refinanciamento</button><button onClick={()=>{if(bankCredit){if(!bankDebt){showToast('Débito bancário vinculado não localizado. Confira a sincronização.','error');return;}setFilterMonth(String(bankDebt.dueDate).slice(0,7));setShowAllBanks(true);setShowOnlyForecastBanks(false);setBankSearch161(bankDebt.bank);setBankBalanceFilter161('all');setActiveTab('banks');setBankLinkedModal({isOpen:true,bankName:bankDebt.bank});}else if(p)openInvoiceBreakdown(p.pagamento,String(p.vencimento).slice(0,7));else showToast('Compra vinculada não localizada.','error');}}>{bankCredit?'Ver débito bancário':'Ver fatura'}</button>{!bankCredit&&<button disabled={debtBusy} onClick={()=>debtUndo(t)}>Desfazer registro</button>}</>:!isPaidTransaction(t)?<><button onClick={()=>debtOpenForm(t,'pix')}>Confirmar pagamento refinanciado</button><button onClick={()=>debtOpenForm(t,'partial')}>Parcial</button><button onClick={()=>debtOpenForm(t,'plan')}>Prever pagamento</button><button onClick={()=>handleTogglePaid(t)}>Pagar no banco</button><button onClick={()=>handleEditClick(t)}>Editar</button></>:null}</div></div>};
                       const groups=[['pix','Pix no Crédito — realizado'],['bank','Crédito em conta corrente — realizado'],['unknown','Modalidade a conferir'],['other','Demais contas do período']];
                       return groups.map(([key,label])=>{
                         const list=visible.filter(t=>(t.type==='refinanced'?refinancedMethod174(t):'other')===key);
@@ -29732,6 +29997,7 @@ ${getEmbeddedStyleForPrint('financas-pro-projecoes-compactas-correcao-final')}
             );
           })()}
 
+          {editRef211&&<div className="fixed inset-0 z-[120] bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Editar refinanciamento"><section className="bg-white rounded-xl p-5 w-full max-w-lg max-h-[90vh] overflow-auto text-slate-800"><h3 className="font-black text-blue-900 text-lg">Editar refinanciamento</h3><p className="text-sm mb-3">{transactions.find(t=>t.id===editRef211.id)?.description} • Pagamento confirmado</p><div className="grid grid-cols-2 gap-3 text-sm">{[{key:'principal',label:'Valor original (protegido)',type:'text',locked:true},{key:'fee',label:'Taxas e juros (R$)',type:'text'},{key:'date',label:'Data do pagamento',type:'date'},{key:'due',label:'Novo vencimento',type:'date',locked:!editRef211.bank},{key:'parts',label:'Parcelas',type:'number',locked:true}].map(field=><label key={field.key} className="flex flex-col gap-1 font-bold">{field.label}<input className="border rounded p-2 w-full disabled:bg-slate-100" type={field.type} disabled={debtBusy||field.locked} value={editRef211[field.key]} onChange={e=>setEditRef211(v=>({...v,[field.key]:e.target.value,error:''}))}/></label>)}<label className="flex flex-col gap-1 font-bold">{editRef211.bank?'Banco':'Cartão'}{editRef211.bank?<select className="border rounded p-2" disabled={debtBusy} value={editRef211.account} onChange={e=>setEditRef211(v=>({...v,account:e.target.value}))}>{[...new Set([editRef211.account,...transactions.map(t=>t.bank).filter(Boolean)])].map(n=><option key={n}>{n}</option>)}</select>:<input className="border rounded p-2 w-full bg-slate-100" disabled value={editRef211.account}/>}</label></div><div className="my-3 border rounded p-3 font-black text-blue-900">Total refinanciado: {debtMoney((debtCents(editRef211.principal)+debtCents(editRef211.fee))/100)}</div><p className="text-xs text-slate-600">A conta original permanece quitada. Alterações de cartão, parcelas e vencimento de Pix exigem revisão das faturas. Taxas só podem ser corrigidas quando os vínculos e valores permitem uma atualização segura.</p>{editRef211.error&&<p role="alert" className="text-red-700 bg-red-50 p-2 mt-2 text-sm">{editRef211.error}</p>}<div className="flex gap-2 justify-end mt-4"><button type="button" className="border rounded px-3 py-2" disabled={debtBusy} onClick={()=>setEditRef211(null)}>Cancelar</button><button type="button" className="bg-emerald-600 text-white rounded px-3 py-2 font-bold" disabled={debtBusy} onClick={saveEditRef211}>{debtBusy?'Salvando...':'Salvar correção'}</button></div></section></div>}
           {/* MODAL TOTAL PENDENTE DO PERÍODO */}
           {showPendingDetails && (
             <div className="fixed inset-0 z-[70] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
